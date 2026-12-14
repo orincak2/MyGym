@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup>
+    <MyGymApiEndpoint>https://api.example.test/v1/</MyGymApiEndpoint>
+    <ApplicationId>com.companyname.mygym</ApplicationId>
+  </PropertyGroup>
+</Project>

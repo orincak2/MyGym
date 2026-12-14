@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MyGym.Presentation.EmailVerificationPage"
+             NavigationPage.HasNavigationBar="False" SafeAreaEdges="All"
+             BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#08090B}">
+    <ContentPage.Resources>
+        <Style x:Key="VerificationTextButton" TargetType="Button" BasedOn="{StaticResource TextButton}">
+            <Setter Property="FontFamily" Value="Body" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="Padding" Value="0,8" />
+            <Setter Property="LineBreakMode" Value="WordWrap" />
+            <Setter Property="TextColor" Value="{AppThemeBinding Light=#5C5C60, Dark=#AEAEAE}" />
+        </Style>
+    </ContentPage.Resources>
+    <ScrollView VerticalScrollBarVisibility="Never">
+        <Grid RowDefinitions="204,34,Auto" RowSpacing="0">
+            <BoxView Grid.RowSpan="2" Color="{AppThemeBinding Light=#E9E7E5, Dark=#202020}" InputTransparent="True" />
+            <Label FontFamily="Brand" FontAttributes="Italic" FontSize="68" FontAutoScalingEnabled="False"
+                   ScaleY="0.84" Margin="0,15,0,0" HorizontalTextAlignment="Center" VerticalOptions="Center">
+                <Label.FormattedText>
+                    <FormattedString>
+                        <Span Text="My" TextColor="{DynamicResource Text}" />
+                        <Span Text="Gym" TextColor="#F81119" />
+                    </FormattedString>
+                </Label.FormattedText>
+            </Label>
+            <Border Grid.Row="1" Grid.RowSpan="2" StrokeThickness="0" Padding="22,59,22,32"
+                    BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#08090B}">
+                <Border.StrokeShape><RoundRectangle CornerRadius="34,34,0,0" /></Border.StrokeShape>
+                <VerticalStackLayout>
+                    <Border BackgroundColor="{AppThemeBinding Light=#F0EFEE, Dark=#242424}" WidthRequest="112" HeightRequest="112"
+                            StrokeThickness="0" HorizontalOptions="Center" AutomationProperties.IsInAccessibleTree="False">
+                        <Border.StrokeShape><RoundRectangle CornerRadius="28" /></Border.StrokeShape>
+                        <Path Data="M 3,24 L 30,4 Q 32,2 34,4 L 61,24 V 55 Q 61,61 55,61 H 9 Q 3,61 3,55 Z M 3,24 L 30,44 Q 32,46 34,44 L 61,24"
+                              Stroke="#FF002B" StrokeThickness="4" StrokeLineCap="Round" StrokeLineJoin="Round"
+                              Aspect="Uniform" WidthRequest="64" HeightRequest="64"
+                              HorizontalOptions="Center" VerticalOptions="Center" />
+                    </Border>
+                    <Label x:Name="Heading" FontFamily="Strong" FontSize="32" Margin="0,20,0,0"
+                           HorizontalTextAlignment="Center" SemanticProperties.HeadingLevel="Level1" />
+                    <Label x:Name="Instructions" FontFamily="Body" FontSize="18" Margin="0,7,0,0"
+                           TextColor="{AppThemeBinding Light=#5C5C60, Dark=#AEAEAE}" HorizontalTextAlignment="Center" />
+                    <Label x:Name="EmailAddress" FontFamily="Strong" FontSize="25" Margin="0,4,0,0"
+                           HorizontalTextAlignment="Center" LineBreakMode="CharacterWrap" />
+                    <Button x:Name="ContinueButton" Style="{StaticResource PrimaryButton}" FontFamily="Strong"
+                            BackgroundColor="#FF002B" MinimumHeightRequest="58" Margin="0,41,0,0" Clicked="OnContinue" />
+                    <Grid ColumnDefinitions="*,*" Margin="0,25,0,0">
+                        <Button x:Name="ResendButton" Style="{StaticResource VerificationTextButton}" Clicked="OnResend" />
+                        <Button x:Name="ChangeEmailButton" Grid.Column="1" Style="{StaticResource VerificationTextButton}" Clicked="OnChangeEmail" />
+                    </Grid>
+                    <Button x:Name="DemoLinkButton" Style="{StaticResource VerificationTextButton}" FontSize="15"
+                            TextColor="{AppThemeBinding Light=#CF0022, Dark=#FF002B}" Margin="0,4,0,0"
+                            IsVisible="False" Clicked="OnOpenDemoLink" />
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </ScrollView>
+</ContentPage>

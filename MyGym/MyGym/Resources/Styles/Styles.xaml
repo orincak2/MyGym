@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+    <Style TargetType="Label">
+        <Setter Property="TextColor" Value="{DynamicResource Text}" />
+        <Setter Property="FontFamily" Value="{DynamicResource FontBody}" />
+    </Style>
+    <Style TargetType="ContentPage" ApplyToDerivedTypes="True">
+        <Setter Property="BackgroundColor" Value="{DynamicResource Background}" />
+    </Style>
+    <Style TargetType="NavigationPage">
+        <Setter Property="BarBackgroundColor" Value="{DynamicResource Background}" />
+        <Setter Property="BarTextColor" Value="{DynamicResource Text}" />
+    </Style>
+    <Style TargetType="InputView" ApplyToDerivedTypes="True">
+        <Setter Property="TextColor" Value="{DynamicResource Text}" />
+        <Setter Property="PlaceholderColor" Value="{DynamicResource Muted}" />
+        <Setter Property="FontFamily" Value="{DynamicResource FontBody}" />
+        <Setter Property="MinimumHeightRequest" Value="48" />
+    </Style>
+    <Style TargetType="Picker">
+        <Setter Property="TextColor" Value="{DynamicResource Text}" />
+        <Setter Property="TitleColor" Value="{DynamicResource Muted}" />
+        <Setter Property="MinimumHeightRequest" Value="48" />
+    </Style>
+    <Style TargetType="Border" x:Key="AuthField">
+        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light=#EBEBEB, Dark=#29292A}" />
+        <Setter Property="StrokeThickness" Value="0" />
+        <Setter Property="Padding" Value="10,2" />
+        <Setter Property="StrokeShape"><RoundRectangle CornerRadius="16" /></Setter>
+    </Style>
+    <Style TargetType="Button" x:Key="PrimaryButton">
+        <Setter Property="BackgroundColor" Value="#FF001B" />
+        <Setter Property="TextColor" Value="White" />
+        <Setter Property="FontSize" Value="19" />
+        <Setter Property="FontFamily" Value="{DynamicResource FontStrong}" />
+        <Setter Property="CornerRadius" Value="16" />
+    </Style>
+    <Style TargetType="Button" x:Key="TextButton">
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="TextColor" Value="{DynamicResource Text}" />
+        <Setter Property="MinimumHeightRequest" Value="44" />
+    </Style>
+    <Style TargetType="Button" x:Key="ProviderButton" BasedOn="{StaticResource TextButton}">
+        <Setter Property="BorderColor" Value="{DynamicResource Text}" />
+        <Setter Property="BorderWidth" Value="1" />
+        <Setter Property="CornerRadius" Value="24" />
+        <Setter Property="HeightRequest" Value="48" />
+        <Setter Property="WidthRequest" Value="48" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="FontSize" Value="23" />
+        <Setter Property="FontAttributes" Value="Bold" />
+    </Style>
+</ResourceDictionary>
+

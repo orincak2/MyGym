@@ -1,0 +1,11 @@
+{
+  "contentVersion": 2,
+  "sourceCommit": "7455efae41b330c265e7cd4b78dfa848e7ce5ebd",
+  "total": 255,
+  "curated": 50,
+  "hashes": {
+    "exercises.sk.json": "64b04a1e04b0b38451b2ee273b3d8ff59cc307d14c1000b101dd54ed8382b427",
+    "execution-options.json": "a3d16fcf112a9d5c58617ce25e5a8906092de3f5545e470195cc879925a0ae39",
+    "media-manifest.json": "dfc9243ed4c89278497d228b754c4fcc46be81fad865c0d973165d1ad5f5eba1"
+  }
+}

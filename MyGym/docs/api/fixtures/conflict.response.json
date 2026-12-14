@@ -1,0 +1,6 @@
+{
+  "code": "versionConflict",
+  "messageKey": "VersionConflict",
+  "currentVersion": 9,
+  "correlationId": "fixture-conflict"
+}

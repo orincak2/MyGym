@@ -1,0 +1,11 @@
+{
+  "profiles": {
+    "MyGym Local API": {
+      "commandName": "Project",
+      "applicationUrl": "http://127.0.0.1:8123",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    }
+  }
+}

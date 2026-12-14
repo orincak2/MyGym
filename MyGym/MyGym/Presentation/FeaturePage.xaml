@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:MyGym.Presentation"
+             x:Class="MyGym.Presentation.FeaturePage" x:DataType="local:FeatureViewModel"
+             BackgroundColor="{DynamicResource Background}" SafeAreaEdges="None">
+    <Grid x:Name="Root" SafeAreaEdges="None">
+        <BoxView x:Name="TopAccent" IsVisible="False" VerticalOptions="Start" HeightRequest="140"
+                 Background="{DynamicResource ScrollTopAccent}" />
+        <Grid x:Name="Screen" RowDefinitions="Auto,Auto,*,Auto" SafeAreaEdges="All">
+            <ContentView x:Name="Header" IsVisible="False" />
+            <ContentView x:Name="Status" Grid.Row="1" IsVisible="False" />
+            <ContentView x:Name="Body" Grid.Row="2" />
+            <BoxView x:Name="FooterFade" Grid.Row="2" Grid.RowSpan="2" IsVisible="False" ZIndex="1"
+                     VerticalOptions="End" Background="{DynamicResource ScrollBottomFade}" />
+            <ContentView x:Name="FixedActions" Grid.Row="3" IsVisible="False" ZIndex="2" />
+            <ActivityIndicator Grid.RowSpan="4" IsVisible="{Binding IsLoading}" IsRunning="{Binding IsLoading}"
+                               ZIndex="10" InputTransparent="True" Color="{DynamicResource Accent}"
+                               SemanticProperties.Description="Načítavam"
+                               VerticalOptions="Center" HorizontalOptions="Center" />
+        </Grid>
+        <Grid x:Name="BottomLayer" SafeAreaEdges="All" ZIndex="20" IsVisible="False"
+              InputTransparent="True" CascadeInputTransparent="False">
+            <VerticalStackLayout x:Name="FloatingFooter" SafeAreaEdges="None" VerticalOptions="End"
+                                 Spacing="6" InputTransparent="True" CascadeInputTransparent="False">
+                <ContentView x:Name="FloatingActions" IsVisible="False" Margin="20,0,20,0" />
+                <ContentView x:Name="SessionStrip" IsVisible="False" Margin="12,0,12,0" />
+                <ContentView x:Name="TabHost" IsVisible="False" />
+            </VerticalStackLayout>
+        </Grid>
+    </Grid>
+</ContentPage>

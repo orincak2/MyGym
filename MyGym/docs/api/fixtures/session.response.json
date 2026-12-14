@@ -1,0 +1,10 @@
+{
+  "person": {
+    "id": "2f1cf4c0-0258-49bb-a5a9-9590b7f227da",
+    "name": "Ukážka MyGym",
+    "email": "fixture@example.test"
+  },
+  "provider": 0,
+  "verified": true,
+  "gymId": "40bc6498-1e68-4841-9ce6-c22f81556870"
+}

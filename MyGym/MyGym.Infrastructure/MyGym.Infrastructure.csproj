@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net10.0</TargetFramework></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../MyGym.Application/MyGym.Application.csproj" />
+    <PackageReference Include="Microsoft.Data.Sqlite.Core" />
+    <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+    <EmbeddedResource Include="Persistence/Migrations/*.sql" />
+    <EmbeddedResource Include="Content/*.json" WithCulture="false" LogicalName="MyGym.Infrastructure.Content.%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

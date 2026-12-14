@@ -1,0 +1,1537 @@
+{
+  "schemaVersion": 1,
+  "origin": "ImageGen",
+  "catalogCount": 255,
+  "photos": [
+    {
+      "sourceId": "0001",
+      "name": "Skracovačka do 45 stupňov",
+      "relativePath": "0001.jpg",
+      "sha256": "248cd9a2c1b70d7ae9dc8fe65485cf2ef0a16d7311f321048dc6976c8642ea13"
+    },
+    {
+      "sourceId": "0002",
+      "name": "Bočný úklon na 45-stupňovej lavici",
+      "relativePath": "0002.jpg",
+      "sha256": "2dfd5ad6f8a2c544941a70d9df7aa202e488070c56e6d700c0d4ca591b2e42be"
+    },
+    {
+      "sourceId": "0003",
+      "name": "Bicyklové skracovačky",
+      "relativePath": "0003.jpg",
+      "sha256": "8cad68d75c0beacbaffa5a6b18f4a7b90d5f38831bba8fbc1af4a253cb795767"
+    },
+    {
+      "sourceId": "0015",
+      "name": "Zhyb s dopomocou a úzkym paralelným úchopom",
+      "relativePath": "0015.jpg",
+      "sha256": "911e16a444686d149b06d2e074a0d2d0b249fb425b0e832621d475763efd362a"
+    },
+    {
+      "sourceId": "0017",
+      "name": "Zhyb s dopomocou stroja",
+      "relativePath": "0017.jpg",
+      "sha256": "72a2ca91d321f0eb92a4e6ccb1d0471432a43f53599570d82006ec2872cf321d"
+    },
+    {
+      "sourceId": "0025",
+      "name": "Bench press s veľkou činkou",
+      "relativePath": "0025.jpg",
+      "sha256": "772c7de373b2b812cccbb77ee88791d1476ed0be0cbcd9d7b4cd75c7dde4c7b6"
+    },
+    {
+      "sourceId": "0026",
+      "name": "Drep s dosadnutím na lavičku",
+      "relativePath": "0026.jpg",
+      "sha256": "19461f71af5ded4ba015c66824aca34abc34d261f6110b80b8dc1572a73e6045"
+    },
+    {
+      "sourceId": "0027",
+      "name": "Príťah veľkej činky v predklone",
+      "relativePath": "0027.jpg",
+      "sha256": "fca3e179abae71e29cdaf6f3be5d4bdacec3dccccc3c6191c44895bfec17ba25"
+    },
+    {
+      "sourceId": "0030",
+      "name": "Bench press úzkym úchopom",
+      "relativePath": "0030.jpg",
+      "sha256": "5587c72cf3f0bbc7054d388b7ce7d1fda71df9de01b76b92bd27ae5dbe5ac157"
+    },
+    {
+      "sourceId": "0031",
+      "name": "Bicepsový zdvih s veľkou činkou",
+      "relativePath": "0031.jpg",
+      "sha256": "8d59f1ab5c1f6bb5288d1fe8c23d7b93f729b77583ca4af2f5240686b65e5826"
+    },
+    {
+      "sourceId": "0032",
+      "name": "Mŕtvy ťah s veľkou činkou",
+      "relativePath": "0032.jpg",
+      "sha256": "b2adcbd3ab35f18c1695ec1e2a593a3902d693f58fcbfe7bf72a986097105409"
+    },
+    {
+      "sourceId": "0033",
+      "name": "Bench press hlavou nadol",
+      "relativePath": "0033.jpg",
+      "sha256": "527c214cfdf13b69045ce4aec0697ab9c31c5da9bf0b7e17f7be2018d844ccce"
+    },
+    {
+      "sourceId": "0036",
+      "name": "Široký tlak činky hlavou nadol",
+      "relativePath": "0036.jpg",
+      "sha256": "4d87879fdc4c2c4f844062d7d392e652e8c2b207649ccf76b3a2f8e7fdbd9ed1"
+    },
+    {
+      "sourceId": "0038",
+      "name": "Bicepsový zdvih ťahaný po trupe",
+      "relativePath": "0038.jpg",
+      "sha256": "751f1e3f92009abaeb29a98f2c4fd390ce0baa9fd1724eb7ecfe85655fb3adab"
+    },
+    {
+      "sourceId": "0041",
+      "name": "Predpažovanie s veľkou činkou",
+      "relativePath": "0041.jpg",
+      "sha256": "c32b8316a7913760438b52a04c9003238a539da2bf3b7f3748d9b23256b74d2f"
+    },
+    {
+      "sourceId": "0042",
+      "name": "Predný drep s činkou",
+      "relativePath": "0042.jpg",
+      "sha256": "9e449f98a67ce85f18b0eda3e4cf8e7bc10d45326cb3a2b0913c17145868ef89"
+    },
+    {
+      "sourceId": "0043",
+      "name": "Drep s veľkou činkou",
+      "relativePath": "0043.jpg",
+      "sha256": "196c4c357d090a919723ea0a490b885bd7f36ba93591608d5c2e6ccaa501de3c"
+    },
+    {
+      "sourceId": "0044",
+      "name": "Good morning s veľkou činkou",
+      "relativePath": "0044.jpg",
+      "sha256": "4d5675bf6e86f0660482e0d4776b0a1b191c04fb98e791e581cd2de9c10f4cfd"
+    },
+    {
+      "sourceId": "0046",
+      "name": "Hack drep s činkou za telom",
+      "relativePath": "0046.jpg",
+      "sha256": "4ffd4052e14340e0c45cde189b17bb122a4ffc91bf0ff2f36233d76c856b8e7b"
+    },
+    {
+      "sourceId": "0047",
+      "name": "Tlak s činkou na šikmej lavičke",
+      "relativePath": "0047.jpg",
+      "sha256": "43d9fb97c3361d3f8020097110caba4bf735cf04f06ddbf7f20148428726dd5c"
+    },
+    {
+      "sourceId": "0049",
+      "name": "Príťah činky na šikmej lavičke",
+      "relativePath": "0049.jpg",
+      "sha256": "0ae9b1a91074f2a4c1f57bbde0d453fd3963ca88f73a432140e2cabb9902832e"
+    },
+    {
+      "sourceId": "0054",
+      "name": "Výpad vpred s veľkou činkou",
+      "relativePath": "0054.jpg",
+      "sha256": "6a7b27cf75ed5a5a5b7401f5e78026d7039873ea082f40a4b55b783f6099e7b0"
+    },
+    {
+      "sourceId": "0060",
+      "name": "Francúzsky tlak s činkou k čelu",
+      "relativePath": "0060.jpg",
+      "sha256": "f0970aea37fc94aff137b35b7125c4ecb7c692d883455f01d4aebc50ed32b214"
+    },
+    {
+      "sourceId": "0064",
+      "name": "Príťah veľkej činky jednou rukou",
+      "relativePath": "0064.jpg",
+      "sha256": "ae91fdcfcb83df8e24234a46d6e36dd805d197b21c17478a602935f121bcb8c0"
+    },
+    {
+      "sourceId": "0065",
+      "name": "Jednoručný tlak veľkej činky z podlahy",
+      "relativePath": "0065.jpg",
+      "sha256": "b548302ee3f44fe027484f07aa8a1363d80aef510da90f57399e16ca075c4cc3"
+    },
+    {
+      "sourceId": "0070",
+      "name": "Bicepsový zdvih s činkou na Scottovej lavičke",
+      "relativePath": "0070.jpg",
+      "sha256": "aca17e6782dfd9b2a941b5ddf7c4e07501ca5b6138902104e80dbf5102c05ebc"
+    },
+    {
+      "sourceId": "0071",
+      "name": "Sed-ľah s tlakom veľkej činky",
+      "relativePath": "0071.jpg",
+      "sha256": "4bf6f75299f6d964fafefae7e3970b897a6ca6a519f0eca05082230bbc1e2160"
+    },
+    {
+      "sourceId": "0073",
+      "name": "Pullover s veľkou činkou",
+      "relativePath": "0073.jpg",
+      "sha256": "d87a2b00d43e647910dc5203df5e83184da5312beb8e0a575785060c24488cca"
+    },
+    {
+      "sourceId": "0078",
+      "name": "Výpad vzad s veľkou činkou",
+      "relativePath": "0078.jpg",
+      "sha256": "e53f3b740382d0cbc2f9f2bd52a95200b9395d2048fc35e7fda8f8756a63c417"
+    },
+    {
+      "sourceId": "0080",
+      "name": "Bicepsový zdvih veľkej činky nadhmatom",
+      "relativePath": "0080.jpg",
+      "sha256": "62717deb0ed9643b3160da3ff8b0e59f6ba12cc4296a2183cbdb6bde915ce9e9"
+    },
+    {
+      "sourceId": "0084",
+      "name": "Rolovanie s veľkou činkou z kľaku",
+      "relativePath": "0084.jpg",
+      "sha256": "e200ecf871fbdd64a73bd22e09375057948617c7b803093f52c18566915005ea"
+    },
+    {
+      "sourceId": "0085",
+      "name": "Rumunský mŕtvy ťah s činkou",
+      "relativePath": "0085.jpg",
+      "sha256": "8f8aed88ad9ffe17cc989287f12e77d29caf3929696a0fd0bfa16dae2e3c7ec5"
+    },
+    {
+      "sourceId": "0091",
+      "name": "Tlak veľkej činky nad hlavu v sede",
+      "relativePath": "0091.jpg",
+      "sha256": "d3f7303ca85d0c52c89b5d12e4555f71007d4baf46f9e2cff09f00b111b437ee"
+    },
+    {
+      "sourceId": "0092",
+      "name": "Francúzsky tlak s činkou nad hlavou v sede",
+      "relativePath": "0092.jpg",
+      "sha256": "9e57021848ec40b9a5575bd9b4d8121ee9f1f97ad63f945feca3de12f5b57319"
+    },
+    {
+      "sourceId": "0094",
+      "name": "Rotácia trupu v sede s činkou",
+      "relativePath": "0094.jpg",
+      "sha256": "bed86b44fb5c8ccc95f9087666df93a043521f591122b6f9ef573b6722e6aad5"
+    },
+    {
+      "sourceId": "0095",
+      "name": "Krčenie ramien s činkou",
+      "relativePath": "0095.jpg",
+      "sha256": "18358eb921022d2a15efec38bb17ec71191c9165e877a997a6f5bb0211fe4b74"
+    },
+    {
+      "sourceId": "0096",
+      "name": "Bočný úklon s činkou na chrbte",
+      "relativePath": "0096.jpg",
+      "sha256": "ad30cce96f07d33323d89394c1e4c871c8ee830c4ed8bc57e5906a9075f52872"
+    },
+    {
+      "sourceId": "0104",
+      "name": "Ohýbanie zápästí s činkou za chrbtom",
+      "relativePath": "0104.jpg",
+      "sha256": "85b0c64e74e1a9a50898af842e53b3d83838aee51dabaf5e5e60b86d760b9234"
+    },
+    {
+      "sourceId": "0106",
+      "name": "Bicepsový zdvih s činkou úzkym úchopom",
+      "relativePath": "0106.jpg",
+      "sha256": "0ef84dc686c05c076d175aed6f49ab979031a0e1e7b5122a1f84d56c2ea84448"
+    },
+    {
+      "sourceId": "0117",
+      "name": "Sumo mŕtvy ťah s činkou",
+      "relativePath": "0117.jpg",
+      "sha256": "015c1445e9f2cd7d4d937aea642804f1d6601a9156da447ef82806ae7c335af8"
+    },
+    {
+      "sourceId": "0118",
+      "name": "Príťah veľkej činky podhmatom",
+      "relativePath": "0118.jpg",
+      "sha256": "f1984a8d55a4d0c76c1b341db1cc3e4bcecded8d56ef55b5d9b83cb331e3e932"
+    },
+    {
+      "sourceId": "0120",
+      "name": "Príťahy veľkej činky k brade",
+      "relativePath": "0120.jpg",
+      "sha256": "4e923031c4951046e2897b8f831870d2c9157f7e0febc77eaf5c8a9e79abd475"
+    },
+    {
+      "sourceId": "0122",
+      "name": "Bench press širokým úchopom",
+      "relativePath": "0122.jpg",
+      "sha256": "2902c2b6b42de4668204a05f5f1d956fe22c0693c3a9639c0121f8018507fecd"
+    },
+    {
+      "sourceId": "0123",
+      "name": "Zvislý príťah činky širokým úchopom",
+      "relativePath": "0123.jpg",
+      "sha256": "8eee43216ee5df0f33d3c8a84022eeb8132eb3848dd6c36d3215833dd5e2fb75"
+    },
+    {
+      "sourceId": "0151",
+      "name": "Tlak na rovnej lavičke s kladkami",
+      "relativePath": "0151.jpg",
+      "sha256": "ac00cc3da1c15b6b30c89958ab17a07e819917e9a386807d9359e68420d6b8e3"
+    },
+    {
+      "sourceId": "0154",
+      "name": "Obrátené rozpažovanie na prekrížených kladkách",
+      "relativePath": "0154.jpg",
+      "sha256": "85c67cf3243613e1a4045d4bc024d4eb10d411301f639ddc01c1efaef3269ab7"
+    },
+    {
+      "sourceId": "0158",
+      "name": "Rozpažovanie na kladkách zhora nadol",
+      "relativePath": "0158.jpg",
+      "sha256": "370f98723d1f2bea4326b9d0c49c4deca0ca078abdc541e999e43c2ae8adea15"
+    },
+    {
+      "sourceId": "0162",
+      "name": "Predpažovanie s kladkou",
+      "relativePath": "0162.jpg",
+      "sha256": "9d5f4a4df24d5773b2ccb4a5826166ec9420e8408ea4a8d70ecd8a221285ce92"
+    },
+    {
+      "sourceId": "0165",
+      "name": "Kladivový zdvih s lanom na kladke",
+      "relativePath": "0165.jpg",
+      "sha256": "3bb0628b72fcf08a5e81d19e438d90fa28d11145329a111086d28ed6aa0dcb53"
+    },
+    {
+      "sourceId": "0168",
+      "name": "Prinožovanie na spodnej kladke",
+      "relativePath": "0168.jpg",
+      "sha256": "70ba7c74a0abc0d486df71c03e9a0cf7d63e5b7d5adec3b9a4c912077e2199b0"
+    },
+    {
+      "sourceId": "0169",
+      "name": "Tlak na šikmej lavičke s kladkami",
+      "relativePath": "0169.jpg",
+      "sha256": "e8c148ba4291eb829d35c0239bf9d33c3381080d89287fcef28c91a5cfde5308"
+    },
+    {
+      "sourceId": "0171",
+      "name": "Rozpažovanie na šikmej lavičke s kladkami",
+      "relativePath": "0171.jpg",
+      "sha256": "d4304acc3a2c7bb4e8c5746feb5350a99a9f0692712547dac23758a759a560d6"
+    },
+    {
+      "sourceId": "0175",
+      "name": "Skracovačka na kladke v kľaku",
+      "relativePath": "0175.jpg",
+      "sha256": "ec952b86634ebec88ae034c8d96838840f12f800d4c8cbdc9cca0ed4fe17c174"
+    },
+    {
+      "sourceId": "0177",
+      "name": "Sťahovanie hornej kladky s lanom",
+      "relativePath": "0177.jpg",
+      "sha256": "f7af6c1e94e410c9a2249267b57ff103998546906c4fed58547d0542cb9efdcd"
+    },
+    {
+      "sourceId": "0178",
+      "name": "Upažovanie na kladke",
+      "relativePath": "0178.jpg",
+      "sha256": "26c50b10ba1fe773368ee88ca88db4697e73283839955c3766b1e992406ecf29"
+    },
+    {
+      "sourceId": "0179",
+      "name": "Rozpažovanie na kladkách zdola nahor",
+      "relativePath": "0179.jpg",
+      "sha256": "d0c0462845917757745d05eadb2037281e8387a3e81d8eaf57e7cc32259163ea"
+    },
+    {
+      "sourceId": "0185",
+      "name": "Rozpažovanie v ľahu s kladkami",
+      "relativePath": "0185.jpg",
+      "sha256": "ad650d42c9bcdc7bf3e260ea659cfe8cb80daf8e9cf7d7b33614b098625df685"
+    },
+    {
+      "sourceId": "0188",
+      "name": "Rozpažovanie na kladkách v stoji",
+      "relativePath": "0188.jpg",
+      "sha256": "2632419a82f4e41f026e32f6e0e2baad753ff8e0fb867f1475656056eb2d1899"
+    },
+    {
+      "sourceId": "0192",
+      "name": "Upažovanie na spodnej kladke jednou rukou",
+      "relativePath": "0192.jpg",
+      "sha256": "e746d5e7f59d923400c517c5c2d1574c63bc8f9e0383ee12e45305fcc0f56f10"
+    },
+    {
+      "sourceId": "0194",
+      "name": "Tricepsová extenzia s lanom nad hlavou",
+      "relativePath": "0194.jpg",
+      "sha256": "31e3a68e08eb8e656c7e8e95dd557b27bc0aab437bb57c3d171c623ae5f13247"
+    },
+    {
+      "sourceId": "0196",
+      "name": "Pretiahnutie lana medzi nohami",
+      "relativePath": "0196.jpg",
+      "sha256": "fa55471182c4b55d8859d6a998447216ab4872fa48208c72cdb95970e2d70015"
+    },
+    {
+      "sourceId": "0200",
+      "name": "Tricepsové stláčanie kladky s lanom",
+      "relativePath": "0200.jpg",
+      "sha256": "b3ece58aae220c0f5c5cb690ea6dfb709da55b203aab3f35a38990f355b68fa2"
+    },
+    {
+      "sourceId": "0203",
+      "name": "Príťah lana k zadným ramenám",
+      "relativePath": "0203.jpg",
+      "sha256": "5dbb180e5f3225d1bae1730767111708d9a8313878344aaf94eda2634559f16b"
+    },
+    {
+      "sourceId": "0210",
+      "name": "Ohýbanie zápästí na kladke nadhmatom",
+      "relativePath": "0210.jpg",
+      "sha256": "446c4b7c4fbac12d2f06ab2c0f2b4da5f464f39df39c57fa7b7597d1449a4a5b"
+    },
+    {
+      "sourceId": "0212",
+      "name": "Skracovačka s kladkou v sede",
+      "relativePath": "0212.jpg",
+      "sha256": "16c306c0bafe88a2f918aa9556aa0c44039296418ad2903e15a81ca3d8c113ff"
+    },
+    {
+      "sourceId": "0215",
+      "name": "Upažovanie na kladkách v predklone v sede",
+      "relativePath": "0215.jpg",
+      "sha256": "e2614006a4a0dde42d9b67d0c92bff8860ab865c80b1b1942b5b7e286d03a8b1"
+    },
+    {
+      "sourceId": "0219",
+      "name": "Tlak na kladkách nad hlavu",
+      "relativePath": "0219.jpg",
+      "sha256": "473c87214c15ea301023f836be8132d1616ff134e1a6c738afc61aeef4caccf4"
+    },
+    {
+      "sourceId": "0223",
+      "name": "Bočná skracovačka na kladke",
+      "relativePath": "0223.jpg",
+      "sha256": "a2da8b15dfec4f7712eba6d862d4fdf7d04b814047c33e4fc3e56f24edb98ccb"
+    },
+    {
+      "sourceId": "0237",
+      "name": "Sťahovanie lana vystretými rukami",
+      "relativePath": "0237.jpg",
+      "sha256": "ee9a045c2e09d849f87f2a9ca8e5abf45686ffe7c9394bfcba9a4a5a1a18b220"
+    },
+    {
+      "sourceId": "0241",
+      "name": "Tricepsové stláčanie kladky s V madlom",
+      "relativePath": "0241.jpg",
+      "sha256": "c1ecbc0f29f8189b317c4be195c67821275e0ea0dcfb8367877cd37363908f2f"
+    },
+    {
+      "sourceId": "0258",
+      "name": "Kľuk s posunom po kruhu",
+      "relativePath": "0258.jpg",
+      "sha256": "1c7abafc8cbd6935f80d255e9ccecd6f9b8649e870f7ad2f7cc67c18f7cfc407"
+    },
+    {
+      "sourceId": "0259",
+      "name": "Kľuk úzkym úchopom",
+      "relativePath": "0259.jpg",
+      "sha256": "0283912bed6e6d28423766e60f72c7961e58d2549af735dbd333fee18ef5f9c7"
+    },
+    {
+      "sourceId": "0271",
+      "name": "Skracovačky na fitlopte",
+      "relativePath": "0271.jpg",
+      "sha256": "482411f2a3ebad0cd02dadbaacd5f799c346ba50ed11678135bb1e3809ae322b"
+    },
+    {
+      "sourceId": "0276",
+      "name": "Mŕtvy chrobák",
+      "relativePath": "0276.jpg",
+      "sha256": "ac87103930fd740ac5e156b5df1ba11ff49c2be9a6c7ccc465be879fc68b3134"
+    },
+    {
+      "sourceId": "0279",
+      "name": "Kľuk s vyloženými nohami",
+      "relativePath": "0279.jpg",
+      "sha256": "e2ab6fd1c2d05930c0e99fa4b271d76e6528b379de31f1ec0522c080dbc70fbf"
+    },
+    {
+      "sourceId": "0283",
+      "name": "Diamantový kľuk",
+      "relativePath": "0283.jpg",
+      "sha256": "45cc299024ab5703034646b3a87f387b5ba65c1768d4f5b616084927e986367a"
+    },
+    {
+      "sourceId": "0289",
+      "name": "Tlak s jednoručkami na rovnej lavičke",
+      "relativePath": "0289.jpg",
+      "sha256": "5719391dc900cfe01cf3ff844ed1dc3052acc0744aa2ec65387073ec050fcfcf"
+    },
+    {
+      "sourceId": "0291",
+      "name": "Drep s jednoručkami na lavičku",
+      "relativePath": "0291.jpg",
+      "sha256": "f4bcd988fd54273b31aa8d316aeb29bccb637538b19c15958b81d21e57966021"
+    },
+    {
+      "sourceId": "0294",
+      "name": "Bicepsový zdvih s jednoručkami",
+      "relativePath": "0294.jpg",
+      "sha256": "e6baf108139672d3aa7f2f0603dd22a7c7d7726d62246c79e85337316ef9ca8c"
+    },
+    {
+      "sourceId": "0298",
+      "name": "Kladivový zdvih krížom cez telo",
+      "relativePath": "0298.jpg",
+      "sha256": "65ffbe5b245068df2b84328c39627f24d45739c17af460ada836caedf55e7ede"
+    },
+    {
+      "sourceId": "0300",
+      "name": "Mŕtvy ťah s jednoručkami",
+      "relativePath": "0300.jpg",
+      "sha256": "4ab216a8ecc73026f1e259d113ac2e317abf4f3c8350c4ea13709022e26891f4"
+    },
+    {
+      "sourceId": "0302",
+      "name": "Rozpažovanie s jednoručkami hlavou nadol",
+      "relativePath": "0302.jpg",
+      "sha256": "d79dce808bb3869971b11a737c5938b0ed22b4675e7ea928f1cdd71cfafd5443"
+    },
+    {
+      "sourceId": "0308",
+      "name": "Rozpažovanie s jednoručkami na rovnej lavičke",
+      "relativePath": "0308.jpg",
+      "sha256": "953c67a45b5e31dc992ac233c69ed83fa734126e655614fad31f7b0ac743917f"
+    },
+    {
+      "sourceId": "0313",
+      "name": "Kladivový zdvih s jednoručkami",
+      "relativePath": "0313.jpg",
+      "sha256": "1a317da3dc5efbd53f454da1b5e42c91c47495a91424ad138ecd896274fa6d6c"
+    },
+    {
+      "sourceId": "0319",
+      "name": "Rozpažovanie s jednoručkami na šikmej lavičke",
+      "relativePath": "0319.jpg",
+      "sha256": "9d343039d458db212a263cb18fc47a92ed0e8993d044ec600007ab12ef62a980"
+    },
+    {
+      "sourceId": "0320",
+      "name": "Kladivový zdvih na šikmej lavičke",
+      "relativePath": "0320.jpg",
+      "sha256": "f7980262943d42e8510d5347129dbf24d99c5954c48bfd3d90b2fcb9d64368c5"
+    },
+    {
+      "sourceId": "0326",
+      "name": "Upažovanie hrudníkom na šikmej lavičke",
+      "relativePath": "0326.jpg",
+      "sha256": "7c0cc829572226bc351c48200c758f7bee629c9ac90188e112494c1bff981f58"
+    },
+    {
+      "sourceId": "0334",
+      "name": "Upažovanie s jednoručkami",
+      "relativePath": "0334.jpg",
+      "sha256": "7a1bb671065ca49c21917ef2b6938bcc6db782a8b8b09bc7a4dd23089aa2bd2d"
+    },
+    {
+      "sourceId": "0336",
+      "name": "Výpad vpred s jednoručkami",
+      "relativePath": "0336.jpg",
+      "sha256": "5869dd79fa5fe16dd25241d57020f08b323f7cb6bdb5c63f1339ffa9e4862d89"
+    },
+    {
+      "sourceId": "0347",
+      "name": "Pronácia predlaktia s jednoručkou v ľahu",
+      "relativePath": "0347.jpg",
+      "sha256": "d6d4d2f233c208705209ada0738d53cfa1808bf649f1a326473d930831d938a8"
+    },
+    {
+      "sourceId": "0349",
+      "name": "Supinácia predlaktia s jednoručkou v ľahu",
+      "relativePath": "0349.jpg",
+      "sha256": "baf0650883e00d085b51b4b4b05f4c205f3a43eeb2a4a57c805f8808f74235a1"
+    },
+    {
+      "sourceId": "0355",
+      "name": "Upažovanie s jednou jednoručkou",
+      "relativePath": "0355.jpg",
+      "sha256": "6b7c189087521a32b6e0975f8d6e37f8d86e4b83dcaf9506c18222499b986ae9"
+    },
+    {
+      "sourceId": "0358",
+      "name": "Ohýbanie zápästia s jednoručkou nadhmatom",
+      "relativePath": "0358.jpg",
+      "sha256": "9b0abd29753570abe05fcdbeb0c437ca44a92f1f3c7976f78466dba700ab948c"
+    },
+    {
+      "sourceId": "0361",
+      "name": "Tlak jednoručky nad hlavu jednou rukou",
+      "relativePath": "0361.jpg",
+      "sha256": "5d0d424352639ee4bf604469d2113ee217bdffc9bdff5d98ef1c6278155a2450"
+    },
+    {
+      "sourceId": "0364",
+      "name": "Ohýbanie zápästia s jednoručkou podhmatom",
+      "relativePath": "0364.jpg",
+      "sha256": "d0671f24a88d6f237427e448c2d9fb22c18dacea9636d307d602b58271a12cb1"
+    },
+    {
+      "sourceId": "0380",
+      "name": "Upažovanie v predklone",
+      "relativePath": "0380.jpg",
+      "sha256": "ee0efd2dd241f71e43f9fb2cc0847e82163d0c928f1ba2efed63e5110c156560"
+    },
+    {
+      "sourceId": "0381",
+      "name": "Výpad vzad s jednoručkami",
+      "relativePath": "0381.jpg",
+      "sha256": "292ca55f4a03351e46962fe7890b79a2df8c0b8527557c7f53ad2caff2bba069"
+    },
+    {
+      "sourceId": "0396",
+      "name": "Upažovanie s jednoručkami v sede",
+      "relativePath": "0396.jpg",
+      "sha256": "265e5a02ced803a4e911ce6a87ed4d76eb0632aeaa93342a179e9c8932d0f228"
+    },
+    {
+      "sourceId": "0400",
+      "name": "Výpon s jednoručkou v sede jednou nohou",
+      "relativePath": "0400.jpg",
+      "sha256": "bde70169a275406faf25f223c1c71a3fdfb4ec51bafed23c0908e316a796839e"
+    },
+    {
+      "sourceId": "0404",
+      "name": "Tlak jednoručiek v sede neutrálnym úchopom",
+      "relativePath": "0404.jpg",
+      "sha256": "ea5ed64829bc9ecfc64324cae031c30a3c0e204e702eed61d86c28d25b93073f"
+    },
+    {
+      "sourceId": "0405",
+      "name": "Tlak jednoručiek nad hlavu v sede",
+      "relativePath": "0405.jpg",
+      "sha256": "4abacedd28db4cf989f7a24e4b73ed325f3aba1116110838546a4da6620b3d1f"
+    },
+    {
+      "sourceId": "0409",
+      "name": "Výpon na jednej nohe s jednoručkou",
+      "relativePath": "0409.jpg",
+      "sha256": "c38d91a658b11eb1dbcf7a4ee43d3439d93010ff39862619c7edaaacb040693a"
+    },
+    {
+      "sourceId": "0410",
+      "name": "Bulharský drep s jednoručkami",
+      "relativePath": "0410.jpg",
+      "sha256": "d93d24a369b8711393facd99ca7aed3ff77e1d54f9f8f326663863b4f3f48a46"
+    },
+    {
+      "sourceId": "0411",
+      "name": "Drep na jednej nohe s jednoručkami",
+      "relativePath": "0411.jpg",
+      "sha256": "b23abfaa0beabecfa4001a4509b6efa9469f8e9bfd27c6fa7afcde5fb6102f13"
+    },
+    {
+      "sourceId": "0413",
+      "name": "Drep s jednoručkami pri bokoch",
+      "relativePath": "0413.jpg",
+      "sha256": "d40df3a6b639509d5f2d3807a8012a03c63206937c95cb64ba0de8e0e4a25a62"
+    },
+    {
+      "sourceId": "0417",
+      "name": "Výpony s jednoručkami",
+      "relativePath": "0417.jpg",
+      "sha256": "e34cd568e66c9b613323cbdff72d0c43fc4aab1fe4eee1277db3d27b3cfe168f"
+    },
+    {
+      "sourceId": "0431",
+      "name": "Výstup na debnu s jednoručkami",
+      "relativePath": "0431.jpg",
+      "sha256": "5db9530565a487ff2599d46be269c345d418e1b879f14564b5b9dd465e99236e"
+    },
+    {
+      "sourceId": "0464",
+      "name": "Plank s rotáciou trupu",
+      "relativePath": "0464.jpg",
+      "sha256": "7a85c7f2ddb4026521c72f467cf3e99db89dd86a43bb53b84485241a2d2fba4b"
+    },
+    {
+      "sourceId": "0475",
+      "name": "Zdvíhanie vystretých nôh vo vise",
+      "relativePath": "0475.jpg",
+      "sha256": "913f06ef31b0088ec1a31fe799465e0bac4fbe4a284d6ee6917f9f37bde74c52"
+    },
+    {
+      "sourceId": "0493",
+      "name": "Kľuk s rukami na lavičke",
+      "relativePath": "0493.jpg",
+      "sha256": "8d8dac111d35c50bc1716f3d093dca28a95bbc5fc19e2a71140c11d2ca158ce5"
+    },
+    {
+      "sourceId": "0501",
+      "name": "Angličák s roznožením vo vzpore",
+      "relativePath": "0501.jpg",
+      "sha256": "39d9e2992328ab7ef9063233e577b60e1573bd2fc9065e4d97ca25ec9e177ba0"
+    },
+    {
+      "sourceId": "0534",
+      "name": "Goblet drep s kettlebellom",
+      "relativePath": "0534.jpg",
+      "sha256": "05f6a1690b7ce790d879e7d580c1cc78186a4ce63784993c0a2731f0c355a1ec"
+    },
+    {
+      "sourceId": "0536",
+      "name": "Výpad s podaním kettlebellu pod stehnom",
+      "relativePath": "0536.jpg",
+      "sha256": "b1ee7ff323f1038e334a5512b6237043bca06509cd705e2d5fbb26f7888f21bd"
+    },
+    {
+      "sourceId": "0549",
+      "name": "Švih s kettlebellom",
+      "relativePath": "0549.jpg",
+      "sha256": "6aca45abcf3153a19d15909b5dd167d87c7769c2221bcdbab60c63e74cbf6ea7"
+    },
+    {
+      "sourceId": "0584",
+      "name": "Upažovanie na stroji",
+      "relativePath": "0584.jpg",
+      "sha256": "b1b3a22bae1a775bcb93b9203a7dcf7d76486a1f834071b302c5bc18fea8beea"
+    },
+    {
+      "sourceId": "0585",
+      "name": "Predkopávanie v sede",
+      "relativePath": "0585.jpg",
+      "sha256": "5690f3485d5d2cbb5505773ac1ca30873a1dce7e57d7bdbb7ba217f731fcd203"
+    },
+    {
+      "sourceId": "0586",
+      "name": "Zakopávanie v ľahu",
+      "relativePath": "0586.jpg",
+      "sha256": "ce85fd7435ad6439c832e17e03d65644c4de71b91c13d839b2fe7257c5af48b3"
+    },
+    {
+      "sourceId": "0594",
+      "name": "Výpony na stroji v sede",
+      "relativePath": "0594.jpg",
+      "sha256": "26ed71cc2091ef2d2ddf86f5fb0e7c9f7c3436ceb4175df2ab3f4bfc9aca2164"
+    },
+    {
+      "sourceId": "0597",
+      "name": "Roznožovanie na stroji",
+      "relativePath": "0597.jpg",
+      "sha256": "a23152c63cabdc7e4cf2fc1db3de3b98f7250205586dc8ca875fb2f1e0e0408d"
+    },
+    {
+      "sourceId": "0598",
+      "name": "Prinožovanie na stroji",
+      "relativePath": "0598.jpg",
+      "sha256": "d098feb5c9bbc653481e0fd3f2f7cb8ea8853b74eb5a4ca31ac0b1a008706d5d"
+    },
+    {
+      "sourceId": "0599",
+      "name": "Zakopávanie v sede",
+      "relativePath": "0599.jpg",
+      "sha256": "c4ae059590eda34b18b610d19921061847c0c1aa68a5d9b25e3236e7fd3fdaf5"
+    },
+    {
+      "sourceId": "0603",
+      "name": "Tlak nad hlavu na stroji",
+      "relativePath": "0603.jpg",
+      "sha256": "3aad9c34ddf6762f16555b04d1e407b70f74f2a061c37aa1803a9bb2fe5caee9"
+    },
+    {
+      "sourceId": "0605",
+      "name": "Výpony na stojacom lýtkovom stroji",
+      "relativePath": "0605.jpg",
+      "sha256": "7b1ce8db46d1d55fcf7b63be240368861356437503b52f1e4a41af83e684340e"
+    },
+    {
+      "sourceId": "0620",
+      "name": "Zdvíhanie nôh v ľahu na lavičke",
+      "relativePath": "0620.jpg",
+      "sha256": "e79861c059fac1f7de762d694edf532da2d70d60a3010e6d59024e9ae6162b90"
+    },
+    {
+      "sourceId": "0630",
+      "name": "Horolezec vo vzpore",
+      "relativePath": "0630.jpg",
+      "sha256": "44d635882ce8e34d5a0fb7d39d7f3e494b4a0ed1c2050758d7c48c9c27d582e9"
+    },
+    {
+      "sourceId": "0652",
+      "name": "Zhyb nadhmatom",
+      "relativePath": "0652.jpg",
+      "sha256": "2307ad0d284d186f8aa03aa8020ec59f474a57735e934e3e592eb0cd78cc0867"
+    },
+    {
+      "sourceId": "0659",
+      "name": "Kľuk o stenu",
+      "relativePath": "0659.jpg",
+      "sha256": "d95b6c0af62aab222aa2322ddb4bc53fe9418c26e9ae67970bbafa66c9a4c166"
+    },
+    {
+      "sourceId": "0662",
+      "name": "Kľuk",
+      "relativePath": "0662.jpg",
+      "sha256": "84b34a96966986ed50916787bcd490f0680d8ef1e738cd3c1a60a8d56cd4d1d9"
+    },
+    {
+      "sourceId": "0664",
+      "name": "Kľuk s prechodom do bočného planku",
+      "relativePath": "0664.jpg",
+      "sha256": "aefa4775c7062e2a1dbf2b76d7e85492f6b783594a2780655e471d5812968ccb"
+    },
+    {
+      "sourceId": "0673",
+      "name": "Strojové sťahovanie kladky podhmatom",
+      "relativePath": "0673.jpg",
+      "sha256": "1b3fe94cb01160260bb0e78720f4a4f2b195a48d39e9f4cca22bbacb3d53e7d7"
+    },
+    {
+      "sourceId": "0674",
+      "name": "Zhyb podhmatom",
+      "relativePath": "0674.jpg",
+      "sha256": "82694cd0601a3ab56ed4622f7030fbdec92ab2a87f05fefcaa82f7b701ba9d6f"
+    },
+    {
+      "sourceId": "0684",
+      "name": "Beh na páse",
+      "relativePath": "0684.jpg",
+      "sha256": "ede6283e5d587f01ec726676bd039a2da0fd9f58f62d96a08e323cf7f3123d04"
+    },
+    {
+      "sourceId": "0685",
+      "name": "Beh bez pásu",
+      "relativePath": "0685.jpg",
+      "sha256": "86af99466ee97921afb735883e79f0131cdf94ef9c66fd4a9f6dfe936e50155f"
+    },
+    {
+      "sourceId": "0687",
+      "name": "Ruská rotácia bez záťaže",
+      "relativePath": "0687.jpg",
+      "sha256": "17471349aef54ff389e61f811a6bcbd62f8c89a295df44ae80f69f6a731b4953"
+    },
+    {
+      "sourceId": "0688",
+      "name": "Lopatkový zhyb",
+      "relativePath": "0688.jpg",
+      "sha256": "26c5b31451708a1ec9a3aa86533ab8501b588e2b3bcd69d94c728df5fe30771f"
+    },
+    {
+      "sourceId": "0699",
+      "name": "Kľuk s dotykom ramena",
+      "relativePath": "0699.jpg",
+      "sha256": "1187da58ca07af2d23051b1eebd005516aa4eb316addf2aa48523e31e9ecacb6"
+    },
+    {
+      "sourceId": "0710",
+      "name": "Unožovanie v ľahu na boku",
+      "relativePath": "0710.jpg",
+      "sha256": "f26df6b095a0598447f37986bc564b6109c8ed061c6fa4b866690d885fdd6985"
+    },
+    {
+      "sourceId": "0716",
+      "name": "Bočné natiahnutie krku s rukou",
+      "relativePath": "0716.jpg",
+      "sha256": "311960436a82d798be4f94125c9955e0be929e6cbdc6d7cb855e9e1cce0499bd"
+    },
+    {
+      "sourceId": "0739",
+      "name": "Leg press 45°",
+      "relativePath": "0739.jpg",
+      "sha256": "805fa2e0d5a9a409d7e03160863470ce4297fba4e3bdcc0335e659b1e798b413"
+    },
+    {
+      "sourceId": "0755",
+      "name": "Hack drep v Smithovom stroji",
+      "relativePath": "0755.jpg",
+      "sha256": "ae9eccf2073e033ec930575a6313164e228e4fbec5558e09117a59871d1fc1d6"
+    },
+    {
+      "sourceId": "0765",
+      "name": "Tlak nad hlavu v sede v Smithovom stroji",
+      "relativePath": "0765.jpg",
+      "sha256": "74348e3b913e7c51649c1165b11b28bec06a7fb9b97fb34dcbc54ba7cdfc72ec"
+    },
+    {
+      "sourceId": "0768",
+      "name": "Drep v prednožení v Smithovom stroji",
+      "relativePath": "0768.jpg",
+      "sha256": "817636af152600b447e9488f6a94ffdf06c177b1418684f872422747c9127270"
+    },
+    {
+      "sourceId": "0770",
+      "name": "Drep v Smithovom stroji",
+      "relativePath": "0770.jpg",
+      "sha256": "d104e7c5025c2279f19161a8fca610cf28b0551317b61088351d56351b36cb6e"
+    },
+    {
+      "sourceId": "0773",
+      "name": "Výpony v Smithovom stroji v stoji",
+      "relativePath": "0773.jpg",
+      "sha256": "6f3b2639a6c189a5821495be73274239bfaec49c6940bc90698b8d8fe4630626"
+    },
+    {
+      "sourceId": "0798",
+      "name": "Ľahká jazda na stacionárnom bicykli",
+      "relativePath": "0798.jpg",
+      "sha256": "2a9dd013583038d8cdb1d13e49dc30aaaff164bf1302bdb5de1991e63528e7f1"
+    },
+    {
+      "sourceId": "0818",
+      "name": "Sťahovanie hornej kladky neutrálnym úchopom",
+      "relativePath": "0818.jpg",
+      "sha256": "e94ac0dce0d6a2864cff47bdcdc2500e92593a873e82e1f62b40ded569abb0bd"
+    },
+    {
+      "sourceId": "0841",
+      "name": "Zhyb s prídavnou záťažou",
+      "relativePath": "0841.jpg",
+      "sha256": "d52027b14347f3dd0ce6836f033022adcf172dd608b5ac5dff4bd66b09c0a16b"
+    },
+    {
+      "sourceId": "0845",
+      "name": "Ruská rotácia so záťažou a nohami vo vzduchu",
+      "relativePath": "0845.jpg",
+      "sha256": "b0f7062d84e6d38650ccba2a05b261ab7f3d72773bda742265b42762751533b9"
+    },
+    {
+      "sourceId": "0860",
+      "name": "Zanožovanie na kladke",
+      "relativePath": "0860.jpg",
+      "sha256": "41d534ae943f5468532c36dac8e5b1706f3ccab289b8a6679890bf1a3d276369"
+    },
+    {
+      "sourceId": "0861",
+      "name": "Veslovanie na spodnej kladke",
+      "relativePath": "0861.jpg",
+      "sha256": "19841da8d174399aca6ce58bdf04b5e68b648d24393889d4831a6e4ec622f15b"
+    },
+    {
+      "sourceId": "0872",
+      "name": "Obrátená skracovačka",
+      "relativePath": "0872.jpg",
+      "sha256": "a559dd68719225922a3007770ab6856b2590fb3396c499a96293e993e44a1ee2"
+    },
+    {
+      "sourceId": "0874",
+      "name": "Skracovačka v stoji s lanom",
+      "relativePath": "0874.jpg",
+      "sha256": "24abd2c0df57862f0ba8e55f2ea0449f5c09b9c6d457db3247a98b5b1555f180"
+    },
+    {
+      "sourceId": "0970",
+      "name": "Zhyb s odporovou gumou",
+      "relativePath": "0970.jpg",
+      "sha256": "d9c1bcbc3d74c917493ca3ab280a18799ffdd5f155eb297c44032250e85d527f"
+    },
+    {
+      "sourceId": "0972",
+      "name": "Bicyklové skracovačky s gumou",
+      "relativePath": "0972.jpg",
+      "sha256": "fc3268c22d49e225811be4e59ab9b1c8d430d8c584898e8ff1211ef7eeb9c4b2"
+    },
+    {
+      "sourceId": "0974",
+      "name": "Sťahovanie gumy úzkym úchopom",
+      "relativePath": "0974.jpg",
+      "sha256": "eb91662dd991890a2949dcb3e81aebc2c3f9e0955f9f652c452f19a99e7a1953"
+    },
+    {
+      "sourceId": "0975",
+      "name": "Kľuk úzkym úchopom s gumou",
+      "relativePath": "0975.jpg",
+      "sha256": "64c7d66e4c1e388be0b0c158482588aeb56ad6e9097975887c2e1a53677f79ef"
+    },
+    {
+      "sourceId": "0976",
+      "name": "Koncentrovaný zdvih s gumou",
+      "relativePath": "0976.jpg",
+      "sha256": "13d3ae458e812cd00791d0f26cb87f09b2daafe3f538fd1bb74ef2a41e1aeba8"
+    },
+    {
+      "sourceId": "0977",
+      "name": "Predpažovanie s gumou do strán",
+      "relativePath": "0977.jpg",
+      "sha256": "97daf85e62a8fb31b6bd9036f6bdd13bd224d216eb5ecd04c4f15656ff0dc383"
+    },
+    {
+      "sourceId": "0978",
+      "name": "Predpažovanie s gumou",
+      "relativePath": "0978.jpg",
+      "sha256": "875fc4ca10a9707800e47f248c8bdaf857dd194f4fc4f8814354d4aa440401ff"
+    },
+    {
+      "sourceId": "0979",
+      "name": "Pallofov tlak s gumou v stoji",
+      "relativePath": "0979.jpg",
+      "sha256": "e61bea12cfdbe244ac602424d5839adef9740cb9cc8be36170e86ae6fa3691c4"
+    },
+    {
+      "sourceId": "0988",
+      "name": "Príťah gumy v stoji jednou rukou",
+      "relativePath": "0988.jpg",
+      "sha256": "745ff44b48ff0fafca7a73111906d3f8ecb0515c404a43f854f8da88fb85fc35"
+    },
+    {
+      "sourceId": "0990",
+      "name": "Veslovanie s gumou a rotáciou v sede",
+      "relativePath": "0990.jpg",
+      "sha256": "11e00b5a7f0711b71afad3b8b5f9ece53cee1416480a9b720ccfe9aa899c358d"
+    },
+    {
+      "sourceId": "0992",
+      "name": "Sed-ľah s tlakom gumy",
+      "relativePath": "0992.jpg",
+      "sha256": "f911f96dc63c63f2aa28ffb5f7637e7dde4abd4243064ee7476aca783d5a9431"
+    },
+    {
+      "sourceId": "0993",
+      "name": "Obrátené rozpažovanie s gumou",
+      "relativePath": "0993.jpg",
+      "sha256": "f2f9440005ff1e0e99d7894bda61a258c63f862ca4b28c28ddafd3eef69b10d0"
+    },
+    {
+      "sourceId": "0997",
+      "name": "Tlak s gumou nad hlavu",
+      "relativePath": "0997.jpg",
+      "sha256": "5e93a4624a36dbce26946140a4d0f2dc8b1a0e80f09ac11faa448c612c047431"
+    },
+    {
+      "sourceId": "0999",
+      "name": "Výpon na jednej nohe s gumou",
+      "relativePath": "0999.jpg",
+      "sha256": "7cbe96f9751d3edaf38f6a49b6cd6a5ec77d9a93970e63e41e5b7f65bf6c3b91"
+    },
+    {
+      "sourceId": "1002",
+      "name": "Zdvíhanie vystretých nôh v ľahu s gumou",
+      "relativePath": "1002.jpg",
+      "sha256": "9b4251e4cf03e8908062e72261ba94262517500ab55971b3f0844f25801530c8"
+    },
+    {
+      "sourceId": "1004",
+      "name": "Drep s odporovou gumou",
+      "relativePath": "1004.jpg",
+      "sha256": "a0fdd1e68844bad91bac6aab78533d30518dd887abe24cfbdb7bcae3886a988a"
+    },
+    {
+      "sourceId": "1005",
+      "name": "Skracovačka v stoji s gumou",
+      "relativePath": "1005.jpg",
+      "sha256": "b98547dccd3cf549b69baba8ef2ea4a1c7b11e827bd209db0a6313c53fa0fa22"
+    },
+    {
+      "sourceId": "1007",
+      "name": "Rotačná skracovačka v stoji s gumou",
+      "relativePath": "1007.jpg",
+      "sha256": "74b8580b97d1799ab42f633b47ab42ecdf7f638243def81dcd6c75218455b74a"
+    },
+    {
+      "sourceId": "1008",
+      "name": "Výstup na debnu s gumou",
+      "relativePath": "1008.jpg",
+      "sha256": "8f05d1b90f233a2b5a25edd49c1dbee073f10085c47dfa8045e5a101893ba285"
+    },
+    {
+      "sourceId": "1011",
+      "name": "Rotácia trupu v sede s gumou",
+      "relativePath": "1011.jpg",
+      "sha256": "11b5e5e8356e77326aeda54c988fea0c63bfa99c25aa7ed0f33eea7318145d6d"
+    },
+    {
+      "sourceId": "1013",
+      "name": "Sťahovanie gumy podhmatom",
+      "relativePath": "1013.jpg",
+      "sha256": "27ea95bcb7d0ba741601b93e018d49a00420da1d79fcd7336a785c0d29ad2037"
+    },
+    {
+      "sourceId": "1017",
+      "name": "Zdvíhanie gumy do Y",
+      "relativePath": "1017.jpg",
+      "sha256": "408b3d24ea46ac37ef02023ec52b05e641ff0db3c112323e0fdfccca89a8c112"
+    },
+    {
+      "sourceId": "1018",
+      "name": "Krčenie ramien s gumou",
+      "relativePath": "1018.jpg",
+      "sha256": "a8714f00baf2d8505f4fb9a3108ce69bbaed98d57e501848de76556ac48fc96c"
+    },
+    {
+      "sourceId": "1022",
+      "name": "Príťah gumy k zadným ramenám",
+      "relativePath": "1022.jpg",
+      "sha256": "0a033ed8400e7ddc7cceeac18594d2da689e7ddb9b2163f73e80b4cd2de1165e"
+    },
+    {
+      "sourceId": "1160",
+      "name": "Angličák",
+      "relativePath": "1160.jpg",
+      "sha256": "ee21a0082d6683d412421c4af9caecdd301f987f40cc9343cd3d45bcc3d42852"
+    },
+    {
+      "sourceId": "1201",
+      "name": "Angličák s jednoručkami",
+      "relativePath": "1201.jpg",
+      "sha256": "f7bb059bf93cadcc69a85fe5aedbea04c5090d3ba28dcafc25b574655ac021c0"
+    },
+    {
+      "sourceId": "1254",
+      "name": "Tlak na lavičke s odporovou gumou",
+      "relativePath": "1254.jpg",
+      "sha256": "fbb69372fa77c5a1a5a6c9fdd625f33c88bd1c2d880a3f9a684ccc630c29fbed"
+    },
+    {
+      "sourceId": "1257",
+      "name": "Šikmý bench press podhmatom",
+      "relativePath": "1257.jpg",
+      "sha256": "6f1eaf6648739bde73a33720599bcd3bab2978fdf25a93fee93d1e008751a312"
+    },
+    {
+      "sourceId": "1260",
+      "name": "Tlak kladky zhora jednou rukou",
+      "relativePath": "1260.jpg",
+      "sha256": "3f2b76fdbb7db7efe5788d3d76ef48d524b995c41b0ad7e96edbeb313cf7b95b"
+    },
+    {
+      "sourceId": "1262",
+      "name": "Jednoručné rozpažovanie na vysokej kladke",
+      "relativePath": "1262.jpg",
+      "sha256": "ae77cc075b316cfc7b47ca3ac61cbf5e36f1a8a8f1c73ba3a1e63383f32b3548"
+    },
+    {
+      "sourceId": "1265",
+      "name": "Šikmý tlak kladky jednou rukou",
+      "relativePath": "1265.jpg",
+      "sha256": "05f54e5dc6d9b5537674d8f98dcbab425fff21d3f4a3c8ebc8714ed27ce71e01"
+    },
+    {
+      "sourceId": "1277",
+      "name": "Rozpažovanie s jednoručkami na fitlopte",
+      "relativePath": "1277.jpg",
+      "sha256": "ffb60d39b67b0efb131e17ce023f26c37aba4bc80b541a0cd874da1c7dcab4ef"
+    },
+    {
+      "sourceId": "1279",
+      "name": "Jednoručné rozpažovanie na šikmej lavičke",
+      "relativePath": "1279.jpg",
+      "sha256": "8589444de7b1f867a3ae90ac2b5e41120ac7c1178111c3b38dfdf3814782b889"
+    },
+    {
+      "sourceId": "1283",
+      "name": "Šikmý tlak s jednoručkami na fitlopte",
+      "relativePath": "1283.jpg",
+      "sha256": "bc854a12f51fd85a47231af2214ce69ddf607fdc775b299a8d95b67343be983e"
+    },
+    {
+      "sourceId": "1285",
+      "name": "Jednoručné rozpažovanie na rovnej lavičke",
+      "relativePath": "1285.jpg",
+      "sha256": "a78af5379acfaf0a9d862fe59d2c301bde0d84d87e0c92fd19db0f40cb800fea"
+    },
+    {
+      "sourceId": "1314",
+      "name": "Extenzia chrbta na fitlopte",
+      "relativePath": "1314.jpg",
+      "sha256": "3df7e1b2adb756e80350fd99197f93a24480adf5d176f377947fdd9fd3542146"
+    },
+    {
+      "sourceId": "1316",
+      "name": "Pullover s činkou a pokrčenými lakťami",
+      "relativePath": "1316.jpg",
+      "sha256": "993ac3b309c8866d44229ff19fdd5de24d1142506da3a67912f68c686ccd1080"
+    },
+    {
+      "sourceId": "1317",
+      "name": "Príťah činky podhmatom na šikmej lavičke",
+      "relativePath": "1317.jpg",
+      "sha256": "2ae1ba7e2c81f1f1098c7b6fd80e9e8dc9abb8fff45a406f0908da0fce5b31b0"
+    },
+    {
+      "sourceId": "1321",
+      "name": "Veslovanie s lanom z vyvýšenej polohy",
+      "relativePath": "1321.jpg",
+      "sha256": "39c13b593752812704d9d07f9a2194d0d82c532534e68576b2c58d68bc411b8e"
+    },
+    {
+      "sourceId": "1323",
+      "name": "Veslovanie na spodnej kladke s lanom",
+      "relativePath": "1323.jpg",
+      "sha256": "001f2584e2174d334f36536523b309967f8c6eeecc8ab469f21ee38f22a0261e"
+    },
+    {
+      "sourceId": "1368",
+      "name": "Krúženie členkom",
+      "relativePath": "1368.jpg",
+      "sha256": "32c7d38e664a547d71fc54e4ea65a2b33a304cc2ece71f21b4118ebf15802b19"
+    },
+    {
+      "sourceId": "1370",
+      "name": "Výpony s činkou na podlahe",
+      "relativePath": "1370.jpg",
+      "sha256": "0fa1043bb2924a6bdd377f9aa7a2a40f0b47391403a6efa92772120df385ae63"
+    },
+    {
+      "sourceId": "1372",
+      "name": "Výpony v stoji s činkou",
+      "relativePath": "1372.jpg",
+      "sha256": "04b43bfb77f3aeac1afa66c2827f9899fd230f43398605f4700a7d18e92d0b22"
+    },
+    {
+      "sourceId": "1373",
+      "name": "Výpony v stoji",
+      "relativePath": "1373.jpg",
+      "sha256": "65215d7d62087150446c58727877463d963f065f4d10ab855a4ce9edd3eb803b"
+    },
+    {
+      "sourceId": "1379",
+      "name": "Výpony s jednoručkami v sede",
+      "relativePath": "1379.jpg",
+      "sha256": "af61c18587419cf51311a575e33000b435ac09c0c91993a540d327eaca783ced"
+    },
+    {
+      "sourceId": "1383",
+      "name": "Výpony v hack stroji",
+      "relativePath": "1383.jpg",
+      "sha256": "5c35a4984f88ba7e2f98229e6c980721281d1ae360be6ee7403c8fd96e337fb2"
+    },
+    {
+      "sourceId": "1391",
+      "name": "Výpony na leg presse",
+      "relativePath": "1391.jpg",
+      "sha256": "17ce263813d55a25dbf27d2252535ed95cf55c207a1d9aa3363258be7e240bda"
+    },
+    {
+      "sourceId": "1392",
+      "name": "Výpon na leg presse jednou nohou",
+      "relativePath": "1392.jpg",
+      "sha256": "4a4dae980c23ef364edc44785ece893e89a903358a54c08f55ff9f510c1727d3"
+    },
+    {
+      "sourceId": "1403",
+      "name": "Úklon hlavy na boku",
+      "relativePath": "1403.jpg",
+      "sha256": "291fb8d6711aa03bc3fdaa7b7ff8fbf08ef2fb3978d14952d05620e022c2702e"
+    },
+    {
+      "sourceId": "1409",
+      "name": "Most s veľkou činkou",
+      "relativePath": "1409.jpg",
+      "sha256": "b58b7d09f20350253f7224d0014d3572c4d7d67a3261ba49f97bb0028183a96f"
+    },
+    {
+      "sourceId": "1410",
+      "name": "Bočný výpad s veľkou činkou",
+      "relativePath": "1410.jpg",
+      "sha256": "e85be8209b474933d9d9e8ac012654153a6cbf3eb369feee71ef1fa16ab9a50d"
+    },
+    {
+      "sourceId": "1411",
+      "name": "Ohýbanie zápästí s činkou nadhmatom na lavičke",
+      "relativePath": "1411.jpg",
+      "sha256": "7bd54a193885024ddc163dd3c7c0fea76b59b11213426728fd7ba8f3c5070c3c"
+    },
+    {
+      "sourceId": "1412",
+      "name": "Ohýbanie zápästí s činkou podhmatom na lavičke",
+      "relativePath": "1412.jpg",
+      "sha256": "1a8742d0b69e9836dbd10949a0e7521d5277cbc018d7bfda3507431bad849602"
+    },
+    {
+      "sourceId": "1425",
+      "name": "Leg press 45° jednou nohou",
+      "relativePath": "1425.jpg",
+      "sha256": "8520765464761909ec56a1e8ae0ce0d77d81901e73f500ba8c2ac50408dec6d3"
+    },
+    {
+      "sourceId": "1429",
+      "name": "Široký zhyb nadhmatom",
+      "relativePath": "1429.jpg",
+      "sha256": "4358716b2f26f75a7f80d43998aa9ae14281b599ec1aa4ec11c8214374b7c2fd"
+    },
+    {
+      "sourceId": "1430",
+      "name": "Kľuky na bradlách na hrudník",
+      "relativePath": "1430.jpg",
+      "sha256": "f9a5946bb08c0221987e114747887dac63dbd24358c5a5e3072d3fefedf6f88f"
+    },
+    {
+      "sourceId": "1433",
+      "name": "Predný drep v Smithovom stroji",
+      "relativePath": "1433.jpg",
+      "sha256": "f2c22412f821a4e4104c5c54532ddacb73f1547db75210db1662230ca161e226"
+    },
+    {
+      "sourceId": "1436",
+      "name": "Drep s činkou vysoko na chrbte",
+      "relativePath": "1436.jpg",
+      "sha256": "31e5af22fa2e53e78dd43998c9df8ab524f40ed5a29d364191b3c131cd644df7"
+    },
+    {
+      "sourceId": "1456",
+      "name": "Tlak činky v stoji úzkym úchopom",
+      "relativePath": "1456.jpg",
+      "sha256": "0d72a6ad0c91311bfb9e211bb3a58d8fb4be7b0359ef5a34fcab7f11d06052ba"
+    },
+    {
+      "sourceId": "1457",
+      "name": "Tlak činky v stoji širokým úchopom",
+      "relativePath": "1457.jpg",
+      "sha256": "26438a6685ad31737da8e8bbf864899aeb9e83fe0ba60c1a983e954860703592"
+    },
+    {
+      "sourceId": "1459",
+      "name": "Rumunský mŕtvy ťah s jednoručkami",
+      "relativePath": "1459.jpg",
+      "sha256": "c86bf3994fd56f4f5064671f1173284858a6dfcc1ce86952f08de3b97aa8d7fa"
+    },
+    {
+      "sourceId": "1545",
+      "name": "Zercherov drep",
+      "relativePath": "1545.jpg",
+      "sha256": "5733963efdd98c21066fbf3550d896cd6db15047038db5a8a22f78aa2f2ce4da"
+    },
+    {
+      "sourceId": "1648",
+      "name": "Striedavý kladivový zdvih v sede",
+      "relativePath": "1648.jpg",
+      "sha256": "fe4f665cb188f68ef3d2ca5f829f58c16cc1d39deb1f531f117b5d77c1ba181c"
+    },
+    {
+      "sourceId": "1654",
+      "name": "Bicepsový zdvih s jednoručkami nadhmatom",
+      "relativePath": "1654.jpg",
+      "sha256": "a2247da91692684eb3fc415365e35171176501d199a5a853646eed97e83f6ba1"
+    },
+    {
+      "sourceId": "1678",
+      "name": "Kladivový zdvih v sede",
+      "relativePath": "1678.jpg",
+      "sha256": "94a3b1713ef2074e35f9d3084bda613d8bad952206e51af928aa782d47f6624b"
+    },
+    {
+      "sourceId": "1728",
+      "name": "Tricepsové zapažovanie na kladke oboma rukami",
+      "relativePath": "1728.jpg",
+      "sha256": "fd8609a6c0b9dcdd7f24d2b6f1e2c475ba2ac79a9eda04ec5f8e44d7e5c15239"
+    },
+    {
+      "sourceId": "1757",
+      "name": "Mŕtvy ťah na jednej nohe s jednoručkami",
+      "relativePath": "1757.jpg",
+      "sha256": "cca0ec587afe345a15beacc30282a8edbfd120e42cbecf1e2800f1c33b206803"
+    },
+    {
+      "sourceId": "1760",
+      "name": "Goblet drep s jednoručkou",
+      "relativePath": "1760.jpg",
+      "sha256": "ccd49f37fbc5eb3d47ee268d6ea92adcc3e74b2733a7e587519b3344122d271e"
+    },
+    {
+      "sourceId": "2135",
+      "name": "Plank so záťažou",
+      "relativePath": "2135.jpg",
+      "sha256": "a0c3afe52eb5393788c1f8e5898d0081efff9aaeff867b86264e4c38f3f263c3"
+    },
+    {
+      "sourceId": "2138",
+      "name": "Jazda na stacionárnom bicykli",
+      "relativePath": "2138.jpg",
+      "sha256": "a1c6b2f2ee117d9e3b76243e72a1c118a1820826d9a97765e5ae8a27d089e35e"
+    },
+    {
+      "sourceId": "2141",
+      "name": "Chôdza na eliptickom trenažéri",
+      "relativePath": "2141.jpg",
+      "sha256": "eaf19c60770fb34565ae1a6ad3ffecc004d60974de63713736e33a07fb345309"
+    },
+    {
+      "sourceId": "2287",
+      "name": "Striedavý leg press",
+      "relativePath": "2287.jpg",
+      "sha256": "cf7b7a1ba330ccd7f8223532f004a1d17abb8991952feef61a2c5b3ad9a1d4ab"
+    },
+    {
+      "sourceId": "2311",
+      "name": "Chôdza na schodovom trenažéri",
+      "relativePath": "2311.jpg",
+      "sha256": "c7d5a142c6b41b15144dc462395d91318c94e49e575e3ef888ef1611422ea937"
+    },
+    {
+      "sourceId": "2330",
+      "name": "Sťahovanie hornej kladky nadhmatom",
+      "relativePath": "2330.jpg",
+      "sha256": "2cf856dfcb2f9ac914e11ff33431f7fedd56bee2fa2c348f5e7b357bc3e0cd09"
+    },
+    {
+      "sourceId": "2333",
+      "name": "Zdvíhanie vystretých nôh v závesných opierkach",
+      "relativePath": "2333.jpg",
+      "sha256": "f1b056e3a4806f45f943ed21ca32e1030348e3c3a3a501993a64f14c964140b1"
+    },
+    {
+      "sourceId": "2355",
+      "name": "Zdvíhanie pokrčených kolien v závesných opierkach",
+      "relativePath": "2355.jpg",
+      "sha256": "54666c45772b7ba3eb835ce8712316cab04c5e5533f92ab66cb28f45e01f2cb4"
+    },
+    {
+      "sourceId": "2611",
+      "name": "Horizontálny leg press jednou nohou",
+      "relativePath": "2611.jpg",
+      "sha256": "9a6631d4a0459f0993ffdecf67ce105a724ee9a74c26fc8d8468f7310bfc77c5"
+    },
+    {
+      "sourceId": "2612",
+      "name": "Skákanie cez švihadlo",
+      "relativePath": "2612.jpg",
+      "sha256": "4f79d0c234aa9562f5dbea293fb005d87b71e1ab46470289386194d2ebad4897"
+    },
+    {
+      "sourceId": "2963",
+      "name": "Zdvíhanie vystretých nôh v opore o predlaktia",
+      "relativePath": "2963.jpg",
+      "sha256": "3b58264c93287fd096bc2ad1b7e5f616253c7d15c85ebd7ab04a137b34f249be"
+    },
+    {
+      "sourceId": "3006",
+      "name": "Roznožovanie s gumou v sede",
+      "relativePath": "3006.jpg",
+      "sha256": "274fcc2bf65812df012fdac24b955ea0b821f7f2ea427ee498940ffc13fdae64"
+    },
+    {
+      "sourceId": "3007",
+      "name": "Predkopávanie s odporovou gumou",
+      "relativePath": "3007.jpg",
+      "sha256": "7e2f7ec4606a73bbd6dece6e635ae42a1c2571c8f85ab4e3d64f332ecfa019af"
+    },
+    {
+      "sourceId": "3017",
+      "name": "Pendlayov príťah činky",
+      "relativePath": "3017.jpg",
+      "sha256": "88fa6acf0b087a80853542ef5b19a7fb27b039abbdad6b4aa6374cfcc8d8554a"
+    },
+    {
+      "sourceId": "3021",
+      "name": "Lopatkový kľuk",
+      "relativePath": "3021.jpg",
+      "sha256": "e393d2c9e9e2f7eb53dc39ce8bd73173704808354d3f8895813ed2dc52b84e1b"
+    },
+    {
+      "sourceId": "3142",
+      "name": "Sumo drep v Smithovom stroji",
+      "relativePath": "3142.jpg",
+      "sha256": "33c0160783d403617670ab87fc9baa742b2a754351067566951e99f86eb8cfe5"
+    },
+    {
+      "sourceId": "3145",
+      "name": "Kľuk s dotlačením lopatiek",
+      "relativePath": "3145.jpg",
+      "sha256": "9e6d93ad5a3d946afaf2dfb0c8ca22aebf49a30888fe1a05e28314f4a18a874e"
+    },
+    {
+      "sourceId": "3168",
+      "name": "Príťah vlastnej hmotnosti v podrepe",
+      "relativePath": "3168.jpg",
+      "sha256": "a6a115ba843ee36c75cb2c0b2503fc9b3a454df3820bc55970612b9f17f66859"
+    },
+    {
+      "sourceId": "3204",
+      "name": "Sed-ľah s rukami nad hlavou",
+      "relativePath": "3204.jpg",
+      "sha256": "1b72e64f179d00b193d1ed1be966ab67541553f5a81c47e394fdef6ac84e2e73"
+    },
+    {
+      "sourceId": "3211",
+      "name": "Kľuk na kolenách",
+      "relativePath": "3211.jpg",
+      "sha256": "6d9da7f502934be3a1ef31ac216eac11b7f3d1814e12a33de8a8e91d32f5399b"
+    },
+    {
+      "sourceId": "3219",
+      "name": "Nožnicové preskoky",
+      "relativePath": "3219.jpg",
+      "sha256": "752d184ee49b84d88e7211e5fdd3bcf21760242ca1a7e6c4df1135af79c3a9da"
+    },
+    {
+      "sourceId": "3223",
+      "name": "Hviezdicové skoky",
+      "relativePath": "3223.jpg",
+      "sha256": "ce84fdcf783495ca792e9799d37005f19334e8c876e1c0473b9fe1f297d8b21a"
+    },
+    {
+      "sourceId": "3224",
+      "name": "Skoky s roznožením a vzpažením",
+      "relativePath": "3224.jpg",
+      "sha256": "a6b751cd9b1d47bce2fe06fa6ad720a74a402904e6f38365423fa722963f21b7"
+    },
+    {
+      "sourceId": "3293",
+      "name": "Lukostrelecký zhyb",
+      "relativePath": "3293.jpg",
+      "sha256": "6603773dab67eacb114c3b833591c8f3a67edf9a60a8f0a88cd5e06c8d7d4535"
+    },
+    {
+      "sourceId": "3294",
+      "name": "Lukostrelecký kľuk",
+      "relativePath": "3294.jpg",
+      "sha256": "a648c5bca8079b20e1326376d2068b35e9912bb29ffe155014437eb3ada39b09"
+    },
+    {
+      "sourceId": "3305",
+      "name": "Thruster s veľkou činkou",
+      "relativePath": "3305.jpg",
+      "sha256": "637a0cfa22f0b66abcea46b4a89c6a8bc53bf4436f39c41ade8f47315754298a"
+    },
+    {
+      "sourceId": "3360",
+      "name": "Medvedia chôdza",
+      "relativePath": "3360.jpg",
+      "sha256": "bada138f9bdb96b3295205d32a2d46ae417297d52ea8d4d61d0608c75573d50e"
+    },
+    {
+      "sourceId": "3361",
+      "name": "Korčuliarske preskoky do strán",
+      "relativePath": "3361.jpg",
+      "sha256": "2714cbe64e66331d458b40fc7ac4d70a81ef9715d464aa6a1baa2a0d3f1c1f56"
+    },
+    {
+      "sourceId": "3418",
+      "name": "Zhyb s nohami v prednožení",
+      "relativePath": "3418.jpg",
+      "sha256": "2f15c67f6525f44c7fab3711f00be0e4c4e6005cd8ccb7eba8cf50a35a9b227f"
+    },
+    {
+      "sourceId": "3544",
+      "name": "Bočný plank s oporou vo výške",
+      "relativePath": "3544.jpg",
+      "sha256": "259774d8d21c50ca73fb2dcaa1c7c5cf54df4d8647411baa9860a26ebdac5c36"
+    },
+    {
+      "sourceId": "3636",
+      "name": "Vysoké kolená s oporou o stenu",
+      "relativePath": "3636.jpg",
+      "sha256": "1aa6b35b4cf425d63d912eb3442c3bbda7ea14d39fdb0dc68b4e2e738502e1fa"
+    },
+    {
+      "sourceId": "3656",
+      "name": "Beh s krátkym krokom",
+      "relativePath": "3656.jpg",
+      "sha256": "b68ad9f3f537a2a5dc5df1c6d5302cd27e333c129b158e817fd9f9df5d3f2547"
+    },
+    {
+      "sourceId": "3666",
+      "name": "Chôdza na páse so sklonom",
+      "relativePath": "3666.jpg",
+      "sha256": "0c29cad1834fc5802436826b70a1e9d58afc8dd3cc7391c2d13690c5851e50c9"
+    },
+    {
+      "sourceId": "3667",
+      "name": "Prinožovanie spodnej nohy v ľahu",
+      "relativePath": "3667.jpg",
+      "sha256": "47c95e74ee7033168bd882b71f0fb1e3ddee42eed61c2dc8a46869324944f80f"
+    },
+    {
+      "sourceId": "3672",
+      "name": "Prešľapovanie vpred a vzad",
+      "relativePath": "3672.jpg",
+      "sha256": "e0760e89fb1ad5d3845842641cf67bc5e8a424ef3b8dbed416443434170a4ca9"
+    }
+  ]
+}

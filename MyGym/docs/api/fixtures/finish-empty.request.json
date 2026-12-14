@@ -1,0 +1,13 @@
+{
+  "operationId": "a3414793-adbb-47d1-8b0c-ecbe5c8a449d",
+  "gymId": "40bc6498-1e68-4841-9ce6-c22f81556870",
+  "finish": {
+    "operationId": "a3414793-adbb-47d1-8b0c-ecbe5c8a449d",
+    "draftId": "6585d541-5d48-49ee-bb96-405f14216095",
+    "draftRevision": 5,
+    "frozenEnd": "2026-11-15T11:57:42Z",
+    "targetGymId": "40bc6498-1e68-4841-9ce6-c22f81556870",
+    "workout": null,
+    "submitted": true
+  }
+}

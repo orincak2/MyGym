@@ -1,0 +1,6716 @@
+﻿{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "MyGym REST API",
+    "version": "0.6.1",
+    "description": "Kontrakt MyGym. Server implementuje účty, kontext fitka, načítanie Domova a Profilu, permanentky a záznam vlastných aj partnerských vstupov. Ostatné operácie opisujú plánované rozhranie. Čas v požiadavkách je ISO 8601. Intervaly filtrov sú [od, do)."
+  },
+  "servers": [
+    {
+      "url": "https://mygym.example.test/v1"
+    },
+    {
+      "url": "http://127.0.0.1:8123/v1",
+      "description": "Vývojový server MyGym Local"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/auth/register": {
+      "post": {
+        "operationId": "Register",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Credentials"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Výsledok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "operationId": "SignIn",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Credentials"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Výsledok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/auth/provider": {
+      "post": {
+        "operationId": "ProviderSignIn",
+        "description": "Simulované prihlásenie pre lokálny vývojový server v režime Development.",
+        "deprecated": true,
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "provider": {
+                    "type": "string",
+                    "enum": [
+                      "apple",
+                      "google",
+                      "facebook"
+                    ]
+                  },
+                  "credential": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "provider",
+                  "credential"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Výsledok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/auth/social/start": {
+      "post": {
+        "operationId": "StartSocialSignIn",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/SocialSignInRequest" } }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Začatý pokus o prihlásenie.",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/SocialSignInStart" } }
+            }
+          },
+          "default": { "$ref": "#/components/responses/CommandError" }
+        }
+      }
+    },
+    "/auth/social/{provider}/callback": {
+      "get": {
+        "operationId": "ReturnFromSocialProvider",
+        "description": "HTTPS návrat zo systémového prehliadača. Stav sa spotrebuje raz a server presmeruje do aplikácie s lístkom alebo výsledkom zrušenia.",
+        "security": [],
+        "parameters": [
+          { "name": "provider", "in": "path", "required": true, "schema": { "type": "string", "enum": ["google", "facebook"] } },
+          { "name": "state", "in": "query", "required": true, "schema": { "type": "string", "pattern": "^[A-F0-9]{64}$" } },
+          { "name": "code", "in": "query", "schema": { "type": "string" } },
+          { "name": "error", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "302": {
+            "description": "Návrat do aplikácie.",
+            "headers": {
+              "Location": {
+                "description": "Adresa com.companyname.mygym.auth://callback so stavom a parametrom ticket alebo error.",
+                "schema": { "type": "string", "format": "uri" }
+              }
+            }
+          },
+          "default": { "$ref": "#/components/responses/CommandError" }
+        }
+      }
+    },
+    "/auth/social/complete": {
+      "post": {
+        "operationId": "CompleteSocialSignIn",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/SocialSignInCompletion" } }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Relácia a tokeny MyGym.",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/AuthResponse" } }
+            }
+          },
+          "default": { "$ref": "#/components/responses/CommandError" }
+        }
+      }
+    },
+    "/auth/social/link/providers": {
+      "get": {
+        "operationId": "ListSocialProviderLinks",
+        "responses": {
+          "200": {
+            "description": "Nakonfigurovaní poskytovatelia a stav ich prepojenia k účtu v relácii.",
+            "content": {
+              "application/json": {
+                "schema": { "type": "array", "items": { "$ref": "#/components/schemas/SocialProviderStatus" } }
+              }
+            }
+          },
+          "default": { "$ref": "#/components/responses/CommandError" }
+        }
+      }
+    },
+    "/auth/social/link/start": {
+      "post": {
+        "operationId": "StartSocialProviderLink",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/SocialSignInRequest" } }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Začatý pokus o prepojenie k účtu v relácii.",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/SocialSignInStart" } }
+            }
+          },
+          "default": { "$ref": "#/components/responses/CommandError" }
+        }
+      }
+    },
+    "/auth/social/link/complete": {
+      "post": {
+        "operationId": "CompleteSocialProviderLink",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/SocialSignInCompletion" } }
+          }
+        },
+        "responses": {
+          "204": { "description": "Poskytovateľ prepojený s účtom v relácii." },
+          "default": { "$ref": "#/components/responses/CommandError" }
+        }
+      }
+    },
+    "/auth/refresh": {
+      "post": {
+        "operationId": "RefreshTokens",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "refreshToken": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "refreshToken"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Výsledok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionTokens"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/auth/logout": {
+      "post": {
+        "operationId": "SignOut",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {},
+                "required": []
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Operácia dokončená"
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/auth/send-verification": {
+      "post": {
+        "operationId": "RequestVerification",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {},
+                "required": []
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Výsledok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountAction"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/auth/change-verification-email": {
+      "post": {
+        "operationId": "ChangeVerificationEmail",
+        "description": "Zmení adresu účtu v relácii pred jej overením, zneplatní pôvodné kódy a pripraví nový overovací odkaz.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": { "email": { "type": "string", "format": "email", "maxLength": 254 } },
+                "required": ["email"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Nový overovací odkaz pripravený. Kód sa vracia vo vývojovom režime.",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/AccountAction" } }
+            }
+          },
+          "default": { "$ref": "#/components/responses/CommandError" }
+        }
+      }
+    },
+    "/auth/verify-email": {
+      "post": {
+        "operationId": "VerifyEmail",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "code": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "code"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Operácia dokončená"
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/auth/password-reset": {
+      "post": {
+        "operationId": "RequestPasswordReset",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "email"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Výsledok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountAction"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/auth/confirm-password-reset": {
+      "post": {
+        "operationId": "ResetPassword",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "code": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "code",
+                  "password"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Operácia dokončená"
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/me": {
+      "get": {
+        "operationId": "GetSession",
+        "responses": {
+          "200": {
+            "description": "Výsledok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Session"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/gyms": {
+      "get": {
+        "operationId": "SearchGyms",
+        "parameters": [
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Výsledok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Gym"
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/gyms/{gymId}/access-requests": {
+      "post": {
+        "operationId": "RequestAccess",
+        "parameters": [
+          {
+            "name": "gymId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {},
+                "required": []
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Výsledok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Gym"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      },
+      "get": {
+        "operationId": "ListAccessRequests",
+        "parameters": [
+          {
+            "name": "gymId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Výsledok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AccessRequest"
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/gyms/{gymId}/theme": {
+      "get": {
+        "operationId": "GetTheme",
+        "parameters": [
+          {
+            "name": "gymId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Výsledok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GymTheme"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      },
+      "put": {
+        "operationId": "SaveTheme",
+        "parameters": [
+          {
+            "name": "gymId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "$ref": "#/components/parameters/IfMatch"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GymTheme"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Výsledok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GymTheme"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/me/favorites/gym/{gymId}": {
+      "put": {
+        "operationId": "SetGymFavorite",
+        "parameters": [
+          {
+            "name": "gymId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "favorite": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "favorite"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Operácia dokončená"
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/me/active-gym": {
+      "put": {
+        "operationId": "SwitchGym",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SwitchRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Výsledok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SwitchReceipt"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/me/finish-workout-and-switch-gym": {
+      "post": {
+        "operationId": "FinishAndSwitchGym",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SwitchRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Výsledok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SwitchReceipt"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/workouts/complete": {
+      "post": {
+        "operationId": "CompleteWorkout",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SwitchRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Výsledok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SwitchReceipt"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/operations/{operationId}": {
+      "get": {
+        "operationId": "FindOperation",
+        "parameters": [
+          {
+            "name": "operationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Výsledok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SwitchReceipt"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/me/memberships": {
+      "get": {
+        "operationId": "GetMemberships",
+        "parameters": [
+          {
+            "name": "gymId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Výsledok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Entitlement"
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/gyms/{gymId}/membership-records": {
+      "get": {
+        "operationId": "FindMembers",
+        "parameters": [
+          {
+            "name": "gymId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Výsledok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/MemberRecord"
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/gyms/{gymId}/membership-links": {
+      "post": {
+        "operationId": "PairMembership",
+        "parameters": [
+          {
+            "name": "gymId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "memberId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "email": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "memberId",
+                  "email"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Operácia dokončená"
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/gyms/{gymId}/membership-products": {
+      "get": {
+        "operationId": "ListMembershipProducts",
+        "description": "Katalóg fitka. Poverená osoba vidí aj vypnuté produkty.",
+        "parameters": [
+          {
+            "name": "gymId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Výsledok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/MembershipProduct"
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      },
+      "put": {
+        "operationId": "SaveMembershipProduct",
+        "description": "Uloží konfiguráciu produktu s oprávnením MembershipManage.",
+        "parameters": [
+          {
+            "name": "gymId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MembershipProduct"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Výsledok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MembershipProduct"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/gyms/{gymId}/memberships": {
+      "post": {
+        "operationId": "IssueMembership",
+        "description": "Vydá permanentku k overenému účtu vo fitku s oprávnením MembershipManage.",
+        "parameters": [
+          {
+            "name": "gymId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MembershipIssue"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Výsledok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Entitlement"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/gyms/{gymId}/memberships/{id}/revoke": {
+      "post": {
+        "operationId": "RevokeMembership",
+        "description": "Zneplatní permanentku a uloží dôvod a autora.",
+        "parameters": [
+          {
+            "name": "gymId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 240
+                  }
+                },
+                "required": [
+                  "reason"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Operácia dokončená"
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/gyms/{gymId}/entry-areas": {
+      "get": {
+        "operationId": "ListEntryAreas",
+        "description": "Zobrazí názvy stabilných zón v tomto fitku.",
+        "parameters": [{ "name": "gymId", "in": "path", "required": true, "schema": { "type": "string", "format": "uuid" } }],
+        "responses": {
+          "200": {
+            "description": "Názvy zón fitka.",
+            "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/GymEntryArea" } } } }
+          },
+          "default": { "$ref": "#/components/responses/CommandError" }
+        }
+      },
+      "put": {
+        "operationId": "SaveEntryAreaNames",
+        "description": "Poverená osoba uloží názvy zadaných zón pre konkrétne fitko.",
+        "parameters": [{ "name": "gymId", "in": "path", "required": true, "schema": { "type": "string", "format": "uuid" } }],
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "type": "array", "minItems": 1, "maxItems": 5, "items": { "$ref": "#/components/schemas/GymEntryArea" } } } }
+        },
+        "responses": {
+          "204": { "description": "Názvy uložené." },
+          "default": { "$ref": "#/components/responses/CommandError" }
+        }
+      }
+    },
+    "/gyms/{gymId}/entry-partners": {
+      "get": {
+        "operationId": "ListEntryPartners",
+        "description": "Aktívne partnerské možnosti pre schváleného člena fitka.",
+        "parameters": [
+          {
+            "name": "gymId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Výsledok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/EntryPartnerOffer"
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/gyms/{gymId}/entry-partners/{partner}": {
+      "get": {
+        "operationId": "GetEntryPartnerSettings",
+        "description": "Správca načíta nastavenie partnera vo vlastnom fitku vrátane vypnutej ponuky.",
+        "parameters": [
+          { "name": "gymId", "in": "path", "required": true, "schema": { "type": "string", "format": "uuid" } },
+          { "name": "partner", "in": "path", "required": true, "schema": { "type": "integer", "enum": [1,2] } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Nastavenie partnera.",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/EntryPartnerSettings" } } }
+          },
+          "default": { "$ref": "#/components/responses/CommandError" }
+        }
+      },
+      "put": {
+        "operationId": "SaveEntryPartner",
+        "description": "Správca nastaví zmluvne potvrdenú prevádzku a spôsob overenia.",
+        "parameters": [
+          {
+            "name": "gymId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "partner",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "enum": [
+                1,
+                2
+              ],
+              "description": "1 = MultiSport, 2 = UpBalansea"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EntryPartnerSettings"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Operácia dokončená"
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/gyms/{gymId}/partner-entries": {
+      "post": {
+        "operationId": "ConfirmPartnerEntry",
+        "description": "Poverený pracovník eviduje už prijatý vstup z oficiálneho systému partnera.",
+        "parameters": [
+          {
+            "name": "gymId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PartnerEntryConfirmation"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Výsledok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Visit"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/gyms/{gymId}/entry-passes/{id}/confirm": {
+      "post": {
+        "operationId": "ConfirmMembershipEntry",
+        "description": "Poverený pracovník potvrdí vlastný MyGym QR pre konkrétnu aktivitu.",
+        "parameters": [
+          {
+            "name": "gymId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EntryConfirmation"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Výsledok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Visit"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/visits/{visitId}/exit-pass": {
+      "post": {
+        "operationId": "IssueExitPass",
+        "description": "Časovo obmedzený odchodový QR pre vlastníka otvorenej návštevy.",
+        "parameters": [
+          {
+            "name": "visitId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Výsledok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VisitExitPass"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/gyms/{gymId}/exit-passes/{id}/confirm": {
+      "post": {
+        "operationId": "ConfirmReaderExit",
+        "description": "Potvrdenie prijatého odchodového QR s oprávnením EntryConfirm.",
+        "parameters": [
+          {
+            "name": "gymId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "operationId": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                },
+                "required": [
+                  "operationId"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Výsledok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Visit"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/demo/entry-passes/{id}/confirm": {
+      "post": {
+        "operationId": "SimulateMembershipEntry",
+        "description": "Simuluje čítačku pre vlastný QR. Dostupné v prostredí Development.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "operationId": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                },
+                "required": [
+                  "operationId"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Výsledok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Visit"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/demo/gyms/{gymId}/partner-entries": {
+      "post": {
+        "operationId": "SimulatePartnerEntry",
+        "description": "Vytvorí vlastnú ukážkovú partnerskú návštevu v Development.",
+        "parameters": [
+          {
+            "name": "gymId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "operationId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "partner": {
+                    "type": "integer",
+                    "enum": [
+                      1,
+                      2
+                    ],
+                    "description": "1 = MultiSport, 2 = UpBalansea"
+                  },
+                  "area": {
+                    "type": "integer",
+                    "enum": [
+                      1,
+                      2,
+                      4,
+                      8,
+                      16
+                    ]
+                  }
+                },
+                "required": [
+                  "operationId",
+                  "partner",
+                  "area"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Výsledok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Visit"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/gyms/{gymId}/entry-passes": {
+      "post": {
+        "operationId": "IssueEntryPass",
+        "parameters": [
+          {
+            "name": "gymId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "entitlementId": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                },
+                "required": [
+                  "entitlementId"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Výsledok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EntryPass"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/me/visits": {
+      "get": {
+        "operationId": "GetVisits",
+        "parameters": [
+          {
+            "name": "gymId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Výsledok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Visit"
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/gyms/{gymId}/visits": {
+      "get": {
+        "operationId": "GetGymVisits",
+        "parameters": [
+          {
+            "name": "gymId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Výsledok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Visit"
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/visits/{visitId}/manual-exit": {
+      "post": {
+        "operationId": "EndVisit",
+        "parameters": [
+          {
+            "name": "visitId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {},
+                "required": []
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Operácia dokončená"
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/visits/{visitId}": {
+      "patch": {
+        "operationId": "CorrectVisit",
+        "parameters": [
+          {
+            "name": "visitId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "$ref": "#/components/parameters/IfMatch"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VisitCorrection"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Operácia dokončená"
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/gyms/{gymId}/slots": {
+      "get": {
+        "operationId": "GetSlots",
+        "parameters": [
+          {
+            "name": "gymId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Výsledok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Slot"
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      },
+      "post": {
+        "operationId": "CreateSlot",
+        "parameters": [
+          {
+            "name": "gymId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SlotEdit"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Výsledok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Slot"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/slots/{slotId}": {
+      "get": {
+        "operationId": "GetSlot",
+        "parameters": [
+          {
+            "name": "slotId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Výsledok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Slot"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      },
+      "put": {
+        "operationId": "UpdateSlot",
+        "parameters": [
+          {
+            "name": "slotId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "$ref": "#/components/parameters/IfMatch"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SlotEdit"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Výsledok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Slot"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/me/bookings": {
+      "get": {
+        "operationId": "GetBookings",
+        "responses": {
+          "200": {
+            "description": "Výsledok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Booking"
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/slots/{slotId}/bookings": {
+      "get": {
+        "operationId": "GetSlotBookings",
+        "parameters": [
+          {
+            "name": "slotId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Výsledok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Booking"
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      },
+      "post": {
+        "operationId": "Book",
+        "parameters": [
+          {
+            "name": "slotId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "$ref": "#/components/parameters/IfMatch"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BookingRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Výsledok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Booking"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/bookings/{bookingId}/cancel": {
+      "post": {
+        "operationId": "CancelBooking",
+        "parameters": [
+          {
+            "name": "bookingId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "$ref": "#/components/parameters/IfMatch"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {},
+                "required": []
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Operácia dokončená"
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/bookings/{bookingId}/decision": {
+      "post": {
+        "operationId": "DecideBooking",
+        "parameters": [
+          {
+            "name": "bookingId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "$ref": "#/components/parameters/IfMatch"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "approve": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "approve"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Operácia dokončená"
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/bookings/{bookingId}/attendance": {
+      "put": {
+        "operationId": "MarkAttendance",
+        "parameters": [
+          {
+            "name": "bookingId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "$ref": "#/components/parameters/IfMatch"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "attendance": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1,
+                      2
+                    ],
+                    "description": "0 = Unknown, 1 = Attended, 2 = NoShow"
+                  }
+                },
+                "required": [
+                  "attendance"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Operácia dokončená"
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/gyms/{gymId}/exercises": {
+      "get": {
+        "operationId": "SearchExercises",
+        "parameters": [
+          {
+            "name": "gymId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "muscle",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "scope",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "enum": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "description": "0 = Gym, 1 = Available, 2 = All, 3 = Favorites"
+            }
+          },
+          {
+            "name": "availability",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "enum": [
+                0,
+                1,
+                2
+              ],
+              "description": "0 = Available, 1 = Missing, 2 = Unverified"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "cardio",
+            "in": "query",
+            "required": false,
+            "description": "true = kardio, false = silové, vynechané = všetky",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "equipmentId",
+            "in": "query",
+            "required": false,
+            "description": "Konkrétny kus vybavenia v danom fitku",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "ownOnly",
+            "in": "query",
+            "required": false,
+            "description": "Len cviky vlastnené prihláseným používateľom",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          },
+          {
+            "name": "descending",
+            "in": "query",
+            "required": false,
+            "description": "Slovenské radenie Z–A pred stránkovaním",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Výsledok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CatalogItem"
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/exercises/{exerciseId}": {
+      "get": {
+        "operationId": "GetExercise",
+        "parameters": [
+          {
+            "name": "exerciseId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "gymId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Výsledok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExerciseDetail"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/gyms/{gymId}/equipment": {
+      "get": {
+        "operationId": "GetEquipment",
+        "parameters": [
+          {
+            "name": "gymId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Výsledok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Equipment"
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      },
+      "post": {
+        "operationId": "CreateEquipment",
+        "parameters": [
+          {
+            "name": "gymId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EquipmentEdit"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Výsledok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Equipment"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/gyms/{gymId}/execution-options/alternatives": {
+      "get": {
+        "operationId": "GetAlternatives",
+        "parameters": [
+          {
+            "name": "gymId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "exerciseId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "optionId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Výsledok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ExecutionOption"
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/me/favorites/exercise/{exerciseId}": {
+      "put": {
+        "operationId": "SetExerciseFavorite",
+        "parameters": [
+          {
+            "name": "exerciseId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "favorite": {
+                    "type": "boolean"
+                  },
+                  "gymId": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                },
+                "required": [
+                  "favorite",
+                  "gymId"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Operácia dokončená"
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/me/exercises": {
+      "post": {
+        "operationId": "CreatePersonalExercise",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "gymId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "instructions": {
+                    "type": "string"
+                  },
+                  "muscle": {
+                    "type": "string"
+                  },
+                  "scheme": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1,
+                      2,
+                      3,
+                      4
+                    ],
+                    "description": "0 = ExternalLoad, 1 = Bodyweight, 2 = Assisted, 3 = Duration, 4 = Cardio"
+                  }
+                },
+                "required": [
+                  "gymId",
+                  "name",
+                  "instructions",
+                  "muscle",
+                  "scheme"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Výsledok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Exercise"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/gyms/{gymId}/equipment/{equipmentId}": {
+      "put": {
+        "operationId": "EditEquipment",
+        "parameters": [
+          {
+            "name": "gymId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "equipmentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "$ref": "#/components/parameters/IfMatch"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EquipmentEdit"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Výsledok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Equipment"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/gyms/{gymId}/execution-options": {
+      "post": {
+        "operationId": "SaveCompatibility",
+        "parameters": [
+          {
+            "name": "gymId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "exerciseId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "equipmentIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "uuid"
+                    }
+                  },
+                  "verified": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "exerciseId",
+                  "equipmentIds",
+                  "verified"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Výsledok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExecutionOption"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/gyms/{gymId}/exercise-selection/{exerciseId}": {
+      "put": {
+        "operationId": "SetGymSelection",
+        "parameters": [
+          {
+            "name": "gymId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "exerciseId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "selected": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "selected"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Operácia dokončená"
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/users/{ownerId}/plan-overview": {
+      "get": {
+        "operationId": "GetPlanOverview",
+        "summary": "Plány, dátumy posledného tréningu a odporúčanie pre aktívne fitko.",
+        "parameters": [
+          { "name": "ownerId", "in": "path", "required": true, "schema": { "type": "string", "format": "uuid" } },
+          { "name": "gymId", "in": "query", "required": true, "schema": { "type": "string", "format": "uuid" } }
+        ],
+        "responses": {
+          "200": { "description": "Plány a odporúčania", "content": { "application/json": {
+            "schema": { "$ref": "#/components/schemas/PlanOverview" }
+          } } },
+          "default": { "$ref": "#/components/responses/CommandError" }
+        }
+      }
+    },
+    "/users/{ownerId}/plans": {
+      "get": {
+        "operationId": "GetPlans",
+        "parameters": [
+          {
+            "name": "ownerId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Výsledok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanList"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      },
+      "post": {
+        "operationId": "CreatePlan",
+        "parameters": [
+          {
+            "name": "ownerId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlanEdit"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Výsledok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Plan"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/plans/{planId}/versions": {
+      "post": {
+        "operationId": "CreatePlanVersion",
+        "parameters": [
+          {
+            "name": "planId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "$ref": "#/components/parameters/IfMatch"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlanEdit"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Výsledok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Plan"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/plans/{planId}/archive": {
+      "post": {
+        "operationId": "ArchivePlan",
+        "parameters": [
+          {
+            "name": "planId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "$ref": "#/components/parameters/IfMatch"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {},
+                "required": []
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Operácia dokončená"
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/plans/{planId}/assignments": {
+      "post": {
+        "operationId": "AssignPlan",
+        "parameters": [
+          {
+            "name": "planId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "versionId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "clientId": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                },
+                "required": [
+                  "versionId",
+                  "clientId"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Výsledok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssignedPlan"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/plan-assignments/{assignmentId}/personal-copies": {
+      "post": {
+        "operationId": "CopyAssignedPlan",
+        "parameters": [
+          {
+            "name": "assignmentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {},
+                "required": []
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Výsledok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Plan"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/workouts/{workoutId}/plan": {
+      "post": {
+        "operationId": "CreateFromWorkout",
+        "parameters": [
+          {
+            "name": "workoutId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {},
+                "required": []
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Výsledok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Plan"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/users/{ownerId}/workouts": {
+      "get": {
+        "operationId": "GetHistory",
+        "parameters": [
+          {
+            "name": "ownerId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "gymId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "exerciseId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "optionId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Výsledok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Workout"
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/workouts/{workoutId}": {
+      "get": {
+        "operationId": "GetWorkout",
+        "parameters": [
+          {
+            "name": "workoutId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Výsledok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkoutDetail"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      },
+      "patch": {
+        "operationId": "ReviseWorkout",
+        "parameters": [
+          {
+            "name": "workoutId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "$ref": "#/components/parameters/IfMatch"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WorkoutRevision"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Výsledok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkoutDetail"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/users/{ownerId}/workout-access": {
+      "get": {
+        "operationId": "AuthorizeWorkout",
+        "parameters": [
+          {
+            "name": "ownerId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "gymId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Operácia dokončená"
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/users/{ownerId}/exercise-notes/{exerciseId}/{optionId}": {
+      "get": {
+        "operationId": "GetExerciseNote",
+        "parameters": [
+          {
+            "name": "ownerId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "exerciseId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "optionId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Osobná poznámka k zvolenému cviku a stroju.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "Pre tento cvik a stroj používateľ nemá uloženú poznámku."
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      },
+      "put": {
+        "operationId": "SaveExerciseNote",
+        "parameters": [
+          {
+            "name": "ownerId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "exerciseId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "optionId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "note": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "note"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Operácia dokončená"
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/coaching/client-lookup": {
+      "post": {
+        "operationId": "FindClient",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "gymId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "email": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "gymId",
+                  "email"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Výsledok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/Person"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/coaching/assignments": {
+      "post": {
+        "operationId": "AssignClient",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "gymId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "clientId": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                },
+                "required": [
+                  "gymId",
+                  "clientId"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Výsledok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CoachLink"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/coaching/clients": {
+      "get": {
+        "operationId": "GetCoaching",
+        "responses": {
+          "200": {
+            "description": "Výsledok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CoachLink"
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/coaching/assignments/{assignmentId}/end": {
+      "post": {
+        "operationId": "EndAssignment",
+        "parameters": [
+          {
+            "name": "assignmentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {},
+                "required": []
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Operácia dokončená"
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/gyms/{gymId}/access-decisions": {
+      "post": {
+        "operationId": "DecideAccess",
+        "parameters": [
+          {
+            "name": "gymId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "userId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "status": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1,
+                      2,
+                      3,
+                      4
+                    ],
+                    "description": "0 = None, 1 = Pending, 2 = Approved, 3 = Rejected, 4 = Revoked"
+                  }
+                },
+                "required": [
+                  "userId",
+                  "status"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Operácia dokončená"
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/gyms/{gymId}/permission-grants": {
+      "get": {
+        "operationId": "GetGrants",
+        "parameters": [
+          {
+            "name": "gymId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Výsledok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Grant"
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/gyms/{gymId}/permission-grants/{userId}": {
+      "put": {
+        "operationId": "SetGrant",
+        "parameters": [
+          {
+            "name": "gymId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "permissions": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2047,
+                    "description": "Bitová maska oprávnení. Coach=1, AccessApprove=2, MembershipPair=4, VisitCorrect=8, ScheduleManage=16, AttendanceManage=32, CatalogManage=64, ThemeManage=128, Admin=256, MembershipManage=512, EntryConfirm=1024."
+                  }
+                },
+                "required": [
+                  "permissions"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Operácia dokončená"
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/me/notifications": {
+      "get": {
+        "operationId": "GetInbox",
+        "responses": {
+          "200": {
+            "description": "Výsledok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/InboxMessage"
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/me/notifications/{messageId}/read": {
+      "post": {
+        "operationId": "MarkRead",
+        "parameters": [
+          {
+            "name": "messageId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {},
+                "required": []
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Operácia dokončená"
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/me/notification-preferences": {
+      "get": {
+        "operationId": "GetNotificationPreferences",
+        "responses": {
+          "200": {
+            "description": "Výsledok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotificationPreferences"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      },
+      "put": {
+        "operationId": "SaveNotificationPreferences",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NotificationPreferences"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Operácia dokončená"
+          },
+          "default": {
+            "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "parameters": {
+      "IdempotencyKey": {
+        "name": "Idempotency-Key",
+        "in": "header",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "description": "Rovnaký kľúč a nezmenené dáta musia vrátiť pôvodný výsledok."
+      },
+      "IfMatch": {
+        "name": "If-Match",
+        "in": "header",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "pattern": "^\"[0-9]+\"$"
+        }
+      }
+    },
+    "responses": {
+      "CommandError": {
+        "description": "Chyby podľa HTTP stavu. 400/422 validácia, 401 identita, 403 oprávnenie, 404 nenájdené, 409/412 konflikt, 429 limit, 5xx výpadok.",
+        "headers": {
+          "Retry-After": {
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "Person": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string",
+            "format": "email"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "email"
+        ]
+      },
+      "Session": {
+        "type": "object",
+        "properties": {
+          "person": {
+            "$ref": "#/components/schemas/Person"
+          },
+          "provider": {
+            "type": "integer",
+            "enum": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "description": "0 = Email, 1 = Google, 2 = Facebook, 3 = Apple"
+          },
+          "verified": {
+            "type": "boolean"
+          },
+          "gymId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "person",
+          "provider",
+          "verified",
+          "gymId"
+        ]
+      },
+      "SessionTokens": {
+        "type": "object",
+        "properties": {
+          "accessToken": {
+            "type": "string"
+          },
+          "refreshToken": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "accessToken",
+          "refreshToken"
+        ]
+      },
+      "AuthResponse": {
+        "type": "object",
+        "properties": {
+          "session": {
+            "$ref": "#/components/schemas/Session"
+          },
+          "tokens": {
+            "$ref": "#/components/schemas/SessionTokens"
+          }
+        },
+        "required": [
+          "session",
+          "tokens"
+        ]
+      },
+      "SocialSignInRequest": {
+        "type": "object",
+        "properties": {
+          "provider": { "type": "integer", "enum": [1, 2, 3], "description": "1 = Google, 2 = Facebook, 3 = Apple" },
+          "challenge": { "type": "string", "pattern": "^[A-Za-z0-9_-]{43}$", "description": "Base64url odtlačok SHA-256 jednorazového dôkazu aplikácie." }
+        },
+        "required": ["provider", "challenge"]
+      },
+      "SocialSignInStart": {
+        "type": "object",
+        "properties": {
+          "state": { "type": "string", "pattern": "^[A-F0-9]{64}$" },
+          "authorizationUrl": { "type": ["string", "null"], "format": "uri", "description": "Adresa pre Google alebo Facebook v systémovom prehliadači." },
+          "nonce": { "type": ["string", "null"], "description": "Serverová hodnota odovzdaná natívnemu dialógu Apple." }
+        },
+        "required": ["state"]
+      },
+      "SocialSignInCompletion": {
+        "type": "object",
+        "properties": {
+          "verifier": { "type": "string", "pattern": "^[A-Za-z0-9_-]{43}$" },
+          "ticket": { "type": ["string", "null"], "pattern": "^[A-F0-9]{64}$" },
+          "apple": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "state": { "type": "string", "pattern": "^[A-F0-9]{64}$" },
+                  "code": { "type": "string", "minLength": 1, "maxLength": 4096 },
+                  "identityToken": { "type": "string", "minLength": 1, "maxLength": 24576 },
+                  "displayName": { "type": ["string", "null"] }
+                },
+                "required": ["state", "code", "identityToken"]
+              },
+              { "type": "null" }
+            ]
+          }
+        },
+        "required": ["verifier"],
+        "oneOf": [
+          { "required": ["ticket"], "properties": { "ticket": { "type": "string" }, "apple": { "type": "null" } } },
+          { "required": ["apple"], "properties": { "ticket": { "type": "null" }, "apple": { "type": "object" } } }
+        ]
+      },
+      "SocialProviderStatus": {
+        "type": "object",
+        "properties": {
+          "provider": { "type": "integer", "enum": [1, 2, 3] },
+          "linked": { "type": "boolean" }
+        },
+        "required": ["provider", "linked"]
+      },
+      "Credentials": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 128,
+            "writeOnly": true
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ]
+      },
+      "AccountAction": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "demoCode": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "message"
+        ]
+      },
+      "Gym": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "timeZoneId": {
+            "type": "string"
+          },
+          "address": {
+            "type": "string"
+          },
+          "iconKey": {
+            "type": "string"
+          },
+          "pickerColors": {
+            "type": "object",
+            "description": "Voliteľné farby dlaždice fitka v spoločnom výbere. Katalogizované farby sú dostupné po overení účtu.",
+            "properties": {
+              "light": { "$ref": "#/components/schemas/Palette" },
+              "dark": { "$ref": "#/components/schemas/Palette" }
+            },
+            "required": ["light", "dark"]
+          },
+          "access": {
+            "type": "integer",
+            "enum": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "description": "0 = None, 1 = Pending, 2 = Approved, 3 = Rejected, 4 = Revoked"
+          },
+          "permissions": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2047,
+            "description": "Bitová maska oprávnení. Coach=1, AccessApprove=2, MembershipPair=4, VisitCorrect=8, ScheduleManage=16, AttendanceManage=32, CatalogManage=64, ThemeManage=128, Admin=256, MembershipManage=512, EntryConfirm=1024."
+          },
+          "favorite": {
+            "type": "boolean"
+          },
+          "requiresApproval": {
+            "type": "boolean"
+          },
+          "weeklyOpeningHours": {
+            "type": ["array", "null"],
+            "description": "Týždenný rozpis v miestnom čase prevádzky. Null alebo chýbajúca hodnota označuje neznámy rozpis. Prázdne pole označuje zatvorenú prevádzku počas celého týždňa.",
+            "items": {
+              "$ref": "#/components/schemas/GymOpeningInterval"
+            }
+          },
+          "announcement": {
+            "description": "Voliteľný oznam pre schválených členov fitka. Chýbajúca alebo null hodnota znamená, že fitko nemá oznam.",
+            "anyOf": [{ "$ref": "#/components/schemas/GymAnnouncement" }, { "type": "null" }]
+          },
+          "coordinates": {
+            "description": "Voliteľné súradnice vstupu do fitka pre schváleného člena.",
+            "type": ["object", "null"],
+            "properties": {
+              "latitude": { "type": "number", "minimum": -90, "maximum": 90 },
+              "longitude": { "type": "number", "minimum": -180, "maximum": 180 }
+            },
+            "required": ["latitude", "longitude"]
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "timeZoneId",
+          "address",
+          "iconKey",
+          "access",
+          "permissions",
+          "favorite",
+          "requiresApproval"
+        ]
+      },
+      "GymOpeningInterval": {
+        "type": "object",
+        "properties": {
+          "dayOfWeek": { "type": "integer", "minimum": 1, "maximum": 7, "description": "Deň podľa ISO od pondelka 1 po nedeľu 7." },
+          "startMinute": { "type": "integer", "minimum": 0, "maximum": 1439 },
+          "endMinute": { "type": "integer", "minimum": 1, "maximum": 1440, "description": "Koniec intervalu v minútach. Musí byť po začiatku. Hodnota 1440 označuje koniec dňa." }
+        },
+        "required": ["dayOfWeek", "startMinute", "endMinute"]
+      },
+      "GymAnnouncement": {
+        "type": "object",
+        "properties": {
+          "title": { "type": "string" },
+          "message": { "type": ["string", "null"] },
+          "imageUrl": { "type": ["string", "null"], "description": "Adresa verejného obrázka cez HTTPS alebo relatívna cesta voči API." },
+          "imageOnly": { "type": "boolean", "default": false, "description": "Pri true je obrázok hotový banner. Title a message poskytujú prístupný text a náhradu pri chýbajúcej grafike." }
+        },
+        "required": ["title"]
+      },
+      "Palette": {
+        "type": "object",
+        "properties": {
+          "background": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "surface": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "text": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "muted": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "accent": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "onAccent": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "error": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "border": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          }
+        },
+        "required": [
+          "background",
+          "surface",
+          "text",
+          "muted",
+          "accent",
+          "onAccent",
+          "error",
+          "border"
+        ]
+      },
+      "GymTheme": {
+        "type": "object",
+        "properties": {
+          "gymId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "version": {
+            "type": "integer"
+          },
+          "light": {
+            "$ref": "#/components/schemas/Palette"
+          },
+          "dark": {
+            "$ref": "#/components/schemas/Palette"
+          },
+          "fontKey": {
+            "type": "string"
+          },
+          "radius": {
+            "type": "number",
+            "deprecated": true,
+            "description": "Pôvodná spoločná hodnota pre kompatibilitu so staršími klientmi a uloženými témami."
+          },
+          "cardRadius": {
+            "type": ["number", "null"],
+            "minimum": 0,
+            "maximum": 32,
+            "description": "Zaoblenie kariet v dp."
+          },
+          "buttonRadius": {
+            "type": ["integer", "null"],
+            "minimum": 0,
+            "maximum": 32,
+            "description": "Zaoblenie bežných tlačidiel v dp."
+          },
+          "cardOutline": {
+            "type": ["object", "null"],
+            "description": "Samostatný obrys kariet. Vynechaný objekt pri ukladaní zachová existujúce nastavenie. Prázdny objekt obnoví predvolený režim.",
+            "properties": {
+              "enabled": {
+                "type": ["boolean", "null"],
+                "description": "Zapnuté, vypnuté alebo predvolené správanie podľa obrazovky pri null."
+              },
+              "lightColor": {
+                "type": ["string", "null"],
+                "pattern": "^#[0-9A-Fa-f]{6}$",
+                "description": "Farba v svetlej téme. Pri null sa použije farba okraja zo svetlej palety."
+              },
+              "darkColor": {
+                "type": ["string", "null"],
+                "pattern": "^#[0-9A-Fa-f]{6}$",
+                "description": "Farba v tmavej téme. Pri null sa použije farba okraja z tmavej palety."
+              }
+            }
+          },
+          "logo": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "gymId",
+          "version",
+          "light",
+          "dark",
+          "fontKey",
+          "radius",
+          "logo"
+        ]
+      },
+      "SwitchRequest": {
+        "type": "object",
+        "properties": {
+          "operationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "gymId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "finish": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FinishIntent"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "operationId",
+          "gymId",
+          "finish"
+        ]
+      },
+      "FinishIntent": {
+        "type": "object",
+        "properties": {
+          "operationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "draftId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "draftRevision": {
+            "type": "integer"
+          },
+          "frozenEnd": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "targetGymId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "workout": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Workout"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "submitted": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "operationId",
+          "draftId",
+          "draftRevision",
+          "frozenEnd",
+          "targetGymId",
+          "workout",
+          "submitted"
+        ]
+      },
+      "SwitchReceipt": {
+        "type": "object",
+        "properties": {
+          "operationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "gymId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "workoutId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "operationId",
+          "gymId",
+          "workoutId"
+        ]
+      },
+      "GymEntryArea": {
+        "type": "object",
+        "properties": {
+          "area": { "type": "integer", "enum": [1,2,4,8,16], "description": "Stabilný identifikátor zóny v danom fitku." },
+          "name": { "type": "string", "minLength": 1, "maxLength": 80 }
+        },
+        "required": ["area","name"]
+      },
+      "MembershipProduct": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "gymId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "code": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9-]{1,48}$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "kind": {
+            "type": "integer",
+            "enum": [
+              0,
+              1
+            ],
+            "description": "0 = časová, 1 = počtová"
+          },
+          "areas": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 31,
+            "description": "Bitová maska zón, ktorých názvy určuje dané fitko. Kódy 1, 2, 4, 8, 16 možno kombinovať."
+          },
+          "priceCents": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Cena v centoch EUR"
+          },
+          "duration": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "termUnit": {
+            "type": "integer",
+            "enum": [
+              0,
+              1
+            ],
+            "description": "0 = dni, 1 = kalendárne mesiace"
+          },
+          "entries": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "discounted": {
+            "type": "boolean"
+          },
+          "enabled": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "gymId",
+          "code",
+          "name",
+          "kind",
+          "areas",
+          "priceCents",
+          "duration",
+          "termUnit",
+          "entries",
+          "discounted",
+          "enabled"
+        ]
+      },
+      "MembershipIssue": {
+        "type": "object",
+        "properties": {
+          "operationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "productId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "startsOn": {
+            "type": "string",
+            "format": "date"
+          },
+          "discountEligibilityConfirmed": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [
+          "operationId",
+          "productId",
+          "email",
+          "startsOn"
+        ]
+      },
+      "EntryPartnerOffer": {
+        "type": "object",
+        "properties": {
+          "partner": {
+            "type": "integer",
+            "enum": [
+              1,
+              2
+            ],
+            "description": "1 = MultiSport, 2 = UpBalansea"
+          },
+          "areas": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 31,
+            "description": "Bitová maska zón, ktorých názvy určuje dané fitko. Kódy 1, 2, 4, 8, 16 možno kombinovať."
+          },
+          "formats": {
+            "type": "integer",
+            "enum": [
+              1,
+              2,
+              3
+            ],
+            "description": "1 = oficiálna aplikácia, 2 = plastová karta, 3 = obe formy"
+          }
+        },
+        "required": [
+          "partner",
+          "areas",
+          "formats"
+        ]
+      },
+      "EntryPartnerSettings": {
+        "type": "object",
+        "properties": {
+          "venueReference": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "areas": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 31,
+            "description": "Bitová maska zón, ktorých názvy určuje dané fitko. Kódy 1, 2, 4, 8, 16 možno kombinovať."
+          },
+          "formats": {
+            "type": "integer",
+            "enum": [
+              1,
+              2,
+              3
+            ],
+            "description": "1 = oficiálna aplikácia, 2 = plastová karta, 3 = obe formy"
+          },
+          "enabled": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "venueReference",
+          "areas",
+          "formats",
+          "enabled"
+        ]
+      },
+      "EntryConfirmation": {
+        "type": "object",
+        "properties": {
+          "operationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "area": {
+            "type": "integer",
+            "enum": [
+              1,
+              2,
+              4,
+              8,
+              16
+            ]
+          }
+        },
+        "required": [
+          "operationId",
+          "area"
+        ]
+      },
+      "PartnerEntryConfirmation": {
+        "type": "object",
+        "properties": {
+          "operationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "partner": {
+            "type": "integer",
+            "enum": [
+              1,
+              2
+            ],
+            "description": "1 = MultiSport, 2 = UpBalansea"
+          },
+          "area": {
+            "type": "integer",
+            "enum": [
+              1,
+              2,
+              4,
+              8,
+              16
+            ]
+          },
+          "format": {
+            "type": "integer",
+            "enum": [
+              1,
+              2
+            ]
+          },
+          "receiptReference": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 128,
+            "description": "Referenčné číslo prijatej návštevy, ak je dostupné."
+          }
+        },
+        "required": [
+          "operationId",
+          "email",
+          "partner",
+          "area",
+          "format"
+        ]
+      },
+      "VisitExitPass": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "visitId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "payload": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "visitId",
+          "expiresAt",
+          "payload"
+        ]
+      },
+      "Entitlement": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "gymId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "userId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "integer",
+            "enum": [
+              0,
+              1,
+              2
+            ],
+            "description": "0 = časová, 1 = počtová, 2 = historická partnerská položka bez vlastného oprávnenia na vstup"
+          },
+          "validFrom": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "validUntil": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "remaining": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "productId": { "type": ["string","null"], "format": "uuid" },
+          "areas": { "type": "integer", "minimum": 1, "maximum": 31 },
+          "priceCents": { "type": ["integer","null"], "minimum": 0
+          }
+        },
+        "required": [
+          "id",
+          "gymId",
+          "userId",
+          "name",
+          "kind",
+          "validFrom",
+          "validUntil",
+          "remaining",
+          "enabled"
+        ]
+      },
+      "MemberRecord": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "memberNumber": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "linkedUserId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "memberNumber",
+          "name",
+          "linkedUserId"
+        ]
+      },
+      "EntryPass": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "gymId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "entitlementId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "payload": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "gymId",
+          "entitlementId",
+          "expiresAt",
+          "payload"
+        ]
+      },
+      "Visit": {
+        "type": "object",
+        "properties": {
+          "area": { "type": ["integer","null"], "enum": [1,2,4,8,16,null] },
+          "entitlementId": { "type": ["string","null"], "format": "uuid" },
+          "partner": { "type": ["integer","null"], "enum": [1,2,null] },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "gymId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "userId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "gymName": {
+            "type": "string"
+          },
+          "timeZoneId": {
+            "type": "string"
+          },
+          "enteredAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "exitedAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "closedAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "source": {
+            "type": "integer",
+            "enum": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "description": "0 = Open, 1 = Manual, 2 = System, 3 = DayBoundaryUnknownExit, 4 = Correction"
+          },
+          "version": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "gymId",
+          "userId",
+          "gymName",
+          "timeZoneId",
+          "enteredAt",
+          "exitedAt",
+          "closedAt",
+          "source",
+          "version"
+        ]
+      },
+      "VisitCorrection": {
+        "type": "object",
+        "properties": {
+          "visitId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "exitedAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reason": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "visitId",
+          "exitedAt",
+          "reason",
+          "version"
+        ]
+      },
+      "Slot": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "gymId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "integer",
+            "enum": [
+              0,
+              1
+            ],
+            "description": "0 = Group, 1 = Service"
+          },
+          "start": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "deadline": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "trainerId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "trainerName": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "capacity": {
+            "type": "integer"
+          },
+          "held": {
+            "type": "integer"
+          },
+          "penaltyThreshold": {
+            "type": "integer"
+          },
+          "version": {
+            "type": "integer"
+          },
+          "cancelled": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "gymId",
+          "name",
+          "kind",
+          "start",
+          "end",
+          "deadline",
+          "trainerId",
+          "trainerName",
+          "capacity",
+          "held",
+          "penaltyThreshold",
+          "version",
+          "cancelled"
+        ]
+      },
+      "SlotEdit": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "gymId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "integer",
+            "enum": [
+              0,
+              1
+            ],
+            "description": "0 = Group, 1 = Service"
+          },
+          "start": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "deadline": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "trainerId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "capacity": {
+            "type": "integer"
+          },
+          "penaltyThreshold": {
+            "type": "integer"
+          },
+          "version": {
+            "type": "integer"
+          },
+          "cancelled": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "gymId",
+          "name",
+          "kind",
+          "start",
+          "end",
+          "deadline",
+          "trainerId",
+          "capacity",
+          "penaltyThreshold",
+          "version",
+          "cancelled"
+        ]
+      },
+      "Booking": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "slot": {
+            "$ref": "#/components/schemas/Slot"
+          },
+          "person": {
+            "$ref": "#/components/schemas/Person"
+          },
+          "status": {
+            "type": "integer",
+            "enum": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "description": "0 = PendingApproval, 1 = Confirmed, 2 = Rejected, 3 = Cancelled, 4 = Expired"
+          },
+          "kind": {
+            "type": "integer",
+            "enum": [
+              0,
+              1
+            ],
+            "description": "0 = Normal, 1 = OverCapacity"
+          },
+          "reasons": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3
+          },
+          "attendance": {
+            "type": "integer",
+            "enum": [
+              0,
+              1,
+              2
+            ],
+            "description": "0 = Unknown, 1 = Attended, 2 = NoShow"
+          },
+          "version": {
+            "type": "integer"
+          },
+          "holdsSeat": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "slot",
+          "person",
+          "status",
+          "kind",
+          "reasons",
+          "attendance",
+          "version",
+          "holdsSeat"
+        ]
+      },
+      "BookingRequest": {
+        "type": "object",
+        "properties": {
+          "operationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "slotId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "version": {
+            "type": "integer"
+          },
+          "kind": {
+            "type": "integer",
+            "enum": [
+              0,
+              1
+            ],
+            "description": "0 = Normal, 1 = OverCapacity"
+          }
+        },
+        "required": [
+          "operationId",
+          "slotId",
+          "version",
+          "kind"
+        ]
+      },
+      "Exercise": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "sourceId": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "original": {
+            "type": "string"
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "muscle": {
+            "type": "string"
+          },
+          "movement": {
+            "type": "string"
+          },
+          "sourceEquipment": {
+            "type": "string"
+          },
+          "scheme": {
+            "type": "integer",
+            "enum": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "description": "0 = ExternalLoad, 1 = Bodyweight, 2 = Assisted, 3 = Duration, 4 = Cardio"
+          },
+          "defaultSide": {
+            "type": "integer",
+            "enum": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "description": "0 = Both, 1 = Left, 2 = Right, 3 = SharedDumbbells"
+          },
+          "curated": {
+            "type": "boolean"
+          },
+          "mediaKey": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ownerId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "sourceId",
+          "name",
+          "description",
+          "original",
+          "steps",
+          "muscle",
+          "movement",
+          "sourceEquipment",
+          "scheme",
+          "defaultSide",
+          "curated",
+          "mediaKey",
+          "ownerId"
+        ]
+      },
+      "CatalogItem": {
+        "type": "object",
+        "properties": {
+          "exercise": {
+            "$ref": "#/components/schemas/Exercise"
+          },
+          "availability": {
+            "type": "integer",
+            "enum": [
+              0,
+              1,
+              2
+            ],
+            "description": "0 = Available, 1 = Missing, 2 = Unverified"
+          },
+          "favorite": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "exercise",
+          "availability",
+          "favorite"
+        ]
+      },
+      "ExerciseDetail": {
+        "type": "object",
+        "properties": {
+          "exercise": {
+            "$ref": "#/components/schemas/Exercise"
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExecutionOption"
+            }
+          },
+          "favorite": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "exercise",
+          "options",
+          "favorite"
+        ]
+      },
+      "Equipment": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "gymId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "unit": {
+            "type": "integer",
+            "enum": [
+              0,
+              1,
+              2
+            ],
+            "description": "0 = None, 1 = Kg, 2 = Level"
+          },
+          "settings": {
+            "type": "string"
+          },
+          "archived": {
+            "type": "boolean"
+          },
+          "version": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "gymId",
+          "name",
+          "kind",
+          "unit",
+          "settings",
+          "archived",
+          "version"
+        ]
+      },
+      "EquipmentEdit": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "gymId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "unit": {
+            "type": "integer",
+            "enum": [
+              0,
+              1,
+              2
+            ],
+            "description": "0 = None, 1 = Kg, 2 = Level"
+          },
+          "settings": {
+            "type": "string"
+          },
+          "archived": {
+            "type": "boolean"
+          },
+          "version": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "gymId",
+          "name",
+          "kind",
+          "unit",
+          "settings",
+          "archived",
+          "version"
+        ]
+      },
+      "ExecutionOption": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "gymId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "exerciseId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "exerciseName": {
+            "type": "string"
+          },
+          "components": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Equipment"
+            }
+          },
+          "verified": {
+            "type": "boolean"
+          },
+          "scheme": {
+            "type": "integer",
+            "enum": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "description": "0 = ExternalLoad, 1 = Bodyweight, 2 = Assisted, 3 = Duration, 4 = Cardio"
+          },
+          "defaultSide": {
+            "type": "integer",
+            "enum": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "description": "0 = Both, 1 = Left, 2 = Right, 3 = SharedDumbbells"
+          },
+          "availability": {
+            "type": "integer",
+            "enum": [
+              0,
+              1,
+              2
+            ],
+            "description": "0 = Available, 1 = Missing, 2 = Unverified"
+          },
+          "unit": {
+            "type": "integer",
+            "enum": [
+              0,
+              1,
+              2
+            ],
+            "description": "0 = None, 1 = Kg, 2 = Level"
+          },
+          "equipmentName": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "gymId",
+          "exerciseId",
+          "exerciseName",
+          "components",
+          "verified",
+          "scheme",
+          "defaultSide"
+        ]
+      },
+      "OptionSnapshot": {
+        "type": "object",
+        "properties": {
+          "exerciseId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "optionId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "equipment": {
+            "type": "string"
+          },
+          "unit": {
+            "type": "integer",
+            "enum": [
+              0,
+              1,
+              2
+            ],
+            "description": "0 = None, 1 = Kg, 2 = Level"
+          },
+          "scheme": {
+            "type": "integer",
+            "enum": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "description": "0 = ExternalLoad, 1 = Bodyweight, 2 = Assisted, 3 = Duration, 4 = Cardio"
+          },
+          "defaultSide": {
+            "type": "integer",
+            "enum": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "description": "0 = Both, 1 = Left, 2 = Right, 3 = SharedDumbbells"
+          },
+          "gymId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "exerciseId",
+          "optionId",
+          "name",
+          "equipment",
+          "unit",
+          "scheme",
+          "defaultSide",
+          "gymId"
+        ]
+      },
+      "Target": {
+        "type": "object",
+        "properties": {
+          "min": {
+            "type": "number"
+          },
+          "max": {
+            "type": "number"
+          },
+          "exact": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "min",
+          "max"
+        ]
+      },
+      "SetTarget": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "integer",
+            "enum": [
+              0,
+              1,
+              2
+            ],
+            "description": "0 = Work, 1 = Warmup, 2 = Drop"
+          },
+          "side": {
+            "type": "integer",
+            "enum": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "description": "0 = Both, 1 = Left, 2 = Right, 3 = SharedDumbbells"
+          },
+          "reps": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Target"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "load": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Target"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "assistance": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Target"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "seconds": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Target"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "kilometers": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Target"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "restSeconds": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "intermediateRestSeconds": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "kind",
+          "side",
+          "reps",
+          "load",
+          "assistance",
+          "seconds",
+          "kilometers",
+          "restSeconds",
+          "intermediateRestSeconds"
+        ]
+      },
+      "PlanAlternative": {
+        "type": "object",
+        "properties": {
+          "option": {
+            "$ref": "#/components/schemas/OptionSnapshot"
+          },
+          "targets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SetTarget"
+            }
+          }
+        },
+        "required": [
+          "option",
+          "targets"
+        ]
+      },
+      "PlanItem": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "option": {
+            "$ref": "#/components/schemas/OptionSnapshot"
+          },
+          "targets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SetTarget"
+            }
+          },
+          "alternatives": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlanAlternative"
+            }
+          },
+          "superset": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "option",
+          "targets",
+          "alternatives",
+          "superset"
+        ]
+      },
+      "PlanDay": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlanItem"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "items"
+        ]
+      },
+      "PlanDocument": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "days": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlanDay"
+            }
+          }
+        },
+        "required": [
+          "name",
+          "days"
+        ]
+      },
+      "Plan": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "versionId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "ownerId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "authorId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "version": {
+            "type": "integer"
+          },
+          "document": {
+            "$ref": "#/components/schemas/PlanDocument"
+          },
+          "archived": {
+            "type": "boolean"
+          },
+          "sourceVersionId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "versionId",
+          "ownerId",
+          "authorId",
+          "version",
+          "document",
+          "archived",
+          "sourceVersionId"
+        ]
+      },
+      "PlanEdit": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "version": {
+            "type": "integer"
+          },
+          "ownerId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "document": {
+            "$ref": "#/components/schemas/PlanDocument"
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "ownerId",
+          "document"
+        ]
+      },
+      "AssignedPlan": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "trainerId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "clientId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "plan": {
+            "$ref": "#/components/schemas/Plan"
+          },
+          "personalCopyId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "trainerId",
+          "clientId",
+          "plan",
+          "personalCopyId"
+        ]
+      },
+      "PlanList": {
+        "type": "object",
+        "properties": {
+          "own": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Plan"
+            }
+          },
+          "assigned": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AssignedPlan"
+            }
+          }
+        },
+        "required": [
+          "own",
+          "assigned"
+        ]
+      },
+      "PlanOverview": {
+        "type": "object",
+        "properties": {
+          "plans": { "$ref": "#/components/schemas/PlanList" },
+          "lastWorkouts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "planId": { "type": "string", "format": "uuid" },
+                "performedOn": { "type": "string", "format": "date" }
+              },
+              "required": ["planId", "performedOn"]
+            }
+          },
+          "recommendedOwnPlanId": { "type": ["string", "null"], "format": "uuid" },
+          "recommendedAssignmentId": { "type": ["string", "null"], "format": "uuid" },
+          "hasActiveAssignments": { "type": "boolean" }
+        },
+        "required": ["plans", "lastWorkouts", "recommendedOwnPlanId", "recommendedAssignmentId", "hasActiveAssignments"]
+      },
+      "Measurements": {
+        "type": "object",
+        "properties": {
+          "reps": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "load": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "description": "Gramy pri kg, celé stupne pri jednotke Level."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "assistanceGrams": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "durationMs": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "distanceMeters": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "inclinePercent": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "resistanceLevel": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "reps",
+          "load",
+          "assistanceGrams",
+          "durationMs",
+          "distanceMeters",
+          "inclinePercent",
+          "resistanceLevel"
+        ]
+      },
+      "SetInput": {
+        "type": "object",
+        "properties": {
+          "values": {
+            "$ref": "#/components/schemas/Measurements"
+          },
+          "kind": {
+            "type": "integer",
+            "enum": [
+              0,
+              1,
+              2
+            ],
+            "description": "0 = Work, 1 = Warmup, 2 = Drop"
+          },
+          "side": {
+            "type": "integer",
+            "enum": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "description": "0 = Both, 1 = Left, 2 = Right, 3 = SharedDumbbells"
+          },
+          "rpeHalfPoints": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 2,
+                "maximum": 20
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "dropParts": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Measurements"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "values",
+          "kind",
+          "side",
+          "rpeHalfPoints",
+          "note",
+          "dropParts"
+        ]
+      },
+      "PerformedSet": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "itemId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "originalExerciseId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "option": {
+            "$ref": "#/components/schemas/OptionSnapshot"
+          },
+          "ordinal": {
+            "type": "integer"
+          },
+          "input": {
+            "$ref": "#/components/schemas/SetInput"
+          }
+        },
+        "required": [
+          "id",
+          "itemId",
+          "originalExerciseId",
+          "option",
+          "ordinal",
+          "input"
+        ]
+      },
+      "WorkoutItem": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "originalExerciseId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "option": {
+            "$ref": "#/components/schemas/OptionSnapshot"
+          },
+          "targets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SetTarget"
+            }
+          },
+          "alternatives": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlanAlternative"
+            }
+          },
+          "superset": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "skipped": {
+            "type": "boolean"
+          },
+          "originalOption": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OptionSnapshot"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "originalTargets": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/SetTarget"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "originalExerciseId",
+          "option",
+          "targets",
+          "alternatives",
+          "superset",
+          "skipped"
+        ]
+      },
+      "Workout": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "actorId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Autor je určený z identity na serveri. Prijatú hodnotu musí server overiť."
+          },
+          "ownerId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "gymId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "gymName": {
+            "type": "string"
+          },
+          "timeZoneId": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "performedOn": {
+            "type": "string",
+            "format": "date"
+          },
+          "startedAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "endedAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sourceVersionId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WorkoutItem"
+            }
+          },
+          "sets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PerformedSet"
+            }
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "version": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "actorId",
+          "ownerId",
+          "gymId",
+          "gymName",
+          "timeZoneId",
+          "name",
+          "performedOn",
+          "startedAt",
+          "endedAt",
+          "sourceVersionId",
+          "items",
+          "sets",
+          "note",
+          "version"
+        ]
+      },
+      "WorkoutRevision": {
+        "type": "object",
+        "properties": {
+          "workoutId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "setId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "input": {
+            "$ref": "#/components/schemas/SetInput"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "workoutId",
+          "setId",
+          "input",
+          "reason",
+          "version"
+        ]
+      },
+      "AuditEntry": {
+        "type": "object",
+        "properties": {
+          "actorId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "actorName": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "when": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "actorId",
+          "actorName",
+          "version",
+          "reason",
+          "when"
+        ]
+      },
+      "WorkoutDetail": {
+        "type": "object",
+        "properties": {
+          "workout": {
+            "$ref": "#/components/schemas/Workout"
+          },
+          "revisions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AuditEntry"
+            }
+          },
+          "authorName": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ownerName": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "workout",
+          "revisions",
+          "authorName",
+          "ownerName"
+        ]
+      },
+      "CoachLink": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "trainer": {
+            "$ref": "#/components/schemas/Person"
+          },
+          "client": {
+            "$ref": "#/components/schemas/Person"
+          },
+          "gymId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "startedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "endedAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "trainer",
+          "client",
+          "gymId",
+          "startedAt",
+          "endedAt"
+        ]
+      },
+      "AccessRequest": {
+        "type": "object",
+        "properties": {
+          "person": {
+            "$ref": "#/components/schemas/Person"
+          },
+          "status": {
+            "type": "integer",
+            "enum": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "description": "0 = None, 1 = Pending, 2 = Approved, 3 = Rejected, 4 = Revoked"
+          }
+        },
+        "required": [
+          "person",
+          "status"
+        ]
+      },
+      "Grant": {
+        "type": "object",
+        "properties": {
+          "person": {
+            "$ref": "#/components/schemas/Person"
+          },
+          "permissions": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2047,
+            "description": "Bitová maska oprávnení. Coach=1, AccessApprove=2, MembershipPair=4, VisitCorrect=8, ScheduleManage=16, AttendanceManage=32, CatalogManage=64, ThemeManage=128, Admin=256, MembershipManage=512, EntryConfirm=1024."
+          }
+        },
+        "required": [
+          "person",
+          "permissions"
+        ]
+      },
+      "InboxMessage": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "booking",
+              "slot",
+              "plan",
+              "coach",
+              "access"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          },
+          "gymId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "targetId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "read": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "title",
+          "body",
+          "gymId",
+          "targetId",
+          "createdAt",
+          "read"
+        ]
+      },
+      "NotificationPreferences": {
+        "type": "object",
+        "properties": {
+          "push": {
+            "type": "boolean"
+          },
+          "email": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "push",
+          "email"
+        ]
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "messageKey": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "fieldErrors": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "correlationId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "currentVersion": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "code"
+        ]
+      }
+    }
+  }
+}

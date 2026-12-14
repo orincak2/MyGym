@@ -1,0 +1,629 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="About" xml:space="preserve"><value>O aplikácii</value></data>
+  <data name="Access" xml:space="preserve"><value>Prístup do fitka</value></data>
+  <data name="AccessApproved" xml:space="preserve"><value>Prístup je schválený</value></data>
+  <data name="AccessNotFound" xml:space="preserve"><value>Žiadosť sa nenašla.</value></data>
+  <data name="AccessRequests" xml:space="preserve"><value>Žiadosti o prístup</value></data>
+  <data name="Account" xml:space="preserve"><value>Účet</value></data>
+  <data name="ActionFailed" xml:space="preserve"><value>Akciu sa nepodarilo dokončiť</value></data>
+  <data name="ActiveGym" xml:space="preserve"><value>Aktívne fitko</value></data>
+  <data name="ActiveVisit" xml:space="preserve"><value>Aktívny vstup</value></data>
+  <data name="VisitDuration" xml:space="preserve"><value>Vo fitku {0} min</value></data>
+  <data name="LeaveGym" xml:space="preserve"><value>Odísť</value></data>
+  <data name="AddAlternative" xml:space="preserve"><value>Pridať alternatívu</value></data>
+  <data name="AddClient" xml:space="preserve"><value>Pridať klienta</value></data>
+  <data name="AddDay" xml:space="preserve"><value>Pridať deň</value></data>
+  <data name="AddDropPart" xml:space="preserve"><value>Pridať časť zhadzovanej série</value></data>
+  <data name="AddEquipment" xml:space="preserve"><value>Pridať vybavenie</value></data>
+  <data name="AddExercise" xml:space="preserve"><value>Pridať cvik</value></data>
+  <data name="AddFavorite" xml:space="preserve"><value>Pridať medzi obľúbené</value></data>
+  <data name="AddSet" xml:space="preserve"><value>Pridať sériu</value></data>
+  <data name="AdjustRest" xml:space="preserve"><value>Upraviť prestávku</value></data>
+  <data name="AdvanceClock" xml:space="preserve"><value>Posunúť demo čas</value></data>
+  <data name="AdvanceMinutes" xml:space="preserve"><value>Posun v minútach</value></data>
+  <data name="All" xml:space="preserve"><value>Všetko</value></data>
+  <data name="AllGyms" xml:space="preserve"><value>Všetky fitká</value></data>
+  <data name="Alternatives" xml:space="preserve"><value>Alternatívy</value></data>
+  <data name="Appearance" xml:space="preserve"><value>Vzhľad</value></data>
+  <data name="ApplyFilters" xml:space="preserve"><value>Použiť filtre</value></data>
+  <data name="Approve" xml:space="preserve"><value>Schváliť</value></data>
+  <data name="Approved" xml:space="preserve"><value>Schválený</value></data>
+  <data name="Archive" xml:space="preserve"><value>Archivovať</value></data>
+  <data name="ArchiveEquipmentQuestion" xml:space="preserve"><value>Vybavenie zmizne z výberu. Uložené výkony zostanú v histórii.</value></data>
+  <data name="AskCoach" xml:space="preserve"><value>Poslať žiadosť trénerovi</value></data>
+  <data name="AssignClient" xml:space="preserve"><value>Priradiť klienta</value></data>
+  <data name="AssignedCoachRequired" xml:space="preserve"><value>Žiadosť nad kapacitu rieši tréner tohto termínu.</value></data>
+  <data name="AssignmentNotFound" xml:space="preserve"><value>Priradenie sa nenašlo.</value></data>
+  <data name="AssignPlan" xml:space="preserve"><value>Prideliť plán</value></data>
+  <data name="Assistance" xml:space="preserve"><value>Dopomoc (kg)</value></data>
+  <data name="Assisted" xml:space="preserve"><value>S dopomocou</value></data>
+  <data name="Attended" xml:space="preserve"><value>Prišiel</value></data>
+  <data name="Audit" xml:space="preserve"><value>História opráv</value></data>
+  <data name="Author" xml:space="preserve"><value>Autor</value></data>
+  <data name="Availability" xml:space="preserve"><value>Vykonateľnosť</value></data>
+  <data name="Available" xml:space="preserve"><value>Vykonateľný</value></data>
+  <data name="Backdated" xml:space="preserve"><value>Doplniť starší tréning</value></data>
+  <data name="Bodyweight" xml:space="preserve"><value>Vlastná váha</value></data>
+  <data name="BookingDetail" xml:space="preserve"><value>Detail termínu</value></data>
+  <data name="BookingNotFound" xml:space="preserve"><value>Rezervácia sa nenašla.</value></data>
+  <data name="Bookings" xml:space="preserve"><value>Rezervácie</value></data>
+  <data name="Both" xml:space="preserve"><value>Spoločný zápis</value></data>
+  <data name="Calendar" xml:space="preserve"><value>Kalendár</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Zrušiť</value></data>
+  <data name="ChangeVerificationEmail" xml:space="preserve"><value>Zmeniť e-mail</value></data>
+  <data name="CancelBooking" xml:space="preserve"><value>Zrušiť rezerváciu</value></data>
+  <data name="CancelBookingQuestion" xml:space="preserve"><value>Chceš zrušiť rezerváciu?</value></data>
+  <data name="CancellationDeadline" xml:space="preserve"><value>Storno do</value></data>
+  <data name="Cancelled" xml:space="preserve"><value>Zrušená</value></data>
+  <data name="CancelSlot" xml:space="preserve"><value>Zrušiť termín</value></data>
+  <data name="CancelSlotQuestion" xml:space="preserve"><value>Fitko zruší termín a upozorní rezervovaných.</value></data>
+  <data name="Capacity" xml:space="preserve"><value>Kapacita</value></data>
+  <data name="CapacityChanged" xml:space="preserve"><value>Kapacita sa zmenila. Obnov termín.</value></data>
+  <data name="Cardio" xml:space="preserve"><value>Kardio</value></data>
+  <data name="Catalog" xml:space="preserve"><value>Cviky</value></data>
+  <data name="CatalogScope" xml:space="preserve"><value>Rozsah katalógu</value></data>
+  <data name="ClearPrescription" xml:space="preserve"><value>Vymazať predpis</value></data>
+  <data name="Client" xml:space="preserve"><value>Klient</value></data>
+  <data name="ClientAlreadyAssigned" xml:space="preserve"><value>Klient už má aktívne priradenie.</value></data>
+  <data name="ClientNotFound" xml:space="preserve"><value>V tomto fitku sme nenašli voľného klienta s týmto e-mailom.</value></data>
+  <data name="Clients" xml:space="preserve"><value>Moji klienti</value></data>
+  <data name="ClientWorkout" xml:space="preserve"><value>Zapísať tréning klienta</value></data>
+  <data name="Coach" xml:space="preserve"><value>Tréner</value></data>
+  <data name="CoachAccessDescription" xml:space="preserve"><value>Tréner môže viesť tréningy klienta, prideľovať plány a čítať aj opravovať jeho tréningovú históriu naprieč fitkami. Klient dostane upozornenie.</value></data>
+  <data name="CoachAccessEnded" xml:space="preserve"><value>Trénerské oprávnenie pre tohto klienta už nie je platné.</value></data>
+  <data name="CoachMode" xml:space="preserve"><value>Prepnúť do trénerského režimu</value></data>
+  <data name="CoachRequired" xml:space="preserve"><value>Túto akciu môže vykonať tréner fitka.</value></data>
+  <data name="Compatibility" xml:space="preserve"><value>Kompatibilita vybavenia</value></data>
+  <data name="CompletedSets" xml:space="preserve"><value>potvrdených sérií</value></data>
+  <data name="Confirm" xml:space="preserve"><value>Potvrdiť</value></data>
+  <data name="ConfirmCompatibility" xml:space="preserve"><value>Potvrdiť kombináciu</value></data>
+  <data name="Confirmed" xml:space="preserve"><value>Potvrdená</value></data>
+  <data name="ConfirmEntry" xml:space="preserve"><value>Simulovať potvrdený vstup</value></data>
+  <data name="ConfirmSet" xml:space="preserve"><value>Zapísať sériu</value></data>
+  <data name="Conflict" xml:space="preserve"><value>Údaje sa medzitým zmenili.</value></data>
+  <data name="ContentLicense" xml:space="preserve"><value>Zdroje a licencie</value></data>
+  <data name="Continue" xml:space="preserve"><value>Pokračovať</value></data>
+  <data name="ContinueWorkout" xml:space="preserve"><value>Pokračovať v tréningu</value></data>
+  <data name="CardCornerRadius" xml:space="preserve"><value>Zaoblenie kariet</value></data>
+  <data name="ButtonCornerRadius" xml:space="preserve"><value>Zaoblenie tlačidiel</value></data>
+  <data name="ButtonAppearance" xml:space="preserve"><value>Tlačidlá fitka</value></data>
+  <data name="ButtonFillColor" xml:space="preserve"><value>Farba výplne</value></data>
+  <data name="ButtonTextColor" xml:space="preserve"><value>Farba textu</value></data>
+  <data name="ButtonColorHelp" xml:space="preserve"><value>Farby zadávaj v tvare #RRGGBB. Prázdne políčko použije farbu z palety fitka.</value></data>
+  <data name="CardOutline" xml:space="preserve"><value>Obrysy kariet</value></data>
+  <data name="CardOutlineDefault" xml:space="preserve"><value>Podľa obrazovky</value></data>
+  <data name="CardOutlineOn" xml:space="preserve"><value>Zapnuté</value></data>
+  <data name="CardOutlineOff" xml:space="preserve"><value>Vypnuté</value></data>
+  <data name="CardOutlineLight" xml:space="preserve"><value>Farba vo svetlej téme</value></data>
+  <data name="CardOutlineDark" xml:space="preserve"><value>Farba v tmavej téme</value></data>
+  <data name="CardOutlineHelp" xml:space="preserve"><value>Zadaj farbu v tvare #RRGGBB. Prázdne pole použije farbu okraja z témy.</value></data>
+  <data name="CornerRadiusRange" xml:space="preserve"><value>0 až {0} dp</value></data>
+  <data name="Correction" xml:space="preserve"><value>Oprava</value></data>
+  <data name="CorrectTimer" xml:space="preserve"><value>Hodiny sa zmenili. Skontroluj a uprav nameraný čas.</value></data>
+  <data name="CreatePlan" xml:space="preserve"><value>Vytvoriť plán</value></data>
+  <data name="ChooseWorkoutPlan" xml:space="preserve"><value>Vybrať plán</value></data>
+  <data name="TodayPlan" xml:space="preserve"><value>Dnešný plán</value></data>
+  <data name="OpenPlan" xml:space="preserve"><value>Otvoriť plán</value></data>
+  <data name="LastPlanWorkout" xml:space="preserve"><value>Naposledy {0}</value></data>
+  <data name="NoPlanWorkout" xml:space="preserve"><value>Bez záznamu</value></data>
+  <data name="WorkoutHistory" xml:space="preserve"><value>História tréningov</value></data>
+  <data name="CreatePlanFromWorkout" xml:space="preserve"><value>Vytvoriť plán z výkonu</value></data>
+  <data name="CreateSlot" xml:space="preserve"><value>Nový termín</value></data>
+  <data name="Dark" xml:space="preserve"><value>Tmavý</value></data>
+  <data name="DataConflict" xml:space="preserve"><value>Záznam už existuje alebo sa zmenil.</value></data>
+  <data name="Date" xml:space="preserve"><value>Dátum</value></data>
+  <data name="DayBoundaryUnknownExit" xml:space="preserve"><value>Uzavreté po polnoci</value></data>
+  <data name="DayName" xml:space="preserve"><value>Názov dňa</value></data>
+  <data name="DaysCount" xml:space="preserve"><value>dní</value></data>
+  <data name="DeadlineMinutes" xml:space="preserve"><value>Storno pred štartom (min)</value></data>
+  <data name="Decrease" xml:space="preserve"><value>Znížiť</value></data>
+  <data name="DemoAbout" xml:space="preserve"><value>Lokálne demo. Vstupy, poskytovatelia prihlásenia a doručovanie upozornení sú simulované.</value></data>
+  <data name="DemoAccount" xml:space="preserve"><value>Demo účet</value></data>
+  <data name="DemoEntryPass" xml:space="preserve"><value>Ukážkový QR vstup</value></data>
+  <data name="DemoFault" xml:space="preserve"><value>Simulovaná chyba</value></data>
+  <data name="DemoOnly" xml:space="preserve"><value>Dostupné iba v lokálnom deme.</value></data>
+  <data name="DemoPanel" xml:space="preserve"><value>Demo nástroje</value></data>
+  <data name="DemoProvider" xml:space="preserve"><value>Simulácia prihlásenia</value></data>
+  <data name="DemoReset" xml:space="preserve"><value>Simulované obnovenie hesla. Ak demo účet existuje, kód sa zobrazí tu.</value></data>
+  <data name="DemoVerification" xml:space="preserve"><value>Simulované overenie. Použi ukážkový kód zobrazený nižšie.</value></data>
+  <data name="DisableRest" xml:space="preserve"><value>Vypnúť osobnú prestávku</value></data>
+  <data name="Draft" xml:space="preserve"><value>Rozpracovaný tréning</value></data>
+  <data name="DraftChanged" xml:space="preserve"><value>Rozpracovaný tréning sa medzitým zmenil. Načítaj ho znova.</value></data>
+  <data name="Drop" xml:space="preserve"><value>Zhadzovaná séria</value></data>
+  <data name="Duration" xml:space="preserve"><value>Časové cvičenie</value></data>
+  <data name="DurationMinutes" xml:space="preserve"><value>Trvanie (min)</value></data>
+  <data name="EditEquipment" xml:space="preserve"><value>Upraviť vybavenie</value></data>
+  <data name="EditPlan" xml:space="preserve"><value>Upraviť plán</value></data>
+  <data name="EditSet" xml:space="preserve"><value>Upraviť sériu</value></data>
+  <data name="EditSlot" xml:space="preserve"><value>Upraviť termín</value></data>
+  <data name="EmailExists" xml:space="preserve"><value>Účet s týmto e-mailom už existuje.</value></data>
+  <data name="EmptyWorkout" xml:space="preserve"><value>Pridaj cvik a zapíš prvú sériu.</value></data>
+  <data name="EndCoaching" xml:space="preserve"><value>Ukončiť priradenie</value></data>
+  <data name="EndCoachingQuestion" xml:space="preserve"><value>Po ukončení tréner stratí prístup k tréningovým údajom klienta.</value></data>
+  <data name="EndVisit" xml:space="preserve"><value>Ukončiť vstup</value></data>
+  <data name="EnterExactEmail" xml:space="preserve"><value>Zadaj presný e-mail účtu.</value></data>
+  <data name="EnterVerification" xml:space="preserve"><value>Zadaj kód na overenie e-mailu.</value></data>
+  <data name="EntitlementInvalid" xml:space="preserve"><value>Vybraný vstup už nie je platný.</value></data>
+  <data name="Entries" xml:space="preserve"><value>vstupov</value></data>
+  <data name="EntryPass" xml:space="preserve"><value>Vstupný kód</value></data>
+  <data name="Equipment" xml:space="preserve"><value>Vybavenie</value></data>
+  <data name="EquipmentNote" xml:space="preserve"><value>Poznámka k vybaveniu</value></data>
+  <data name="EquipmentNotFound" xml:space="preserve"><value>Vybavenie sa nenašlo.</value></data>
+  <data name="EquipmentType" xml:space="preserve"><value>Druh vybavenia</value></data>
+  <data name="ExerciseDataAttribution" xml:space="preserve"><value>Návody vychádzajú z MIT dát projektu exercises-dataset.</value></data>
+  <data name="ExerciseDetail" xml:space="preserve"><value>Detail cviku</value></data>
+  <data name="ExerciseMediaPending" xml:space="preserve"><value>Animácia zatiaľ nie je dostupná.</value></data>
+  <data name="ExerciseNotFound" xml:space="preserve"><value>Cvik sa nenašiel.</value></data>
+  <data name="Exercises" xml:space="preserve"><value>Cviky</value></data>
+  <data name="ExercisesCount" xml:space="preserve"><value>cvikov</value></data>
+  <data name="ExerciseCountOne" xml:space="preserve"><value>cvik</value></data>
+  <data name="ExerciseCountFew" xml:space="preserve"><value>cviky</value></data>
+  <data name="AdditionalExerciseOne" xml:space="preserve"><value>ďalší cvik</value></data>
+  <data name="AdditionalExercisesFew" xml:space="preserve"><value>ďalšie cviky</value></data>
+  <data name="AdditionalExercises" xml:space="preserve"><value>ďalších cvikov</value></data>
+  <data name="ExerciseSkipped" xml:space="preserve"><value>Najprv obnov vynechaný cvik.</value></data>
+  <data name="Expired" xml:space="preserve"><value>Expirovaná</value></data>
+  <data name="ExternalLoad" xml:space="preserve"><value>Externá záťaž</value></data>
+  <data name="FaultDeliveryFailure" xml:space="preserve"><value>Chyba pri doručovaní</value></data>
+  <data name="FaultNone" xml:space="preserve"><value>Bez chyby</value></data>
+  <data name="FaultOffline" xml:space="preserve"><value>Nedostupná služba</value></data>
+  <data name="FaultSet" xml:space="preserve"><value>Simulácia bola nastavená.</value></data>
+  <data name="FaultStorageFailure" xml:space="preserve"><value>Chyba zápisu</value></data>
+  <data name="FaultTimeoutAfterCommit" xml:space="preserve"><value>Výpadok po uložení</value></data>
+  <data name="Filters" xml:space="preserve"><value>Filtre</value></data>
+  <data name="FinishWorkout" xml:space="preserve"><value>Ukončiť tréning</value></data>
+  <data name="FinishWorkoutFirst" xml:space="preserve"><value>Prebiehajúci tréning treba najprv ukončiť.</value></data>
+  <data name="Forbidden" xml:space="preserve"><value>Na túto akciu nemáš oprávnenie.</value></data>
+  <data name="ForgotPassword" xml:space="preserve"><value>Zabudnuté heslo?</value></data>
+  <data name="FullName" xml:space="preserve"><value>Meno a priezvisko</value></data>
+  <data name="FreePlaces" xml:space="preserve"><value>voľných miest</value></data>
+  <data name="FromCoach" xml:space="preserve"><value>Od trénera</value></data>
+  <data name="Full" xml:space="preserve"><value>Obsadené</value></data>
+  <data name="GetQr" xml:space="preserve"><value>Vytvoriť QR</value></data>
+  <data name="Grants" xml:space="preserve"><value>Poverenia</value></data>
+  <data name="Group" xml:space="preserve"><value>Skupinové cvičenie</value></data>
+  <data name="GymAccessRequired" xml:space="preserve"><value>Fitko ti musí schváliť prístup.</value></data>
+  <data name="GymDetail" xml:space="preserve"><value>Detail fitka</value></data>
+  <data name="GymChanged" xml:space="preserve"><value>Medzitým sa zmenilo aktívne fitko.</value></data>
+  <data name="GymLogo" xml:space="preserve"><value>Značka fitka</value></data>
+  <data name="GymManagement" xml:space="preserve"><value>Správa fitka</value></data>
+  <data name="GymNotFound" xml:space="preserve"><value>Fitko sa nenašlo.</value></data>
+  <data name="GymSelect" xml:space="preserve"><value>Pridať do výberu fitka</value></data>
+  <data name="GymUnselect" xml:space="preserve"><value>Odobrať z výberu fitka</value></data>
+  <data name="HaveAccount" xml:space="preserve"><value>Už máš účet? Prihlás sa</value></data>
+  <data name="Hide" xml:space="preserve"><value>Skryť</value></data>
+  <data name="HidePasswordConfirmation" xml:space="preserve"><value>Skryť potvrdenie hesla</value></data>
+  <data name="History" xml:space="preserve"><value>História</value></data>
+  <data name="Home" xml:space="preserve"><value>Domov</value></data>
+  <data name="ChangeExecution" xml:space="preserve"><value>Cvik alebo vybavenie</value></data>
+  <data name="CheckAccess" xml:space="preserve"><value>Skontrolovať stav</value></data>
+  <data name="CheckSave" xml:space="preserve"><value>Overiť uloženie</value></data>
+  <data name="ChooseEquipment" xml:space="preserve"><value>Vybrať vybavenie</value></data>
+  <data name="ChooseGym" xml:space="preserve"><value>Vybrať fitko</value></data>
+  <data name="IconFailed" xml:space="preserve"><value>Systémovú ikonu sa nepodarilo zmeniť.</value></data>
+  <data name="Inbox" xml:space="preserve"><value>Prehľad upozornení</value></data>
+  <data name="Incline" xml:space="preserve"><value>Sklon (%)</value></data>
+  <data name="Increase" xml:space="preserve"><value>Zvýšiť</value></data>
+  <data name="Instructions" xml:space="preserve"><value>Návod</value></data>
+  <data name="IntermediateRest" xml:space="preserve"><value>Medziprestávka (s)</value></data>
+  <data name="InvalidAlternatives" xml:space="preserve"><value>Vyber najviac dve rozdielne vykonateľné alternatívy.</value></data>
+  <data name="InvalidAttendance" xml:space="preserve"><value>Skontroluj dochádzku a čas termínu.</value></data>
+  <data name="InvalidCode" xml:space="preserve"><value>Kód je neplatný alebo vypršal.</value></data>
+  <data name="InvalidContent" xml:space="preserve"><value>Obsahový balík sa nepodarilo overiť.</value></data>
+  <data name="InvalidCredentials" xml:space="preserve"><value>E-mail alebo heslo nesedí.</value></data>
+  <data name="InvalidDate" xml:space="preserve"><value>Vyber dnešný alebo skorší dátum.</value></data>
+  <data name="InvalidDay" xml:space="preserve"><value>Vyber platný deň plánu.</value></data>
+  <data name="InvalidDrop" xml:space="preserve"><value>Zadaj aspoň jednu ďalšiu časť zhadzovanej série.</value></data>
+  <data name="InvalidEmail" xml:space="preserve"><value>Zadaj platný e-mail.</value></data>
+  <data name="InvalidEquipment" xml:space="preserve"><value>Skontroluj údaje a kombináciu vybavenia.</value></data>
+  <data name="InvalidExit" xml:space="preserve"><value>Odchod musí byť medzi príchodom a aktuálnym časom.</value></data>
+  <data name="InvalidMeasurements" xml:space="preserve"><value>Doplň povinné hodnoty série a skontroluj jednotky.</value></data>
+  <data name="InvalidName" xml:space="preserve"><value>Zadaj meno.</value></data>
+  <data name="InvalidNumber" xml:space="preserve"><value>Zadaj platné číslo.</value></data>
+  <data name="InvalidPassword" xml:space="preserve"><value>Heslo musí mať od 8 do 128 znakov.</value></data>
+  <data name="InvalidPlan" xml:space="preserve"><value>Doplň názov a platné dni plánu.</value></data>
+  <data name="InvalidPrescription" xml:space="preserve"><value>Skontroluj predpis a rozsah cieľov.</value></data>
+  <data name="InvalidRpe" xml:space="preserve"><value>RPE zadaj od 1 do 10 po pol bode.</value></data>
+  <data name="InvalidSeed" xml:space="preserve"><value>Ukážkové dáta sa nepodarilo overiť.</value></data>
+  <data name="InvalidServerResponse" xml:space="preserve"><value>Server poslal nečitateľnú odpoveď.</value></data>
+  <data name="InvalidSet" xml:space="preserve"><value>Skontroluj typ série a RPE.</value></data>
+  <data name="InvalidSide" xml:space="preserve"><value>Táto schéma nepoužíva spoločný zápis jednoručiek.</value></data>
+  <data name="InvalidSlot" xml:space="preserve"><value>Skontroluj čas, kapacitu, deadline a hranicu bodov.</value></data>
+  <data name="InvalidTheme" xml:space="preserve"><value>Skontroluj farby, kontrast, názov značky a zaoblenie.</value></data>
+  <data name="InvalidButtonAppearance" xml:space="preserve"><value>Skontroluj zaoblenie a kontrast textu s výplňou. Farby zadaj v tvare #RRGGBB.</value></data>
+  <data name="InvalidTime" xml:space="preserve"><value>Zadaj platný čas.</value></data>
+  <data name="InvalidTimerState" xml:space="preserve"><value>Stopky sa v tomto stave nedajú spustiť.</value></data>
+  <data name="Kilometers" xml:space="preserve"><value>Vzdialenosť (km)</value></data>
+  <data name="LateCancelWarning" xml:space="preserve"><value>Pri neskorom storne potvrdenej rezervácie sa môže započítať bod.</value></data>
+  <data name="Left" xml:space="preserve"><value>Ľavá strana</value></data>
+  <data name="Light" xml:space="preserve"><value>Svetlý</value></data>
+  <data name="LiveWorkout" xml:space="preserve"><value>Prebiehajúci tréning</value></data>
+  <data name="Loading" xml:space="preserve"><value>Načítavam…</value></data>
+  <data name="LoadMore" xml:space="preserve"><value>Načítať ďalšie</value></data>
+  <data name="ManageSlot" xml:space="preserve"><value>Správa termínu</value></data>
+  <data name="ManageSlots" xml:space="preserve"><value>Termíny a dochádzka</value></data>
+  <data name="Manual" xml:space="preserve"><value>Ručný odchod</value></data>
+  <data name="MarkRead" xml:space="preserve"><value>Označiť ako prečítané</value></data>
+  <data name="Maximum" xml:space="preserve"><value>Maximum</value></data>
+  <data name="Measurement" xml:space="preserve"><value>Meranie</value></data>
+  <data name="MemberNotFound" xml:space="preserve"><value>Člen sa nenašiel.</value></data>
+  <data name="Membership" xml:space="preserve"><value>Permanentka</value></data>
+  <data name="GymHoursUnavailable" xml:space="preserve"><value>Hodiny nezadané</value></data>
+  <data name="GymAnnouncement" xml:space="preserve"><value>Oznam z fitka</value></data>
+  <data name="GymClosedToday" xml:space="preserve"><value>Zatvorené</value></data>
+  <data name="GymOpenAllDay" xml:space="preserve"><value>Nonstop</value></data>
+  <data name="GymOpeningHours" xml:space="preserve"><value>Otváracie hodiny</value></data>
+  <data name="GymOpenUntil" xml:space="preserve"><value>Otvorené do {0}</value></data>
+  <data name="GymOpensAt" xml:space="preserve"><value>Otvára o {0}</value></data>
+  <data name="GymAddress" xml:space="preserve"><value>Adresa</value></data>
+  <data name="OpenInMaps" xml:space="preserve"><value>Otvoriť v mapách</value></data>
+  <data name="ChangeGym" xml:space="preserve"><value>Zmeniť fitko</value></data>
+  <data name="MembershipBalance" xml:space="preserve"><value>Zostáva {0} vstupov</value></data>
+  <data name="MembershipBalanceOne" xml:space="preserve"><value>Zostáva {0} vstup</value></data>
+  <data name="MembershipBalanceFew" xml:space="preserve"><value>Zostávajú {0} vstupy</value></data>
+  <data name="MembershipScheduled" xml:space="preserve"><value>Permanentka ešte nezačala platiť.</value></data>
+  <data name="MembershipExpired" xml:space="preserve"><value>Platnosť permanentky vypršala.</value></data>
+  <data name="MembershipExhausted" xml:space="preserve"><value>Vstupy z permanentky sú vyčerpané.</value></data>
+  <data name="MembershipManage" xml:space="preserve"><value>Evidencia permanentiek</value></data>
+  <data name="MembershipProducts" xml:space="preserve"><value>Permanentky</value></data>
+  <data name="AddMembershipProduct" xml:space="preserve"><value>Pridať typ permanentky</value></data>
+  <data name="EditMembershipProduct" xml:space="preserve"><value>Upraviť</value></data>
+  <data name="MembershipProductName" xml:space="preserve"><value>Názov permanentky</value></data>
+  <data name="MembershipChargeKind" xml:space="preserve"><value>Čerpanie</value></data>
+  <data name="UnlimitedEntries" xml:space="preserve"><value>Neobmedzené vstupy</value></data>
+  <data name="LimitedEntries" xml:space="preserve"><value>Pevný počet vstupov</value></data>
+  <data name="MembershipDuration" xml:space="preserve"><value>Dĺžka platnosti</value></data>
+  <data name="MembershipTermUnit" xml:space="preserve"><value>Jednotka</value></data>
+  <data name="MembershipDays" xml:space="preserve"><value>Dni</value></data>
+  <data name="MembershipMonths" xml:space="preserve"><value>Mesiace</value></data>
+  <data name="MembershipDaysShort" xml:space="preserve"><value>d</value></data>
+  <data name="MembershipMonthsShort" xml:space="preserve"><value>mes.</value></data>
+  <data name="MembershipPrice" xml:space="preserve"><value>Cena (€)</value></data>
+  <data name="InvalidMembershipPrice" xml:space="preserve"><value>Zadaj platnú cenu s najviac dvomi desatinnými miestami.</value></data>
+  <data name="MembershipEntryCount" xml:space="preserve"><value>Počet vstupov</value></data>
+  <data name="MembershipOneEntry" xml:space="preserve"><value>vstup</value></data>
+  <data name="MembershipFewEntries" xml:space="preserve"><value>vstupy</value></data>
+  <data name="MembershipNameExample" xml:space="preserve"><value>Napr. Pilates na mesiac</value></data>
+  <data name="MembershipDiscounted" xml:space="preserve"><value>Vyžaduje overenie nároku na zľavu</value></data>
+  <data name="MembershipDiscountConfirmed" xml:space="preserve"><value>Nárok na zľavu bol overený</value></data>
+  <data name="MembershipProductEnabled" xml:space="preserve"><value>V ponuke fitka</value></data>
+  <data name="MembershipProductDisabled" xml:space="preserve"><value>Mimo ponuky</value></data>
+  <data name="MembershipAreas" xml:space="preserve"><value>Povolené zóny</value></data>
+  <data name="EntryAreaNames" xml:space="preserve"><value>Názvy vstupných zón</value></data>
+  <data name="EntryArea" xml:space="preserve"><value>Zóna</value></data>
+  <data name="InvalidEntryAreaNames" xml:space="preserve"><value>Každá zóna potrebuje názov do 80 znakov.</value></data>
+  <data name="IssueMembership" xml:space="preserve"><value>Vystaviť permanentku</value></data>
+  <data name="MembershipIssued" xml:space="preserve"><value>Permanentka bola priradená k účtu člena.</value></data>
+  <data name="MembershipStartsOn" xml:space="preserve"><value>Začiatok platnosti</value></data>
+  <data name="MembershipMemberEmail" xml:space="preserve"><value>E-mail účtu člena</value></data>
+  <data name="PartnerEntries" xml:space="preserve"><value>Partnerské vstupy</value></data>
+  <data name="RecordPartnerEntry" xml:space="preserve"><value>Zaevidovať vstup</value></data>
+  <data name="PartnerEntrySettings" xml:space="preserve"><value>Nastaviť spoluprácu</value></data>
+  <data name="NoActiveEntryPartners" xml:space="preserve"><value>Fitko zatiaľ nemá aktívneho vstupného partnera.</value></data>
+  <data name="PartnerVenueReference" xml:space="preserve"><value>Identifikátor prevádzky u partnera</value></data>
+  <data name="PartnerProofFormat" xml:space="preserve"><value>Forma partnerskej karty</value></data>
+  <data name="PartnerFormatApp" xml:space="preserve"><value>QR z oficiálnej aplikácie</value></data>
+  <data name="PartnerFormatCard" xml:space="preserve"><value>Plastová karta</value></data>
+  <data name="PartnerFormatBoth" xml:space="preserve"><value>Oficiálna aplikácia aj plastová karta</value></data>
+  <data name="PartnerEnabled" xml:space="preserve"><value>Partnerský vstup aktívny pre fitko</value></data>
+  <data name="PartnerReceiptReference" xml:space="preserve"><value>ID potvrdenia (voliteľné)</value></data>
+  <data name="PartnerEvidenceConfirmed" xml:space="preserve"><value>Vstup je prijatý v oficiálnom systéme partnera</value></data>
+  <data name="PartnerConfirmationRequired" xml:space="preserve"><value>Najprv over prijatie v oficiálnom systéme partnera.</value></data>
+  <data name="PartnerEntryRecorded" xml:space="preserve"><value>Partnerská návšteva bola zaevidovaná.</value></data>
+  <data name="EntryConfirm" xml:space="preserve"><value>Potvrdenie vstupu</value></data>
+  <data name="EntryOptions" xml:space="preserve"><value>Možnosti vstupu</value></data>
+  <data name="PartnerEntryAvailable" xml:space="preserve"><value>Vo fitku je dostupný partnerský vstup.</value></data>
+  <data name="MultiSportInstructions" xml:space="preserve"><value>Na recepcii predlož QR z My MultiSport alebo plastovú kartu s dokladom totožnosti.</value></data>
+  <data name="MultiSportAppInstructions" xml:space="preserve"><value>Na recepcii predlož QR z aplikácie My MultiSport.</value></data>
+  <data name="MultiSportCardInstructions" xml:space="preserve"><value>Na recepcii predlož kartu MultiSport a doklad totožnosti.</value></data>
+  <data name="UpBalanseaInstructions" xml:space="preserve"><value>Pred vstupom predlož na recepcii QR z aplikácie UpBalansea a doklad totožnosti.</value></data>
+  <data name="MembershipProductNotFound" xml:space="preserve"><value>Táto permanentka nie je v ponuke fitka.</value></data>
+  <data name="MembershipNotFound" xml:space="preserve"><value>Permanentka sa nenašla.</value></data>
+  <data name="InvalidMembershipProduct" xml:space="preserve"><value>Údaje v cenníku permanentiek nie sú platné.</value></data>
+  <data name="InvalidMembershipDates" xml:space="preserve"><value>Skontroluj začiatok a dĺžku platnosti.</value></data>
+  <data name="DiscountProofRequired" xml:space="preserve"><value>Pri zľavnenej permanentke potvrď overenie nároku.</value></data>
+  <data name="EntryAreaNotCovered" xml:space="preserve"><value>Tento vstup nepokrýva vybranú aktivitu.</value></data>
+  <data name="EntryPartnerNotConfigured" xml:space="preserve"><value>Toto fitko nemá zapnutý daný partnerský vstup.</value></data>
+  <data name="InvalidPartnerOffer" xml:space="preserve"><value>Skontroluj prevádzku, aktivity a spôsoby overenia partnera.</value></data>
+  <data name="InvalidPartnerConfirmation" xml:space="preserve"><value>Potvrdenie partnerského vstupu má neplatné údaje.</value></data>
+  <data name="PartnerProofNotAccepted" xml:space="preserve"><value>Fitko pri tomto partnerovi nepoužíva zvolený spôsob overenia.</value></data>
+  <data name="PartnerDailyEntryUsed" xml:space="preserve"><value>Partnerský vstup pre dnešný deň už je zaevidovaný.</value></data>
+  <data name="PartnerReceiptUsed" xml:space="preserve"><value>Tento partnerský vstup už bol zaevidovaný.</value></data>
+  <data name="PassUsed" xml:space="preserve"><value>Tento QR kód už bol použitý.</value></data>
+  <data name="VisitAlreadyClosed" xml:space="preserve"><value>Návšteva už bola ukončená.</value></data>
+  <data name="MembershipAlreadyPaired" xml:space="preserve"><value>Záznam je už spárovaný s účtom.</value></data>
+  <data name="MembershipPair" xml:space="preserve"><value>Párovanie členstva</value></data>
+  <data name="MessageNotFound" xml:space="preserve"><value>Upozornenie sa nenašlo.</value></data>
+  <data name="MigrationChecksum" xml:space="preserve"><value>Schéma databázy nezodpovedá migráciám tejto verzie.</value></data>
+  <data name="Minimize" xml:space="preserve"><value>Minimalizovať</value></data>
+  <data name="MinimumOrExact" xml:space="preserve"><value>Hodnota alebo minimum</value></data>
+  <data name="Missing" xml:space="preserve"><value>Chýbajúce vybavenie</value></data>
+  <data name="MissingPrescription" xml:space="preserve"><value>Pred pridelením doplň povinné ciele hlavných sérií.</value></data>
+  <data name="Month" xml:space="preserve"><value>Mesiac</value></data>
+  <data name="MoveDown" xml:space="preserve"><value>Posunúť nadol</value></data>
+  <data name="MoveUp" xml:space="preserve"><value>Posunúť nahor</value></data>
+  <data name="Muscles" xml:space="preserve"><value>Partie</value></data>
+  <data name="MyBookings" xml:space="preserve"><value>Moje rezervácie</value></data>
+  <data name="MyCoach" xml:space="preserve"><value>Môj tréner</value></data>
+  <data name="MyPlans" xml:space="preserve"><value>Moje plány</value></data>
+  <data name="Name" xml:space="preserve"><value>Meno alebo názov</value></data>
+  <data name="NeedAccount" xml:space="preserve"><value>Nemáš účet? Vytvoriť účet</value></data>
+  <data name="NewerSchema" xml:space="preserve"><value>Databáza vyžaduje novšiu verziu aplikácie.</value></data>
+  <data name="NewPassword" xml:space="preserve"><value>Nové heslo</value></data>
+  <data name="NextBooking" xml:space="preserve"><value>Najbližšia rezervácia</value></data>
+  <data name="NextSet" xml:space="preserve"><value>Ďalšia séria</value></data>
+  <data name="NoAssignedPlans" xml:space="preserve"><value>Zatiaľ nemáš plán od trénera.</value></data>
+  <data name="NoBookings" xml:space="preserve"><value>Žiadne rezervácie.</value></data>
+  <data name="NoClients" xml:space="preserve"><value>Zatiaľ nemáš priradených klientov.</value></data>
+  <data name="NoCoach" xml:space="preserve"><value>Bez trénera</value></data>
+  <data name="NoCompletedSets" xml:space="preserve"><value>Tréning bez potvrdených sérií sa neuloží do histórie.</value></data>
+  <data name="NoEquipment" xml:space="preserve"><value>Žiadne vybavenie.</value></data>
+  <data name="NoEquipmentNeeded" xml:space="preserve"><value>Bez vybavenia</value></data>
+  <data name="NoExercises" xml:space="preserve"><value>Žiadne cviky pre tento výber.</value></data>
+  <data name="NoGyms" xml:space="preserve"><value>Nenašli sa žiadne fitká.</value></data>
+  <data name="NoHistory" xml:space="preserve"><value>Zatiaľ tu nie je uložený výkon.</value></data>
+  <data name="NoMembership" xml:space="preserve"><value>Momentálne nemáš platné vstupy.</value></data>
+  <data name="NoMessages" xml:space="preserve"><value>Žiadne upozornenia.</value></data>
+  <data name="None" xml:space="preserve"><value>Bez prístupu</value></data>
+  <data name="NoPlans" xml:space="preserve"><value>Zatiaľ nemáš vlastný plán.</value></data>
+  <data name="NoRemovedSet" xml:space="preserve"><value>Žiadna séria na vrátenie.</value></data>
+  <data name="NoRequests" xml:space="preserve"><value>Žiadne žiadosti.</value></data>
+  <data name="NoSets" xml:space="preserve"><value>Tréning nemá potvrdené série.</value></data>
+  <data name="NoSettings" xml:space="preserve"><value>Žiadne poznámky k nastaveniu.</value></data>
+  <data name="NoShow" xml:space="preserve"><value>Neprišiel</value></data>
+  <data name="NoSlots" xml:space="preserve"><value>Na tento deň tu nie sú termíny.</value></data>
+  <data name="NotConfigured" xml:space="preserve"><value>Služba zatiaľ nie je nastavená.</value></data>
+  <data name="NotFound" xml:space="preserve"><value>Záznam sa nenašiel.</value></data>
+  <data name="Notifications" xml:space="preserve"><value>Upozornenia</value></data>
+  <data name="NoVisits" xml:space="preserve"><value>Na tento deň tu nie sú návštevy.</value></data>
+  <data name="Offline" xml:space="preserve"><value>Pripojenie alebo služba je nedostupná.</value></data>
+  <data name="OK" xml:space="preserve"><value>OK</value></data>
+  <data name="Open" xml:space="preserve"><value>Otvorená návšteva</value></data>
+  <data name="OpenClient" xml:space="preserve"><value>Otvoriť klienta</value></data>
+  <data name="OpenDetail" xml:space="preserve"><value>Zobraziť detail</value></data>
+  <data name="OpenSet" xml:space="preserve"><value>Otvoriť sériu</value></data>
+  <data name="OperationConflict" xml:space="preserve"><value>Rovnaký identifikátor už patrí inému príkazu.</value></data>
+  <data name="OperationPending" xml:space="preserve"><value>Výsledok uloženia zatiaľ nepoznáme. Over uloženie pred ďalšou úpravou.</value></data>
+  <data name="OwnExercise" xml:space="preserve"><value>Pridať vlastný cvik</value></data>
+  <data name="Pair" xml:space="preserve"><value>Spárovať</value></data>
+  <data name="Paired" xml:space="preserve"><value>Spárované</value></data>
+  <data name="Parts" xml:space="preserve"><value>častí</value></data>
+  <data name="PassExpired" xml:space="preserve"><value>Vstupný kód vypršal. Vytvor nový.</value></data>
+  <data name="PassNotFound" xml:space="preserve"><value>Vstupný kód sa nenašiel.</value></data>
+  <data name="Password" xml:space="preserve"><value>Heslo</value></data>
+  <data name="PasswordAgain" xml:space="preserve"><value>Potvrď heslo</value></data>
+  <data name="PasswordSaved" xml:space="preserve"><value>Nové heslo bolo uložené.</value></data>
+  <data name="PasswordsDiffer" xml:space="preserve"><value>Heslá sa nezhodujú.</value></data>
+  <data name="Past" xml:space="preserve"><value>Minulé</value></data>
+  <data name="Pause" xml:space="preserve"><value>Pozastaviť</value></data>
+  <data name="PenaltyThreshold" xml:space="preserve"><value>Hranica bodov</value></data>
+  <data name="Pending" xml:space="preserve"><value>Čaká na schválenie fitkom.</value></data>
+  <data name="PendingApproval" xml:space="preserve"><value>Čaká na schválenie</value></data>
+  <data name="PerformanceDetail" xml:space="preserve"><value>Detail výkonu</value></data>
+  <data name="Permission" xml:space="preserve"><value>Oprávnenie</value></data>
+  <data name="PermissionAccessApprove" xml:space="preserve"><value>Schvaľovanie prístupu</value></data>
+  <data name="PermissionAttendanceManage" xml:space="preserve"><value>Dochádzka</value></data>
+  <data name="PermissionCatalogManage" xml:space="preserve"><value>Správa vybavenia a katalógu</value></data>
+  <data name="PermissionCoach" xml:space="preserve"><value>Trénerský režim</value></data>
+  <data name="PermissionMembershipPair" xml:space="preserve"><value>Párovanie členstva</value></data>
+  <data name="PermissionRequired" xml:space="preserve"><value>Na túto akciu potrebuješ oprávnenie fitka.</value></data>
+  <data name="PermissionScheduleManage" xml:space="preserve"><value>Správa termínov</value></data>
+  <data name="PermissionThemeManage" xml:space="preserve"><value>Úprava témy</value></data>
+  <data name="PermissionVisitCorrect" xml:space="preserve"><value>Oprava návštev</value></data>
+  <data name="PersonalCopy" xml:space="preserve"><value>Vytvoriť vlastnú kópiu</value></data>
+  <data name="PersonalMode" xml:space="preserve"><value>Prepnúť do osobného režimu</value></data>
+  <data name="PersonalRest" xml:space="preserve"><value>Osobná prestávka</value></data>
+  <data name="PlanDay" xml:space="preserve"><value>Deň plánu</value></data>
+  <data name="PlanDetail" xml:space="preserve"><value>Detail plánu</value></data>
+  <data name="PlanName" xml:space="preserve"><value>Názov plánu</value></data>
+  <data name="PlanNotFound" xml:space="preserve"><value>Plán sa nenašiel.</value></data>
+  <data name="Plans" xml:space="preserve"><value>Plány</value></data>
+  <data name="Prescription" xml:space="preserve"><value>Predpis</value></data>
+  <data name="Preview" xml:space="preserve"><value>Náhľad</value></data>
+  <data name="Profile" xml:space="preserve"><value>Profil</value></data>
+  <data name="Progress" xml:space="preserve"><value>Pokrok</value></data>
+  <data name="ProviderNotConfigured" xml:space="preserve"><value>Prihlásenie cez poskytovateľa zatiaľ nie je nastavené.</value></data>
+  <data name="ProviderAuthorizationFailed" xml:space="preserve"><value>Prihlásenie u poskytovateľa sa nepodarilo overiť.</value></data>
+  <data name="ProviderUnavailable" xml:space="preserve"><value>Poskytovateľ prihlásenia je momentálne nedostupný.</value></data>
+  <data name="ProviderEmailRequired" xml:space="preserve"><value>Na vytvorenie účtu povoľ zdieľanie e-mailu alebo prepoj poskytovateľa v existujúcom účte MyGym.</value></data>
+  <data name="ProviderLinkRequired" xml:space="preserve"><value>Tento e-mail už patrí účtu MyGym. Prihlás sa do pôvodného účtu a otvor Prepojené účty.</value></data>
+  <data name="ProviderIdentityInUse" xml:space="preserve"><value>Toto prihlásenie je prepojené s iným účtom MyGym.</value></data>
+  <data name="ProviderAlreadyLinked" xml:space="preserve"><value>S účtom je prepojené iné prihlásenie tohto poskytovateľa.</value></data>
+  <data name="LinkedProviders" xml:space="preserve"><value>Prepojené účty</value></data>
+  <data name="LinkProvider" xml:space="preserve"><value>Prepojiť {0}</value></data>
+  <data name="ProviderLinked" xml:space="preserve"><value>Prepojené</value></data>
+  <data name="ProviderSimulation" xml:space="preserve"><value>MyGym nasimuluje prihlásenie cez</value></data>
+  <data name="Push" xml:space="preserve"><value>Push upozornenia</value></data>
+  <data name="QrDescription" xml:space="preserve"><value>Kód ukáž čítačke. Vstup sa započíta až po potvrdení.</value></data>
+  <data name="RateLimited" xml:space="preserve"><value>Priveľa požiadaviek. Skús znova neskôr.</value></data>
+  <data name="Read" xml:space="preserve"><value>Prečítané</value></data>
+  <data name="ReaderDemo" xml:space="preserve"><value>Demo čítačka</value></data>
+  <data name="ReaderDemoText" xml:space="preserve"><value>Potvrdenie nasimuluje udalosť z čítačky a zapíše návštevu.</value></data>
+  <data name="Reason" xml:space="preserve"><value>Dôvod</value></data>
+  <data name="ReasonRequired" xml:space="preserve"><value>Zadaj dôvod opravy.</value></data>
+  <data name="Register" xml:space="preserve"><value>Registrovať sa</value></data>
+  <data name="RegisterTitle" xml:space="preserve"><value>Vytvoriť účet</value></data>
+  <data name="RegisterVia" xml:space="preserve"><value>alebo sa zaregistruj cez</value></data>
+  <data name="Reject" xml:space="preserve"><value>Zamietnuť</value></data>
+  <data name="Rejected" xml:space="preserve"><value>Zamietnuté</value></data>
+  <data name="Remove" xml:space="preserve"><value>Odstrániť</value></data>
+  <data name="RemoveDay" xml:space="preserve"><value>Odstrániť deň</value></data>
+  <data name="RemoveExercise" xml:space="preserve"><value>Odstrániť cvik</value></data>
+  <data name="RemovePlan" xml:space="preserve"><value>Odstrániť plán</value></data>
+  <data name="RemovePlanQuestion" xml:space="preserve"><value>Plán zmizne zo zoznamu vlastných plánov. História tréningov aj pridelené verzie zostanú dostupné.</value></data>
+  <data name="RemoveFavorite" xml:space="preserve"><value>Odobrať z obľúbených</value></data>
+  <data name="RemoveSet" xml:space="preserve"><value>Odstrániť sériu</value></data>
+  <data name="RemoveSetQuestion" xml:space="preserve"><value>Odstrániť túto potvrdenú sériu?</value></data>
+  <data name="Reps" xml:space="preserve"><value>Opakovania</value></data>
+  <data name="Resend" xml:space="preserve"><value>Poslať nový kód</value></data>
+  <data name="Reserve" xml:space="preserve"><value>Rezervovať</value></data>
+  <data name="ResetDemo" xml:space="preserve"><value>Obnoviť demo dáta</value></data>
+  <data name="ResetDemoQuestion" xml:space="preserve"><value>Vymažú sa tvoje lokálne zmeny a rozpracované tréningy v deme.</value></data>
+  <data name="ResetPassword" xml:space="preserve"><value>Obnoviť heslo</value></data>
+  <data name="Resistance" xml:space="preserve"><value>Odpor (stupeň)</value></data>
+  <data name="Rest" xml:space="preserve"><value>Prestávka</value></data>
+  <data name="RestAbout" xml:space="preserve"><value>Režim MyGym API</value></data>
+  <data name="RestoreExercise" xml:space="preserve"><value>Obnoviť cvik</value></data>
+  <data name="RestSeconds" xml:space="preserve"><value>Prestávka (s)</value></data>
+  <data name="ResumeWorkout" xml:space="preserve"><value>Obnoviť tréning</value></data>
+  <data name="Retry" xml:space="preserve"><value>Skúsiť znova</value></data>
+  <data name="ReviewAssignment" xml:space="preserve"><value>Skontrolovať priradenie</value></data>
+  <data name="Revoke" xml:space="preserve"><value>Odobrať prístup</value></data>
+  <data name="Revoked" xml:space="preserve"><value>Prístup bol odobratý.</value></data>
+  <data name="Right" xml:space="preserve"><value>Pravá strana</value></data>
+  <data name="Save" xml:space="preserve"><value>Uložiť</value></data>
+  <data name="SavePassword" xml:space="preserve"><value>Uložiť heslo</value></data>
+  <data name="SaveWorkout" xml:space="preserve"><value>Uložiť tréning</value></data>
+  <data name="ScopeAll" xml:space="preserve"><value>Celá knižnica</value></data>
+  <data name="ScopeAvailable" xml:space="preserve"><value>Vykonateľné</value></data>
+  <data name="ScopeFavorites" xml:space="preserve"><value>Obľúbené</value></data>
+  <data name="ScopeGym" xml:space="preserve"><value>Výber fitka</value></data>
+  <data name="Search" xml:space="preserve"><value>Hľadať</value></data>
+  <data name="SearchExercise" xml:space="preserve"><value>Hľadať cvik</value></data>
+  <data name="SearchGym" xml:space="preserve"><value>Hľadať fitko</value></data>
+  <data name="Seconds" xml:space="preserve"><value>Čas (s)</value></data>
+  <data name="Select" xml:space="preserve"><value>Vybrať</value></data>
+  <data name="SelectGym" xml:space="preserve"><value>Vybrať fitko</value></data>
+  <data name="SelectSet" xml:space="preserve"><value>Najprv otvor sériu.</value></data>
+  <data name="SendCode" xml:space="preserve"><value>Poslať kód</value></data>
+  <data name="ServerNotConfigured" xml:space="preserve"><value>Adresa MyGym API zatiaľ nie je nastavená.</value></data>
+  <data name="ServerFeatureNotConfigured" xml:space="preserve"><value>Táto funkcia zatiaľ nie je napojená na MyGym API.</value></data>
+  <data name="EmailDeliveryNotConfigured" xml:space="preserve"><value>Odosielanie e-mailov na serveri zatiaľ nie je nastavené.</value></data>
+  <data name="ServerTimeout" xml:space="preserve"><value>Server včas neodpovedal.</value></data>
+  <data name="ServerUnavailable" xml:space="preserve"><value>Server je momentálne nedostupný.</value></data>
+  <data name="ServerValidation" xml:space="preserve"><value>Server zamietol zadané hodnoty.</value></data>
+  <data name="Service" xml:space="preserve"><value>Služba</value></data>
+  <data name="Set" xml:space="preserve"><value>séria</value></data>
+  <data name="SetFault" xml:space="preserve"><value>Nastaviť simuláciu</value></data>
+  <data name="SetNote" xml:space="preserve"><value>Poznámka série</value></data>
+  <data name="SetNotFound" xml:space="preserve"><value>Séria sa nenašla.</value></data>
+  <data name="SetOptions" xml:space="preserve"><value>Typ série, RPE a poznámka</value></data>
+  <data name="SetPositionTaken" xml:space="preserve"><value>Túto pozíciu už používa iná séria.</value></data>
+  <data name="Sets" xml:space="preserve"><value>sérií</value></data>
+  <data name="SetsFew" xml:space="preserve"><value>série</value></data>
+  <data name="Settings" xml:space="preserve"><value>Nastavenie</value></data>
+  <data name="SetType" xml:space="preserve"><value>Typ série</value></data>
+  <data name="SharedDumbbells" xml:space="preserve"><value>Obe ruky, hmotnosť jednej</value></data>
+  <data name="Show" xml:space="preserve"><value>Zobraziť</value></data>
+  <data name="ShowPasswordConfirmation" xml:space="preserve"><value>Zobraziť potvrdenie hesla</value></data>
+  <data name="ShowQr" xml:space="preserve"><value>Zobraziť QR</value></data>
+  <data name="Side" xml:space="preserve"><value>Strana</value></data>
+  <data name="SignIn" xml:space="preserve"><value>Prihlásiť sa</value></data>
+  <data name="SignInMethod" xml:space="preserve"><value>Spôsob prihlásenia</value></data>
+  <data name="SignInRequired" xml:space="preserve"><value>Najprv sa prihlás.</value></data>
+  <data name="SignInVia" xml:space="preserve"><value>alebo sa prihlás cez</value></data>
+  <data name="SignOut" xml:space="preserve"><value>Odhlásiť sa</value></data>
+  <data name="SimulatedDelivery" xml:space="preserve"><value>Doručenie push a e-mailu sa v deme simuluje.</value></data>
+  <data name="SkipExercise" xml:space="preserve"><value>Vynechať cvik</value></data>
+  <data name="Skipped" xml:space="preserve"><value>Vynechaný</value></data>
+  <data name="SkipRest" xml:space="preserve"><value>Preskočiť</value></data>
+  <data name="SlotClosed" xml:space="preserve"><value>Termín už neprijíma zmeny.</value></data>
+  <data name="SlotFull" xml:space="preserve"><value>Termín je plný.</value></data>
+  <data name="SlotChanged" xml:space="preserve"><value>Dostupnosť sa zmenila. Skontroluj termín.</value></data>
+  <data name="SlotNotFound" xml:space="preserve"><value>Termín sa nenašiel.</value></data>
+  <data name="SlotType" xml:space="preserve"><value>Typ termínu</value></data>
+  <data name="StartTimer" xml:space="preserve"><value>Spustiť</value></data>
+  <data name="StartWithoutPlan" xml:space="preserve"><value>Začať bez plánu</value></data>
+  <data name="StartWorkout" xml:space="preserve"><value>Začať tréning</value></data>
+  <data name="StopExerciseTimer" xml:space="preserve"><value>Pred potvrdením zastav stopky.</value></data>
+  <data name="StopTimer" xml:space="preserve"><value>Zastaviť</value></data>
+  <data name="StorageFailure" xml:space="preserve"><value>Údaje sa nepodarilo zapísať alebo načítať. Skús znova.</value></data>
+  <data name="Superset" xml:space="preserve"><value>Skupina supersérie</value></data>
+  <data name="SwitchAccount" xml:space="preserve"><value>Prepnúť demo účet</value></data>
+  <data name="System" xml:space="preserve"><value>Odchod z čítačky</value></data>
+  <data name="SystemSettings" xml:space="preserve"><value>Nastavenia telefónu</value></data>
+  <data name="SystemTheme" xml:space="preserve"><value>Podľa systému</value></data>
+  <data name="Theme" xml:space="preserve"><value>Téma fitka</value></data>
+  <data name="ThemeAccent" xml:space="preserve"><value>Výrazná farba</value></data>
+  <data name="ThemeBackground" xml:space="preserve"><value>Pozadie</value></data>
+  <data name="ThemeBorder" xml:space="preserve"><value>Okraj</value></data>
+  <data name="ThemeError" xml:space="preserve"><value>Chyba</value></data>
+  <data name="ThemeMuted" xml:space="preserve"><value>Vedľajší text</value></data>
+  <data name="ThemeOnAccent" xml:space="preserve"><value>Text tlačidla</value></data>
+  <data name="ThemeSurface" xml:space="preserve"><value>Karta</value></data>
+  <data name="ThemeText" xml:space="preserve"><value>Text</value></data>
+  <data name="Training" xml:space="preserve"><value>Tréning</value></data>
+  <data name="TodayWorkout" xml:space="preserve"><value>Dnešný tréning</value></data>
+  <data name="WorkoutInProgress" xml:space="preserve"><value>Rozpracovaný tréning</value></data>
+  <data name="NoWorkoutToday" xml:space="preserve"><value>Bez plánu na dnes</value></data>
+  <data name="CreateWorkout" xml:space="preserve"><value>Vytvoriť tréning</value></data>
+  <data name="Unauthorized" xml:space="preserve"><value>Prihlás sa a skús znova.</value></data>
+  <data name="Unavailable" xml:space="preserve"><value>Služba je momentálne nedostupná.</value></data>
+  <data name="UndoSet" xml:space="preserve"><value>Vrátiť odstránenú sériu</value></data>
+  <data name="Unexpected" xml:space="preserve"><value>Nastala chyba. Skús akciu zopakovať.</value></data>
+  <data name="Unit" xml:space="preserve"><value>Jednotka</value></data>
+  <data name="UnitKg" xml:space="preserve"><value>kg</value></data>
+  <data name="UnitLevel" xml:space="preserve"><value>Stupeň</value></data>
+  <data name="UnitNone" xml:space="preserve"><value>Bez jednotky</value></data>
+  <data name="Unknown" xml:space="preserve"><value>Neznáma dochádzka</value></data>
+  <data name="UnknownDuration" xml:space="preserve"><value>Trvanie neznáme</value></data>
+  <data name="UnknownExit" xml:space="preserve"><value>Neznámy odchod</value></data>
+  <data name="Unread" xml:space="preserve"><value>Neprečítané</value></data>
+  <data name="Unverified" xml:space="preserve"><value>Nepotvrdená kompatibilita</value></data>
+  <data name="Upcoming" xml:space="preserve"><value>Nadchádzajúce</value></data>
+  <data name="Validation" xml:space="preserve"><value>Skontroluj zadané hodnoty.</value></data>
+  <data name="ValidUntil" xml:space="preserve"><value>Platí do</value></data>
+  <data name="VerificationCode" xml:space="preserve"><value>Overovací kód</value></data>
+  <data name="VerificationSent" xml:space="preserve"><value>Overovací kód bol odoslaný.</value></data>
+  <data name="VerificationLinkSent" xml:space="preserve"><value>Overovací odkaz bol odoslaný.</value></data>
+  <data name="VerificationHeading" xml:space="preserve"><value>Over e-mail</value></data>
+  <data name="VerificationInstructions" xml:space="preserve"><value>Potvrď svoju adresu cez odkaz,
+ktorý sme poslali na</value></data>
+  <data name="VerificationInstructionsDemo" xml:space="preserve"><value>Potvrď svoju adresu cez odkaz,
+ktorý sme pripravili pre</value></data>
+  <data name="VerificationResend" xml:space="preserve"><value>Poslať znova</value></data>
+  <data name="VerificationEmailLocked" xml:space="preserve"><value>E-mail možno upraviť iba počas overovania nového účtu.</value></data>
+  <data name="EnterNewVerificationEmail" xml:space="preserve"><value>Zadaj správnu e-mailovú adresu.</value></data>
+  <data name="OpenVerificationLinkFirst" xml:space="preserve"><value>Najprv otvor overovací odkaz v e-maile.</value></data>
+  <data name="OpenDemoVerificationLink" xml:space="preserve"><value>Otvoriť demo odkaz</value></data>
+  <data name="OpenDemoVerificationLinkFirst" xml:space="preserve"><value>Najprv otvor demo odkaz.</value></data>
+  <data name="DemoVerificationLinkReady" xml:space="preserve"><value>Nový ukážkový odkaz je pripravený.</value></data>
+  <data name="LeaveEmailVerification" xml:space="preserve"><value>Po ďalšom prihlásení môžeš pokračovať v overovaní.</value></data>
+  <data name="AlreadyVerified" xml:space="preserve"><value>Táto e-mailová adresa je už overená.</value></data>
+  <data name="Verified" xml:space="preserve"><value>E-mail je overený</value></data>
+  <data name="VerifyEmail" xml:space="preserve"><value>Overiť e-mail</value></data>
+  <data name="VerifyFirst" xml:space="preserve"><value>Najprv over svoj e-mail.</value></data>
+  <data name="VersionConflict" xml:space="preserve"><value>Záznam sa zmenil. Načítaj aktuálne údaje a skús znova.</value></data>
+  <data name="VisitCorrected" xml:space="preserve"><value>Návšteva už bola opravená poverenou osobou.</value></data>
+  <data name="VisitCorrection" xml:space="preserve"><value>Oprava návštevy</value></data>
+  <data name="VisitDetail" xml:space="preserve"><value>Detail návštevy</value></data>
+  <data name="VisitNotFound" xml:space="preserve"><value>Návšteva sa nenašla.</value></data>
+  <data name="Visits" xml:space="preserve"><value>Návštevy</value></data>
+  <data name="VisitDayPresent" xml:space="preserve"><value>Návšteva</value></data>
+  <data name="VisitDayAbsent" xml:space="preserve"><value>Bez návštevy</value></data>
+  <data name="VisitCountOne" xml:space="preserve"><value>{0} návšteva</value></data>
+  <data name="VisitCountFew" xml:space="preserve"><value>{0} návštevy</value></data>
+  <data name="VisitCountMany" xml:space="preserve"><value>{0} návštev</value></data>
+  <data name="VisitDaysOne" xml:space="preserve"><value>{0} deň s návštevou</value></data>
+  <data name="VisitDaysFew" xml:space="preserve"><value>{0} dni s návštevou</value></data>
+  <data name="VisitDaysMany" xml:space="preserve"><value>{0} dní s návštevou</value></data>
+  <data name="SelectedSegment" xml:space="preserve"><value>Vybraná možnosť</value></data>
+  <data name="OpenVisitCalendar" xml:space="preserve"><value>Otvoriť kalendár</value></data>
+  <data name="VisitStatistics" xml:space="preserve"><value>Dní: {0} · Priemer: {1} min · Neznáme trvanie: {2}</value></data>
+  <data name="Volume" xml:space="preserve"><value>Objem</value></data>
+  <data name="Warmup" xml:space="preserve"><value>Rozcvička</value></data>
+  <data name="Top" xml:space="preserve"><value>Top set</value></data>
+  <data name="BackOff" xml:space="preserve"><value>Back-off</value></data>
+  <data name="Failure" xml:space="preserve"><value>Do zlyhania</value></data>
+  <data name="Warmups" xml:space="preserve"><value>rozcvičovacích</value></data>
+  <data name="Week" xml:space="preserve"><value>Týždeň</value></data>
+  <data name="Weight" xml:space="preserve"><value>Váha (kg)</value></data>
+  <data name="Welcome" xml:space="preserve"><value>Vitaj späť!</value></data>
+  <data name="Work" xml:space="preserve"><value>Pracovná séria</value></data>
+  <data name="WorkoutCount" xml:space="preserve"><value>Tréningy s cvikom</value></data>
+  <data name="WorkoutDetail" xml:space="preserve"><value>Detail tréningu</value></data>
+  <data name="WorkoutName" xml:space="preserve"><value>Názov tréningu</value></data>
+  <data name="WorkoutNote" xml:space="preserve"><value>Poznámka tréningu</value></data>
+  <data name="WorkoutNotFound" xml:space="preserve"><value>Tréning sa nenašiel.</value></data>
+  <data name="WorkoutSummary" xml:space="preserve"><value>Súhrn tréningu</value></data>
+  <data name="ChooseLocalEquipment" xml:space="preserve"><value>Vybrať vybavenie tohto fitka</value></data>
+  <data name="UnknownAuthor" xml:space="preserve"><value>Autor neznámy</value></data>
+  <data name="LicenseText" xml:space="preserve"><value>Znenie licencie</value></data>
+  <data name="Font" xml:space="preserve"><value>Písmo</value></data>
+  <data name="NativeFont" xml:space="preserve"><value>Systémové písmo</value></data>
+</root>

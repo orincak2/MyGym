@@ -1,0 +1,13 @@
+<Solution>
+  <Project Path="MyGym/MyGym.csproj" />
+  <Project Path="MyGym.Api/MyGym.Api.csproj" />
+  <Project Path="MyGym.Core/MyGym.Core.csproj" />
+  <Project Path="MyGym.Application/MyGym.Application.csproj" />
+  <Project Path="MyGym.Infrastructure/MyGym.Infrastructure.csproj" />
+  <Folder Name="/tests/">
+    <Project Path="tests/MyGym.Application.Tests/MyGym.Application.Tests.csproj" />
+    <Project Path="tests/MyGym.Infrastructure.Tests/MyGym.Infrastructure.Tests.csproj" />
+    <Project Path="tests/MyGym.Contract.Tests/MyGym.Contract.Tests.csproj" />
+  </Folder>
+</Solution>
+

@@ -1,0 +1,32 @@
+{
+  "formula": "epley-v1",
+  "externalGrams": [
+    {
+      "reps": 8,
+      "load": 10000,
+      "side": "sharedDumbbells",
+      "volumeKg": 160,
+      "estimatedKg": 12.664
+    },
+    {
+      "reps": 8,
+      "load": 12000,
+      "side": "sharedDumbbells",
+      "volumeKg": 192
+    },
+    {
+      "reps": 10,
+      "load": 60000,
+      "side": "both",
+      "estimatedKg": 79.98,
+      "displayKg": "80.0"
+    }
+  ],
+  "sumKg": 352,
+  "cardio": {
+    "durationMs": 300000,
+    "distanceMeters": 1000,
+    "speedKmh": 12,
+    "paceMinutesPerKm": 5
+  }
+}
