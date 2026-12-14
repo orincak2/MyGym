@@ -52,7 +52,7 @@ public static class Metrics
         }).Where(point => point.WorkSets > 0 || point.Warmups > 0).ToArray();
     }
 
-    private static IEnumerable<Measurements> Parts(PerformedSet set) =>
+    internal static IEnumerable<Measurements> Parts(PerformedSet set) =>
         new[] { set.Input.Values }.Concat(set.Input.DropParts ?? []);
 
     public static (int Entries, int Days, double? AverageMinutes, int Unknown) VisitStats(IEnumerable<Visit> visits)

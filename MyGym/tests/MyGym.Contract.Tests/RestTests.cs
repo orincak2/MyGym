@@ -10,6 +10,29 @@ public sealed class RestTests
     private static readonly Uri Endpoint = new("https://mygym.example.test/v1/");
 
     [Fact]
+    public async Task Progress_uses_the_authenticated_identity_and_no_owner_parameter()
+    {
+        var tokens = new MemoryTokens();
+        using var handler = new Handler((request, _) =>
+        {
+            Assert.Equal(HttpMethod.Get, request.Method);
+            Assert.Equal("/v1/me/progress", request.RequestUri!.PathAndQuery);
+            Assert.Equal("access-1", request.Headers.Authorization?.Parameter);
+            return Task.FromResult(Json(HttpStatusCode.OK, """
+                {"today":"2026-12-14","sessions":1,"muscles":[],"trophies":[
+                {"id":"start","grade":0,"title":"Prvý krok","description":"Tréning","value":1,
+                "target":1,"unit":"","earnedOn":"2026-12-12","workoutId":null,"communityPercent":95.5}]}
+                """));
+        });
+        using var http = new HttpClient(handler);
+        var service = new RestService(new ApiClient(http, tokens, Endpoint), tokens);
+        var result = await service.GetProfileProgressAsync(TestContext.Current.CancellationToken);
+        var trophy = Assert.Single(result.Trophies);
+        Assert.Equal(new DateOnly(2026, 12, 12), trophy.EarnedOn);
+        Assert.Equal(95.5m, trophy.CommunityPercent);
+    }
+
+    [Fact]
     public async Task Filter_index_and_search_keep_Slovak_labels_and_equipment_ids_over_REST()
     {
         var gym = Guid.NewGuid();

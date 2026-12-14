@@ -10,6 +10,7 @@ internal sealed partial class MuscleMap : GraphicsView, IDrawable
     private readonly string? _group;
     private readonly string? _focus;
     private readonly bool _back;
+    private readonly IReadOnlyDictionary<string, Color>? _activity;
     private readonly float _top;
     private readonly float _span;
     private static readonly Color Ink = Color.FromArgb("#272729");
@@ -22,6 +23,19 @@ internal sealed partial class MuscleMap : GraphicsView, IDrawable
         ["Stred"] = Microsoft.Maui.Graphics.PathBuilder.Build("M0.6 48Q11 45 21 47L25 52.6L23.6 54Q13 52 0.55 55Z"),
         ["Dolná časť"] = Microsoft.Maui.Graphics.PathBuilder.Build("M0.55 55Q13 52 23.6 54C18 59.4 12.5 62.9 3.8 60.7Q0.7 59.9 0.5 57.2Z")
     };
+
+    internal MuscleMap(bool back, IReadOnlyDictionary<string, Color> activity, double height)
+    {
+        _back = back;
+        _activity = activity;
+        _span = 244;
+        HeightRequest = height;
+        WidthRequest = height * 103 / 244;
+        HorizontalOptions = LayoutOptions.Center;
+        VerticalOptions = LayoutOptions.Center;
+        Drawable = this;
+        Ui.Decoration(this);
+    }
 
     internal MuscleMap(string? group, string? focus, Action<string> select)
     {
@@ -84,7 +98,7 @@ internal sealed partial class MuscleMap : GraphicsView, IDrawable
             if (!region.Outline)
             {
                 var lit = IsSelected(region);
-                var tone = lit ? accent : BaseTone;
+                var tone = _activity?.GetValueOrDefault(Part(region.Group)) ?? (lit ? accent : BaseTone);
                 var paint = new LinearGradientPaint
                 {
                     StartColor = tone.WithLuminosity(Math.Min(.88f, tone.GetLuminosity() + .10f)),

@@ -1,6 +1,8 @@
 # MyGym API
 
-[OpenAPI 0.6.1](openapi.yaml) opisuje rozhranie `/v1`. Projekt `MyGym.Api` je server v ASP.NET Core 10. Obsluhuje registráciu, overenie e-mailu, opravu adresy pred overením, prihlásenie, obnovu relácie, odhlásenie a zmenu hesla. Po prihlásení poskytne aj profil, dostupné fitká, aktívne fitko, tému a údaje na Domov. Existujúce obrazovky volajú aplikačné rozhrania cez REST adaptér.
+[OpenAPI 0.7.0](openapi.yaml) opisuje rozhranie `/v1`. Projekt `MyGym.Api` je server v ASP.NET Core 10. Obsluhuje registráciu, overenie e-mailu, opravu adresy pred overením, prihlásenie, obnovu relácie, odhlásenie a zmenu hesla. Po prihlásení poskytne aj profil, dostupné fitká, aktívne fitko, tému a údaje na Domov. Existujúce obrazovky volajú aplikačné rozhrania cez REST adaptér.
+
+`GET /v1/me/progress` vráti [mapu svalových partií a zbierku trofejí](../../../navrh/vizualy/profil-trofeje/README.md) prihláseného používateľa. Identita sa preberá z relácie aj v trénerskom režime. Dáta zahŕňajú dokončené tréningy vlastníka zo všetkých fitiek. Z cudzích účtov sa vracia iba agregovaná vzácnosť. Pri menej než desiatich cvičiacich je `communityPercent` rovné `null`.
 
 `GET /v1/gyms` vracia aj voliteľné `weeklyOpeningHours` pre každú prevádzku. Časy sú v minútach od polnoci a deň sa určuje podľa `timeZoneId` fitka. Interval cez polnoc tvorí koniec prvého dňa do 1440 a pokračovanie ďalšieho dňa od 0. Pri chýbajúcom rozpise Domov zobrazí „Hodiny nezadané“. Lokálne demo používa ukážkové hodiny podľa existujúcej natívnej aplikácie Android.
 

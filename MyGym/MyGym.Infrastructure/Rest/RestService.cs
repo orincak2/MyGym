@@ -252,6 +252,8 @@ public sealed class RestService(ApiClient api, ITokenStore tokens, bool simulate
         Post<Plan>($"plan-assignments/{assignmentId}/personal-copies", new(), ct);
     public Task<Plan> CreateFromWorkoutAsync(Guid workoutId, CancellationToken ct = default) =>
         Post<Plan>($"workouts/{workoutId}/plan", new(), ct);
+    public Task<ProfileProgress> GetProfileProgressAsync(CancellationToken ct = default) =>
+        Get<ProfileProgress>("me/progress", ct);
     public Task<Workout[]> GetHistoryAsync(HistoryQuery query, CancellationToken ct = default) =>
         Get<Workout[]>($"users/{query.OwnerId}/workouts" + Query(("gymId", query.GymId), ("exerciseId", query.ExerciseId),
             ("optionId", query.OptionId), ("from", query.From), ("to", query.To), ("offset", query.Offset), ("limit", query.Limit)), ct);

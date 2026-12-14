@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "MyGym REST API",
-    "version": "0.6.1",
+    "version": "0.7.0",
     "description": "Kontrakt MyGym. Server implementuje účty, kontext fitka, načítanie Domova a Profilu, permanentky a záznam vlastných aj partnerských vstupov. Ostatné operácie opisujú plánované rozhranie. Čas v požiadavkách je ISO 8601. Intervaly filtrov sú [od, do)."
   },
   "servers": [
@@ -3131,6 +3131,179 @@
           },
           "default": {
             "$ref": "#/components/responses/CommandError"
+          }
+        }
+      }
+    },
+    "/me/progress": {
+      "get": {
+        "operationId": "GetProfileProgress",
+        "summary": "Osobná mapa partií a trofeje naprieč fitkami prihláseného účtu",
+        "responses": {
+          "200": {
+            "description": "História tréningov prihláseného používateľa prepočítaná podľa dňa aktívneho fitka.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "today",
+                    "sessions",
+                    "muscles",
+                    "trophies"
+                  ],
+                  "properties": {
+                    "today": {
+                      "type": "string",
+                      "format": "date"
+                    },
+                    "sessions": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "muscles": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "group",
+                          "exercises",
+                          "sets",
+                          "activeWeeks",
+                          "lastSession",
+                          "frequency",
+                          "exerciseNames",
+                          "skipped"
+                        ],
+                        "properties": {
+                          "group": {
+                            "type": "string"
+                          },
+                          "exercises": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "sets": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "activeWeeks": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 4
+                          },
+                          "lastSession": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "format": "date"
+                          },
+                          "frequency": {
+                            "type": "integer",
+                            "enum": [
+                              0,
+                              1,
+                              2,
+                              3
+                            ],
+                            "description": "Bez histórie, bez cviku, s výpadkami, pravidelne."
+                          },
+                          "exerciseNames": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "skipped": {
+                            "type": "integer",
+                            "minimum": 0
+                          }
+                        }
+                      }
+                    },
+                    "trophies": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "id",
+                          "grade",
+                          "title",
+                          "description",
+                          "value",
+                          "target",
+                          "unit",
+                          "earnedOn",
+                          "workoutId",
+                          "communityPercent"
+                        ],
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "grade": {
+                            "type": "integer",
+                            "enum": [
+                              0,
+                              1,
+                              2,
+                              3
+                            ],
+                            "description": "Bronz, striebro, zlato, platina."
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "description": {
+                            "type": "string"
+                          },
+                          "value": {
+                            "type": "number"
+                          },
+                          "target": {
+                            "type": "integer",
+                            "minimum": 1
+                          },
+                          "unit": {
+                            "type": "string"
+                          },
+                          "earnedOn": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "format": "date"
+                          },
+                          "workoutId": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "format": "uuid"
+                          },
+                          "communityPercent": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "minimum": 0,
+                            "maximum": 100,
+                            "description": "Podiel cvičiacich s trofejou, až od 10 účtov s odcvičenou pracovnou sériou."
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Prihlásenie je povinné."
+          },
+          "403": {
+            "description": "Účet nie je overený."
           }
         }
       }

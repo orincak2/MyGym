@@ -9,6 +9,7 @@ internal static class TrainingEndpoints
     internal static void MapTraining(this RouteGroupBuilder api)
     {
         var training = api.MapGroup("").RequireAuthorization();
+        training.MapGet("/me/progress", (DemoService data, CancellationToken ct) => data.GetProfileProgressAsync(ct));
         var owner = training.MapGroup("/users/{ownerId:guid}");
         owner.MapGet("/plans", (Guid ownerId, DemoService data, CancellationToken ct) => data.GetPlansAsync(ownerId, ct));
         owner.MapGet("/plan-overview", (Guid ownerId, Guid gymId, DemoService data, CancellationToken ct) =>

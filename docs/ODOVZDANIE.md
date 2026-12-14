@@ -2,6 +2,10 @@
 
 Stav k 14. 12. 2026. Hlavná pracovná verzia je MAUI klient so spoločným API. Ukážkový server a mobilný klient už zdieľajú kontrakt pre účty, členstvá, plány, rozpisy sérií a výber cvikov. [Spustenie a prehľad priečinkov](../README.md)
 
+## Profil · 14. december
+
+Na Androide 16 je overený [pracovný profil v piatich rozloženiach](../navrh/vizualy/profil-trofeje/README.md) so svetlou aj tmavou témou. Predvolený je Prehľad. Na výber finálneho rozloženia a potvrdenie podmienok čaká [50 trofejí](../navrh/vizualy/profil-trofeje/TROFEJE.md). Na iOS ešte treba skontrolovať rozmery, veľké písmo a grafiku. Klient používa `GET /v1/me/progress`, preto pri nasadení aktualizuj aj server.
+
 ## Čo sa menilo od 7. do 13. decembra
 
 | Oblasť | Aktuálne správanie |
@@ -20,7 +24,7 @@ Stav k 14. 12. 2026. Hlavná pracovná verzia je MAUI klient so spoločným API.
 ## Overenie a otvorené body
 
 - Na OnePlus bol overený Domov, Tréning, detail, editor aj výber cviku z editora. Posledné overenie zahŕňalo opakovaný štart, všetky polohy posúvateľného radu, krátky rad pri kardiu a dve možnosti pri kombinácii dolného hrudníka s veľkou činkou. [Snímky výberu](../navrh/vizualy/filtre-cvikov-v6/README.md)
-- Automatické overenie pokrýva 38 aplikačných, 58 infraštruktúrnych a 19 kontraktových testov. Pri iOS prešla kompilácia C#. Overenie vzhľadu, gest a podpisovanej zostavy na iPhone ostáva otvorené.
+- Automatické overenie pokrýva 44 aplikačných, 60 infraštruktúrnych a 20 kontraktových testov. Pri iOS prešla kompilácia C# pred zmenou profilu. Overenie vzhľadu, gest a podpisovanej zostavy na iPhone ostáva otvorené.
 - Pred nasadením treba dohodnúť produkčnú e-mailovú službu, vlastnú HTTPS adresu, podpisovanie aplikácií a overiť Google, Facebook a Apple s reálnou konfiguráciou. Lokálne prihlásenie a e-maily sú simulované. [Nastavenie poskytovateľov](../MyGym/docs/api/social-login.md)
 - NuGet audit pri obnovovaní balíkov upozornil na tranzitívny `Microsoft.Bcl.Cryptography` 10.0.2. Pred nasadením aktualizuj závislosť aj runtime na opravenú verziu z oznámenia a zopakuj testy s obnovenými balíkmi. [Oznámenie Microsoftu](https://github.com/advisories/GHSA-jhxf-6qff-p2jg)
 - Pri MultiSport a UpBalansea je pripravená evidencia vstupu na recepcii po potvrdení v oficiálnom systéme. Automatické overenie kartou a produkčné napojenie závisia od podmienok partnerov. Doriešiť treba aj produkčný hardvér pre vstup a odchod. [Permanentky a partnerské vstupy](../MyGym/docs/api/memberships.md)

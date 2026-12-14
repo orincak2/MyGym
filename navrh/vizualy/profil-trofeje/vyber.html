@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="sk">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyGym · Výber profilu a trofejí</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1700px;padding:2vw 3vw 60px;background:#101012;color:#f9f9fb;font:16px/1.5 system-ui,sans-serif}
+h1,h2,p{margin:0}h1{font-size:clamp(24px,3vw,42px);letter-spacing:-.04em}em{color:#ff4656}h2{font-size:28px;letter-spacing:-.03em}
+header,nav,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between}p,a{color:#c3c3cc}p{margin:6px 0 16px}
+button,input,select{font:inherit;cursor:pointer;accent-color:#ed3044}button,select,input[type=search]{border:1px solid #44444b;color:#fff;background:#232327;border-radius:12px;padding:9px 16px}button:hover,select:hover{border-color:#ff4656}
+input[type=search]{cursor:text;width:min(240px,100%)}input[type=checkbox],input[type=radio]{width:18px;height:18px;flex-shrink:0;margin:0}
+section{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.2vw;margin:22px 0}
+article label,nav label{display:flex;align-items:center;gap:8px;cursor:pointer;padding:9px 0;font-weight:600}
+.screen{background:black;display:block;width:100%;padding:0;overflow:hidden;border:2px solid #303036;border-radius:20px;cursor:zoom-in}
+article:has(:checked) .screen{border-color:#ff4656}img{width:100%;display:block}
+dialog{background:transparent;padding:0;border:none;cursor:zoom-out;max-height:97vh}dialog img{max-height:95vh;width:auto;max-width:94vw;border-radius:18px}dialog::backdrop{background:#000c}
+nav{position:sticky;top:0;background:#101012f7;z-index:1;padding:12px 0;border-bottom:1px solid #414145;margin-top:8px}
+#save{background:#cb1830;border:0;font-weight:600}output{margin-left:auto;font-weight:600}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:3vw}
+.goal{display:grid;grid-template-columns:20px 70px 1fr;gap:12px;align-items:center;padding:16px 10px;border-bottom:1px solid #303035;cursor:pointer;color:#c5c6ce}
+.goal[hidden]{display:none}.goal:hover,.goal:has(:checked){background:#242429}b{display:block;color:white}.G{color:#ffce55}.S{color:#d4dfef}.B{color:#e6a478}.P{color:#7edcff}footer{margin:14px 0 28px}
+@media(max-width:980px){section{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}main{grid-template-columns:1fr}nav{position:static}article label{font-size:14px}.goal{font-size:14px;gap:6px}header{margin-top:14px}}
+</style>
+<header><h1><i>My<em>Gym</em></i> · Profil</h1><button id="theme">Svetlé snímky</button></header>
+<p>Pracovné návrhy s ukážkovou históriou. Klikni na snímku pre zväčšenie. Krúžkom nad ňou označíš obľúbené rozloženie.</p>
+<section>
+<article><label><input type="radio" name="layout" value="Prehľad"> 01 · Prehľad</label><button class="screen" aria-label="Zväčšiť Prehľad"><img src="01-prehlad.png" alt="Prehľad"></button></article>
+<article><label><input type="radio" name="layout" value="Sieň slávy"> 02 · Sieň slávy</label><button class="screen" aria-label="Zväčšiť Sieň slávy"><img src="02-sien-slavy.png" alt="Sieň slávy"></button></article>
+<article><label><input type="radio" name="layout" value="Pod lupou"> 03 · Pod lupou</label><button class="screen" aria-label="Zväčšiť Pod lupou"><img src="03-pod-lupou.png" alt="Pod lupou"></button></article>
+<article><label><input type="radio" name="layout" value="Športová karta"> 04 · Športová karta</label><button class="screen" aria-label="Zväčšiť Športová karta"><img src="04-sportova-karta.png" alt="Športová karta"></button></article>
+<article><label><input type="radio" name="layout" value="Symetria"> 05 · Symetria</label><button class="screen" aria-label="Zväčšiť Symetria"><img src="05-symetria.png" alt="Symetria"></button></article>
+</section>
+<footer><a href="partie.png">Detail svalových partií</a> · <a href="trofeje.png">Detail trofejí</a> · <a href="platina.png">Podmienka platiny</a></footer>
+<h2>50 osobných trofejí</h2>
+<p>Označ si trofeje, ktoré chceš ponechať. Výber si môžeš stiahnuť ako text. V aplikácii zostáva zatiaľ všetkých 50.</p>
+<nav><input id="query" type="search" aria-label="Hľadať trofeje" placeholder="Hľadať trofej alebo cvik">
+<select id="grade" aria-label="Trieda"><option value="">Všetky triedy</option><option>Platina</option><option>Zlato</option><option>Striebro</option><option>Bronz</option></select>
+<label><input id="only" type="checkbox"> Iba výber</label>
+<output id="count" aria-live="polite"></output><button id="save">Stiahnuť výber</button></nav>
+<p id="empty" hidden>Tomuto filtru nezodpovedá žiadna trofej.</p>
+<main>
+<label class="goal"><input type="checkbox" value="start"><span class="B">Bronz</span><span><b>1. Prvý krok</b> Dokonči prvý tréning.</span></label>
+<label class="goal"><input type="checkbox" value="five"><span class="B">Bronz</span><span><b>2. Päťka</b> Dokonči 5 tréningov.</span></label>
+<label class="goal"><input type="checkbox" value="ten"><span class="B">Bronz</span><span><b>3. Dvojciferný počet</b> Dokonči 10 tréningov.</span></label>
+<label class="goal"><input type="checkbox" value="quarter"><span class="B">Bronz</span><span><b>4. Prvá štvrťstovka</b> Dokonči 25 tréningov.</span></label>
+<label class="goal"><input type="checkbox" value="fifty"><span class="S">Striebro</span><span><b>5. Polstovka</b> Dokonči 50 tréningov.</span></label>
+<label class="goal"><input type="checkbox" value="hundred"><span class="S">Striebro</span><span><b>6. Stálica</b> Dokonči 100 tréningov.</span></label>
+<label class="goal"><input type="checkbox" value="veteran"><span class="G">Zlato</span><span><b>7. Veterán</b> Dokonči 250 tréningov.</span></label>
+<label class="goal"><input type="checkbox" value="week"><span class="B">Bronz</span><span><b>8. Dobrý týždeň</b> Cvič v 3 rôzne dni jedného týždňa.</span></label>
+<label class="goal"><input type="checkbox" value="month"><span class="B">Bronz</span><span><b>9. V rytme</b> Cvič aspoň raz týždenne 4 týždne po sebe.</span></label>
+<label class="goal"><input type="checkbox" value="quarterly"><span class="S">Striebro</span><span><b>10. Celá sezóna</b> Cvič aspoň raz týždenne 12 týždňov po sebe.</span></label>
+<label class="goal"><input type="checkbox" value="halfyear"><span class="S">Striebro</span><span><b>11. Pol roka v pohybe</b> Cvič aspoň raz týždenne 26 týždňov po sebe.</span></label>
+<label class="goal"><input type="checkbox" value="year"><span class="G">Zlato</span><span><b>12. Rok s MyGym</b> Cvič aspoň raz týždenne 52 týždňov po sebe.</span></label>
+<label class="goal"><input type="checkbox" value="sets5"><span class="B">Bronz</span><span><b>13. Rozbeh</b> Zaznamenaj 5 pracovných sérií v tréningu.</span></label>
+<label class="goal"><input type="checkbox" value="sets15"><span class="S">Striebro</span><span><b>14. Pätnástka</b> Zaznamenaj 15 pracovných sérií v tréningu.</span></label>
+<label class="goal"><input type="checkbox" value="sets100"><span class="B">Bronz</span><span><b>15. Stovka sérií</b> Nazbieraj 100 pracovných sérií.</span></label>
+<label class="goal"><input type="checkbox" value="sets1000"><span class="G">Zlato</span><span><b>16. Tisícka sérií</b> Nazbieraj 1 000 pracovných sérií.</span></label>
+<label class="goal"><input type="checkbox" value="ex5"><span class="B">Bronz</span><span><b>17. Pestrý tréning</b> Vyskúšaj 5 rôznych cvikov v jednom tréningu.</span></label>
+<label class="goal"><input type="checkbox" value="ex20"><span class="G">Zlato</span><span><b>18. Veľký okruh</b> Zaznamenaj 20 rôznych cvikov v jednom tréningu.</span></label>
+<label class="goal"><input type="checkbox" value="reps100"><span class="B">Bronz</span><span><b>19. Sto opakovaní</b> Nazbieraj 100 opakovaní v jednom tréningu.</span></label>
+<label class="goal"><input type="checkbox" value="reps10k"><span class="S">Striebro</span><span><b>20. Desaťtisíc</b> Nazbieraj spolu 10 000 opakovaní.</span></label>
+<label class="goal"><input type="checkbox" value="ton"><span class="B">Bronz</span><span><b>21. Prvá tona</b> Zdvihni spolu 1 000 kg v jednom tréningu.</span></label>
+<label class="goal"><input type="checkbox" value="tons5"><span class="S">Striebro</span><span><b>22. Päť ton</b> Zdvihni spolu 5 000 kg v jednom tréningu.</span></label>
+<label class="goal"><input type="checkbox" value="tons10"><span class="G">Zlato</span><span><b>23. Desať ton</b> Zdvihni spolu 10 000 kg v jednom tréningu.</span></label>
+<label class="goal"><input type="checkbox" value="all10"><span class="B">Bronz</span><span><b>24. Prvých desať ton</b> Nazbieraj celkový objem 10 000 kg.</span></label>
+<label class="goal"><input type="checkbox" value="all50"><span class="S">Striebro</span><span><b>25. Päťdesiat ton</b> Nazbieraj celkový objem 50 000 kg.</span></label>
+<label class="goal"><input type="checkbox" value="all100"><span class="S">Striebro</span><span><b>26. Sto ton</b> Nazbieraj celkový objem 100 000 kg.</span></label>
+<label class="goal"><input type="checkbox" value="million"><span class="G">Zlato</span><span><b>27. Miliónový objem</b> Nazbieraj celkový objem 1 000 000 kg.</span></label>
+<label class="goal"><input type="checkbox" value="bench40"><span class="B">Bronz</span><span><b>28. Na lavičke</b> Bench press s veľkou činkou aspoň 40 kg.</span></label>
+<label class="goal"><input type="checkbox" value="bench60"><span class="S">Striebro</span><span><b>29. Šesťdesiatka</b> Bench press s veľkou činkou aspoň 60 kg.</span></label>
+<label class="goal"><input type="checkbox" value="bench100"><span class="G">Zlato</span><span><b>30. Klub 100</b> Bench press s veľkou činkou aspoň 100 kg.</span></label>
+<label class="goal"><input type="checkbox" value="squat60"><span class="B">Bronz</span><span><b>31. Pevný základ</b> Drep s veľkou činkou aspoň 60 kg.</span></label>
+<label class="goal"><input type="checkbox" value="squat100"><span class="S">Striebro</span><span><b>32. Stovka v drepe</b> Drep s veľkou činkou aspoň 100 kg.</span></label>
+<label class="goal"><input type="checkbox" value="dead100"><span class="S">Striebro</span><span><b>33. Zo zeme</b> Mŕtvy ťah s veľkou činkou aspoň 100 kg.</span></label>
+<label class="goal"><input type="checkbox" value="press"><span class="S">Striebro</span><span><b>34. Nad hlavou</b> Tlak veľkej činky nad hlavu v sede aspoň 40 kg.</span></label>
+<label class="goal"><input type="checkbox" value="pull1"><span class="B">Bronz</span><span><b>35. Nad hrazdou</b> Zvládni zhyb nadhmatom s vlastnou váhou.</span></label>
+<label class="goal"><input type="checkbox" value="pull10"><span class="G">Zlato</span><span><b>36. Desať zhybov</b> Zvládni 10 zhybov nadhmatom v jednej sérii bez dopomoci.</span></label>
+<label class="goal"><input type="checkbox" value="explore"><span class="B">Bronz</span><span><b>37. Objaviteľ</b> Vyskúšaj spolu 10 rôznych cvikov.</span></label>
+<label class="goal"><input type="checkbox" value="explore25"><span class="S">Striebro</span><span><b>38. Široký repertoár</b> Vyskúšaj spolu 25 rôznych cvikov.</span></label>
+<label class="goal"><input type="checkbox" value="explore50"><span class="S">Striebro</span><span><b>39. Päťdesiat spôsobov</b> Vyskúšaj spolu 50 rôznych cvikov.</span></label>
+<label class="goal"><input type="checkbox" value="legs"><span class="B">Bronz</span><span><b>40. Deň nôh</b> V jednom tréningu precvič nohy 3 rôznymi cvikmi.</span></label>
+<label class="goal"><input type="checkbox" value="balance"><span class="S">Striebro</span><span><b>41. Celé telo</b> V jednom týždni precvič hrudník, chrbát, ramená, ruky, brucho a nohy.</span></label>
+<label class="goal"><input type="checkbox" value="mix"><span class="B">Bronz</span><span><b>42. Dve disciplíny</b> V jednom tréningu spoj silový cvik s kardiom.</span></label>
+<label class="goal"><input type="checkbox" value="plans"><span class="B">Bronz</span><span><b>43. Podľa plánu</b> Dokonči tréning spustený z plánu.</span></label>
+<label class="goal"><input type="checkbox" value="cardio10"><span class="B">Bronz</span><span><b>44. Prvých desať minút</b> Zaznamenaj 10 minút kardia v tréningu.</span></label>
+<label class="goal"><input type="checkbox" value="cardio30"><span class="S">Striebro</span><span><b>45. Polhodina</b> Zaznamenaj 30 minút kardia v tréningu.</span></label>
+<label class="goal"><input type="checkbox" value="cardio60"><span class="S">Striebro</span><span><b>46. Vytrvalosť</b> Zaznamenaj 60 minút kardia v tréningu.</span></label>
+<label class="goal"><input type="checkbox" value="km5"><span class="B">Bronz</span><span><b>47. Päť kilometrov</b> Prejdi, zabehni alebo odjazdi 5 km kardia v tréningu.</span></label>
+<label class="goal"><input type="checkbox" value="km50"><span class="S">Striebro</span><span><b>48. Na cestách</b> Nazbieraj 50 km kardia.</span></label>
+<label class="goal"><input type="checkbox" value="km250"><span class="G">Zlato</span><span><b>49. Dlhá trať</b> Nazbieraj 250 km kardia.</span></label>
+<label class="goal"><input type="checkbox" value="platinum"><span class="P">Platina</span><span><b>50. Legenda MyGym</b> Získaj všetkých 49 ostatných trofejí.</span></label>
+</main>
+<dialog aria-label="Zväčšená snímka"><img alt="Profil MyGym"></dialog>
+<script>
+const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
+const rows=all('.goal'), selected=()=>rows.filter(r=>r.firstElementChild.checked);
+const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function display(){
+  rows.forEach(r=>r.hidden=($('#only').checked&&!r.firstElementChild.checked)||
+    ($('#grade').value!==''&&$('#grade').value!==r.children[1].textContent)||
+    !normalize(r.textContent).includes(normalize($('#query').value)));
+  $('#empty').hidden=rows.some(r=>!r.hidden);
+  $('#count').textContent='Vybrané '+selected().length+' / '+rows.length;
+}
+const key='mygym.profil.v1';
+try{const saved=JSON.parse(localStorage.getItem(key)||'[]');
+all('main input,article input').forEach(el=>el.checked=saved.includes(el.value))}catch{}
+document.addEventListener('input',()=>{
+ display();
+ try{localStorage.setItem(key,JSON.stringify(all('main input:checked,article input:checked').map(el=>el.value)))}catch{}
+});
+display();
+let light=false;
+$('#theme').onclick=()=>{
+ light=!light;
+ all('.screen img').forEach(img=>img.src=(light?'svetly/':'')+img.src.split('/').pop());
+ $('#theme').textContent=light?'Tmavé snímky':'Svetlé snímky';
+};
+all('.screen').forEach(b=>b.onclick=()=>{$('dialog img').src=b.firstChild.src;$('dialog').showModal()});
+$('dialog').onclick=()=>$('dialog').close();
+$('#save').onclick=()=>{
+ const lines=['MyGym · '+($('article input:checked')?.value||'Bez zvoleného rozloženia'),'Vybrané trofeje · '+selected().length,'',
+ ...selected().map(r=>r.children[1].textContent+' · '+r.children[2].textContent)];
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'}));
+ a.download='MyGym-vyber.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+};
+</script>
+</html>

@@ -10,26 +10,13 @@ public sealed partial class AppFlow
         var person = Session.Person;
         var inboxRequest = readInbox(ct);
         var activeRequest = coaching.GetCoachingAsync(ct);
-        await Task.WhenAll(inboxRequest, activeRequest);
+        var progressRequest = ReadProgressAsync(ct);
+        await Task.WhenAll(inboxRequest, activeRequest, progressRequest);
         var inbox = await inboxRequest;
         var unread = inbox.Count(message => !message.Read);
         var active = await activeRequest;
         var link = active.FirstOrDefault(a => a.Client.Id == person.Id);
-        var initials = string.Concat(person.Name.Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2)
-            .Select(part => char.ToUpper(part[0], Texts.Slovak)));
-        var monogram = Ui.Label(initials, 20, true);
-        monogram.HorizontalTextAlignment = TextAlignment.Center;
-        monogram.VerticalTextAlignment = TextAlignment.Center;
-        monogram.SetDynamicResource(Label.TextColorProperty, "OnAccent");
-        var badge = new Border { WidthRequest = 54, HeightRequest = 54, Content = monogram, StrokeThickness = 0,
-            StrokeShape = new Microsoft.Maui.Controls.Shapes.RoundRectangle { CornerRadius = 27 } };
-        badge.SetDynamicResource(VisualElement.BackgroundColorProperty, "Accent");
-        var identityBlock = new Grid { ColumnDefinitions = [new(GridLength.Auto), new(1), new(GridLength.Star)], ColumnSpacing = 14 };
-        identityBlock.Add(badge);
-        identityBlock.Add(Ui.Divider(true), 1);
-        var nameAndEmail = Ui.Stack(Ui.Label(person.Name, 19, true), Ui.Label(person.Email, 13, muted: true)); nameAndEmail.Spacing = 4;
-        identityBlock.Add(nameAndEmail, 2);
-        var stack = Ui.Stack(Ui.Label("Profile", 32, true), Ui.Card(identityBlock));
+        var stack = Ui.Stack(ProgressHeader(person, await progressRequest));
         stack.Add(Ui.Card(Ui.Stack(
             UI.MenuRow("ActiveGym", "Training", () => PushAsync(GymPickerPage()), Gym.Name), Ui.Divider(),
             UI.MenuRow("Account", "Profile", () => PushAsync(AccountPage())), Ui.Divider(),

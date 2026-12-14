@@ -445,7 +445,10 @@ public sealed partial class AppFlow(
                         draft = await runtime.ResumeAsync(Session.Person.Id);
                 }
                 if (draft is not null && draft.GymId == Session.GymId)
+                {
                     await runtime.FinishAsync(draft, newGym);
+                    await ShowAwardsAsync(draft);
+                }
                 else
                 {
                     if (_pendingSwitch is { } pending)

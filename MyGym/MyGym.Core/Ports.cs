@@ -103,6 +103,7 @@ public interface IPlanService
 
 public interface IWorkoutService
 {
+    Task<ProfileProgress> GetProfileProgressAsync(CancellationToken ct = default);
     Task<Workout[]> GetHistoryAsync(HistoryQuery query, CancellationToken ct = default);
     Task<WorkoutDetail> GetWorkoutAsync(Guid workoutId, CancellationToken ct = default);
     Task<WorkoutDetail> ReviseAsync(WorkoutRevision revision, CancellationToken ct = default);

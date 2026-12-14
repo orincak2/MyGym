@@ -40,6 +40,10 @@ Na telefóne otvor **MyGym Local**. Ukážkový člen používa `martin@example.
 
 Štandardný vývojový tok používa **LocalApi**. **DemoLocal** je samostatná ukážka so SQLite v telefóne. **Rest** používa rovnaké aplikačné porty s vlastnou HTTPS adresou. Pre REST nasadenie sú pripravené šablóny konfigurácie a samostatný postup pre Google, Facebook a Apple. [Architektúra](MyGym/docs/architecture.md) · [Nastavenie prihlásenia](MyGym/docs/api/social-login.md)
 
+## Profil a trofeje
+
+V profile otvor ikonu vrstiev pri mene a vyber si z piatich pracovných rozložení. Mapa ukáže pravidelnosť tréningu siedmich svalových partií a zbierka sleduje 50 osobných trofejí naprieč fitkami. [Porovnanie obrazoviek](navrh/vizualy/profil-trofeje/README.md) · [Pravidlá a zoznam trofejí](navrh/vizualy/profil-trofeje/TROFEJE.md)
+
 ## Štyri referenčné obrazovky
 
 | Domov | Tréning | Detail plánu | Editor plánu |

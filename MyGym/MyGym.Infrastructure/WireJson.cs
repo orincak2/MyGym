@@ -53,6 +53,7 @@ namespace MyGym.Infrastructure;
 [JsonSerializable(typeof(Workout))]
 [JsonSerializable(typeof(Workout[]))]
 [JsonSerializable(typeof(WorkoutDetail))]
+[JsonSerializable(typeof(ProfileProgress))]
 [JsonSerializable(typeof(WorkoutRevision))]
 [JsonSerializable(typeof(HistoryQuery))]
 [JsonSerializable(typeof(Visit))]

@@ -241,10 +241,17 @@ public sealed partial class AppFlow
             var actions = Ui.Stack(UI.Button(intent.Submitted ? "CheckSave" : "SaveWorkout", async () =>
             {
                 if (!await save.WaitAsync(0)) return;
-                try { if (!intent.Submitted && note.Text != draft.Note) draft = await runtime.SetSummaryNoteAsync(draft, note.Text);
-                    await runtime.FinishAsync(draft, intent.TargetGymId); _draftOwner = null; await CloseWorkoutAsync(); if (intent.TargetGymId.HasValue) await BootstrapAsync(); }
+                try
+                {
+                    if (!intent.Submitted && note.Text != draft.Note) draft = await runtime.SetSummaryNoteAsync(draft, note.Text);
+                    await runtime.FinishAsync(draft, intent.TargetGymId);
+                    _draftOwner = null;
+                    await CloseWorkoutAsync();
+                    if (intent.TargetGymId.HasValue) await BootstrapAsync();
+                }
                 catch { await page!.ReloadAsync(); throw; }
                 finally { save.Release(); }
+                if (intent.Workout is not null) await ShowAwardsAsync(draft);
             }, true));
             if (!intent.Submitted) actions.Add(UI.OutlineButton("ContinueWorkout", ContinueSummaryAsync));
             actions.Spacing = 8;
