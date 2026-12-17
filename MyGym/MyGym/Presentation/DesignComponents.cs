@@ -43,6 +43,8 @@ internal sealed partial class Ui
             "Location" => "M12,22 C9,18 5,13 5,9 A7,7 0 1 1 19,9 C19,13 15,18 12,22 Z M14.5,9 A2.5,2.5 0 1 1 9.5,9 A2.5,2.5 0 1 1 14.5,9",
             "Ticket" => "M0.61,11.43 L15.36,1.10 L17.65,4.38 Q15.28,9.71 21.09,9.30 L23.39,12.57 L8.64,22.90 L6.35,19.62 Q8.72,14.29 2.91,14.70 Z",
             "Qr" => "M2,2 L9,2 L9,9 L2,9 Z M15,2 L22,2 L22,9 L15,9 Z M2,15 L9,15 L9,22 L2,22 Z M15,15 L18,15 L18,18 L22,18 L22,22 L15,22 Z",
+            "Trophy" => "M6,3 L18,3 L18,8 Q18,15 12,15 Q6,15 6,8 Z M6,5 L2,5 Q2,12 7,12 M18,5 L22,5 Q22,12 17,12 M12,15 L12,21 M8,21 L16,21",
+            "Minus" => "M3,12 L21,12",
             "Clock" => "M22,12 A10,10 0 1 1 2,12 A10,10 0 1 1 22,12 M12,5 L12,12 L17,15",
             "Filter" => "M2,5 L8,5 M12,5 L22,5 M2,12 L14,12 M18,12 L22,12 M2,19 L5,19 M9,19 L22,19 M8,3 L12,3 L12,7 L8,7 Z M14,10 L18,10 L18,14 L14,14 Z M5,17 L9,17 L9,21 L5,21 Z",
             "Logout" => "M10,3 L3,3 L3,21 L10,21 M8,12 L22,12 M17,7 L22,12 L17,17",
@@ -160,23 +162,31 @@ internal sealed partial class Ui
     }
 
     internal View PillSegments(string first, string second, bool secondSelected, Func<bool, Task> select,
-        bool compact = false, bool accentSelection = false, bool insetTrack = false)
+        bool compact = false, bool accentSelection = false, bool insetTrack = false) =>
+        PillSegments([first, second], secondSelected ? 1 : 0, index => select(index == 1),
+            compact, accentSelection, insetTrack);
+
+    internal View PillSegments(string[] titles, int selected, Func<int, Task> select,
+        bool compact = false, bool accentSelection = true, bool insetTrack = false)
     {
         const int radius = 22;
         var verticalInset = accentSelection ? 2 : 0;
         var trackColor = insetTrack ? "FilterTrack" : compact ? "Background" : "Surface";
         var selectedFill = accentSelection ? "Accent" : "Raised";
         var selectedText = accentSelection ? "OnAccent" : "Text";
-        var buttons = new Button[2];
-        buttons[0] = Button(first, () => SelectAsync(false));
-        buttons[1] = Button(second, () => SelectAsync(true));
+        var buttons = new Button[titles.Length];
+        for (var i = 0; i < titles.Length; i++)
+        {
+            var index = i;
+            buttons[i] = Button(titles[i], () => SelectAsync(index));
+        }
         foreach (var button in buttons)
         {
             button.RemoveDynamicResource(Microsoft.Maui.Controls.Button.CornerRadiusProperty);
             button.CornerRadius = radius;
             button.MinimumHeightRequest = 2 * radius;
             button.FontSize = compact ? 12 : 15;
-            button.Padding = compact ? new Thickness(8, 3) : new Thickness(12, 6);
+            button.Padding = compact ? new Thickness(8, 3) : titles.Length > 2 ? new Thickness(4, 6) : new Thickness(12, 6);
             button.BorderWidth = 0;
             button.ClearValue(VisualElement.BackgroundColorProperty);
             if (compact)
@@ -188,26 +198,24 @@ internal sealed partial class Ui
         var track = new Border { Content = row, Padding = new Thickness(0, verticalInset), StrokeThickness = 0,
             StrokeShape = new RoundRectangle { CornerRadius = radius + verticalInset } };
         track.SetDynamicResource(VisualElement.BackgroundColorProperty, trackColor);
-        SetSelection(secondSelected);
+        SetSelection(selected);
         return track;
 
-        async Task SelectAsync(bool secondIsSelected)
+        async Task SelectAsync(int index)
         {
-            await select(secondIsSelected);
-            SetSelection(secondIsSelected);
+            SetSelection(index);
+            await select(index);
         }
 
-        void SetSelection(bool secondIsSelected)
+        void SetSelection(int index)
         {
-            Style(buttons[0], !secondIsSelected);
-            Style(buttons[1], secondIsSelected);
-        }
-
-        void Style(Button button, bool selected)
-        {
-            button.SetDynamicResource(VisualElement.BackgroundColorProperty, selected ? selectedFill : trackColor);
-            button.SetDynamicResource(Microsoft.Maui.Controls.Button.TextColorProperty, selected ? selectedText : "Muted");
-            SemanticProperties.SetHint(button, selected ? Texts.Get("SelectedSegment") : string.Empty);
+            for (var i = 0; i < buttons.Length; i++)
+            {
+                var button = buttons[i];
+                button.SetDynamicResource(VisualElement.BackgroundColorProperty, i == index ? selectedFill : trackColor);
+                button.SetDynamicResource(Microsoft.Maui.Controls.Button.TextColorProperty, i == index ? selectedText : "Muted");
+                SemanticProperties.SetHint(button, i == index ? Texts.Get("SelectedSegment") : string.Empty);
+            }
         }
     }
 

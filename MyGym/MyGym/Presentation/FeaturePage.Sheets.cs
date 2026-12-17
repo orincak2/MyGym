@@ -6,6 +6,7 @@ public partial class FeaturePage
 {
     internal const double FilterInset = 20;
     private Grid? _sheet;
+    private Grid? _filterSheet;
     private View? _sheetOpener;
     private bool? _screenExclusion;
     private bool? _footerExclusion;
@@ -18,7 +19,14 @@ public partial class FeaturePage
     {
         if (!_appeared || HasPanel)
             return;
+        BuildSheet(title, content, footer, opener, style, leading)();
+    }
 
+    internal Action PrepareFilterSheet(View title, View content, View footer, View opener, View leading) =>
+        BuildSheet(title, content, footer, opener, SheetStyle.Filters, leading);
+
+    private Action BuildSheet(View title, View content, View? footer, View? opener, SheetStyle style, View? leading)
+    {
         Func<Task> closeAction = () =>
         {
             DismissSheet();
@@ -68,11 +76,12 @@ public partial class FeaturePage
             SafeAreaEdges = SafeAreaEdges.None
         };
         panelLayout.Add(heading);
-        panelLayout.Add(new ScrollView
+        var viewport = new ScrollView
         {
             Content = content, SafeAreaEdges = SafeAreaEdges.None,
             VerticalScrollBarVisibility = ScrollBarVisibility.Never
-        }, 0, 1);
+        };
+        panelLayout.Add(viewport, 0, 1);
         if (footer is not null)
         {
             panelLayout.RowDefinitions.Add(new(GridLength.Auto));
@@ -113,45 +122,79 @@ public partial class FeaturePage
         shade.GestureRecognizers.Add(new TapGestureRecognizer { Command = new Command(() => DismissSheet()) });
         AutomationProperties.SetExcludedWithChildren(shade, true);
 
-        _sheetOpener = opener;
-        _screenExclusion = AutomationProperties.GetExcludedWithChildren(Screen);
-        _footerExclusion = AutomationProperties.GetExcludedWithChildren(BottomLayer);
-        AutomationProperties.SetExcludedWithChildren(Screen, true);
-        AutomationProperties.SetExcludedWithChildren(BottomLayer, true);
-        Screen.InputTransparent = true;
-        BottomLayer.IsVisible = false;
-        ToggleMedia(false);
-
-        _restoreNativeTabs = _usesNativeTabs && Shell.GetTabBarIsVisible(this);
-        if (_restoreNativeTabs)
-        {
-            Shell.SetTabBarIsVisible(this, false);
-            UpdateSafeArea();
-        }
         var overlay = new Grid { ZIndex = 100, SafeAreaEdges = SafeAreaEdges.None, Children = { shade, surface } };
         if (compact && !menu)
             AddSheetDrag(heading, panel, shade, overlay);
         surface.SizeChanged += (_, _) => ConstrainPanel();
-        content.MeasureInvalidated += (_, _) => Dispatcher.Dispatch(ConstrainPanel);
-        _sheet = overlay;
-        close.Loaded += (_, _) => Dispatcher.Dispatch(() =>
+        if (!filters) content.MeasureInvalidated += (_, _) => Dispatcher.Dispatch(ConstrainPanel);
+        if (filters)
         {
-            if (_sheet == overlay) close.SetSemanticFocus();
+            // Build native controls once per catalog snapshot. Hidden filters never own input or focus.
+            _filterSheet = overlay;
+            overlay.IsVisible = false;
+            Root.Add(overlay);
+        }
+        else close.Loaded += (_, _) => FocusCloseButton();
+        return PresentSheet;
+
+        void FocusCloseButton() => Dispatcher.Dispatch(() =>
+        {
+            if (_sheet == overlay && close.IsLoaded) close.SetSemanticFocus();
         });
-        Root.Add(overlay);
-        ConstrainPanel();
+
+        void PresentSheet()
+        {
+            if (!_appeared || HasPanel || filters && _filterSheet != overlay) return;
+            _sheetOpener = opener;
+            _screenExclusion = AutomationProperties.GetExcludedWithChildren(Screen);
+            _footerExclusion = AutomationProperties.GetExcludedWithChildren(BottomLayer);
+            AutomationProperties.SetExcludedWithChildren(Screen, true);
+            AutomationProperties.SetExcludedWithChildren(BottomLayer, true);
+            // The filter backdrop already intercepts taps. Its catalog has no playing media.
+            if (!filters)
+            {
+                Screen.InputTransparent = true;
+                ToggleMedia(false);
+            }
+            BottomLayer.IsVisible = false;
+            _restoreNativeTabs = _usesNativeTabs && Shell.GetTabBarIsVisible(this);
+            if (_restoreNativeTabs)
+            {
+                Shell.SetTabBarIsVisible(this, false);
+                UpdateSafeArea();
+            }
+            _sheet = overlay;
+            if (filters)
+            {
+                panel.CancelAnimations();
+                shade.CancelAnimations();
+                panel.TranslationY = 0;
+                shade.Opacity = 1;
+                overlay.IsVisible = true;
+                if (viewport.ScrollY > 0) _ = viewport.ScrollToAsync(0, 0, false);
+                FocusCloseButton();
+            }
+            else Root.Add(overlay);
+            ConstrainPanel();
+        }
 
         void ConstrainPanel()
         {
             if (_sheet != overlay || surface.Height <= 0 || surface.Width <= 2 * padding)
                 return;
+            if (filters)
+            {
+                // Reserve the largest filter configuration. Only the centre scrolls on short screens.
+                panel.HeightRequest = Math.Min(770, surface.Height * .95);
+                return;
+            }
             if (menu) panel.WidthRequest = Math.Min(354, surface.Width - 40);
             var width = (menu ? panel.WidthRequest : surface.Width) - panel.Padding.HorizontalThickness;
             var desired = ((IView)heading).Measure(width, double.PositiveInfinity).Height +
                 ((IView)content).Measure(width, double.PositiveInfinity).Height + panel.Padding.VerticalThickness + panelLayout.RowSpacing;
             if (footer is not null)
                 desired += ((IView)footer).Measure(width, double.PositiveInfinity).Height + panelLayout.RowSpacing;
-            var height = Math.Min(surface.Height * (filters ? .92 : .86), Math.Ceiling(desired));
+            var height = Math.Min(surface.Height * .86, Math.Ceiling(desired));
             if (Math.Abs(panel.HeightRequest - height) > .5)
                 panel.HeightRequest = height;
         }
@@ -199,12 +242,14 @@ public partial class FeaturePage
             return;
 
         _sheet = null;
-        if (Descendants(sheet).OfType<InputView>().FirstOrDefault(input => input.IsFocused) is { } focused)
+        if (sheet != _filterSheet &&
+            Descendants(sheet).OfType<InputView>().FirstOrDefault(input => input.IsFocused) is { } focused)
         {
             _ = focused.HideSoftInputAsync(CancellationToken.None);
             focused.Unfocus();
         }
-        Root.Remove(sheet);
+        if (sheet == _filterSheet) sheet.IsVisible = false;
+        else Root.Remove(sheet);
         Screen.InputTransparent = false;
         AutomationProperties.SetExcludedWithChildren(Screen, _screenExclusion);
         AutomationProperties.SetExcludedWithChildren(BottomLayer, _footerExclusion);
@@ -213,7 +258,7 @@ public partial class FeaturePage
         _restoreNativeTabs = false;
         UpdateSafeArea();
         UpdateFloatingFooter();
-        if (_appeared) ToggleMedia(true);
+        if (_appeared && sheet != _filterSheet) ToggleMedia(true);
         var opener = _sheetOpener;
         _sheetOpener = null;
         if (restoreFocus && opener is { IsLoaded: true }) opener.SetSemanticFocus();

@@ -211,11 +211,23 @@ public static class DemoSeed
         foreach (var exercise in pack.Exercises)
         {
             DemoService.InsertExercise(db, tx, exercise);
+            if (previousVersion is 1 or 2)
+                db.Run(tx, """
+                    UPDATE exercises SET body=json_set(body,'$.description',$description,'$.steps',json($steps))
+                    WHERE id=$id AND owner IS NULL
+                    """, ("$description", exercise.Description), ("$steps", WireJson.Write(exercise.Steps)), ("$id", exercise.Id));
             if (previousVersion == 1)
                 db.Run(tx, """
                     UPDATE exercises SET body=json_set(body,'$.targetGroup',$group,'$.focus',json($focus))
                     WHERE id=$id AND owner IS NULL
                     """, ("$group", exercise.TargetGroup), ("$focus", WireJson.Write(exercise.Focus!)), ("$id", exercise.Id));
+        }
+
+        // V3 changes instructions only. Do not reseed equipment or restore deleted options on a V2 upgrade.
+        if (previousVersion == 2)
+        {
+            MarkVersion(db, tx, "contentVersion", pack.Manifest.ContentVersion);
+            return;
         }
 
         var equipment = new (string Key, string Name, string Kind, LoadUnit Unit)[]
@@ -325,8 +337,7 @@ public static class DemoSeed
         for (var i = 1; i <= 6; i++)
         {
             var gym = i % 2 == 0 ? North : Century;
-            var currentPress = Experiment("0739", gym);
-            SeedWorkout(Member, Member, i, gym, currentPress);
+            SeedWorkout(Member, Member, i, gym, i == 3 ? alternate : Experiment("0739", gym));
         }
         SeedWorkout(Client, Trainer, 9, North, Experiment("0739", North));
 

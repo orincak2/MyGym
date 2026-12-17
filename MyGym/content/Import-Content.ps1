@@ -19,6 +19,9 @@ foreach ($inputFile in $inputs) {
         $item = $dataset[$source]
         $id = '6ae14fea-82ea-4ea3-9000-' + $source.PadLeft(12, '0')
         $steps = @($instructions -split '(?<=[.!?])\s+(?=[A-ZÁČĎÉÍĽŇÓŠŤÚÝŽ])')
+        if ($steps.Count -notin 4,5 -or $steps.Where({ [string]::IsNullOrWhiteSpace($_) }).Count) {
+            throw "Cvik $source potrebuje štyri alebo päť krátkych krokov."
+        }
         $records.Add([ordered]@{
             id = $id
             sourceId = $source
@@ -57,7 +60,7 @@ foreach ($file in 'exercises.sk.json','execution-options.json','media-manifest.j
     $hashes[$file] = (Get-FileHash -LiteralPath (Join-Path $out $file) -Algorithm SHA256).Hash.ToLowerInvariant()
 }
 Write-Json 'manifest.json' ([ordered]@{
-    contentVersion = 2
+    contentVersion = 3
     sourceCommit = '7455efae41b330c265e7cd4b78dfa848e7ce5ebd'
     total = $records.Count
     curated = @($records | Where-Object curated).Count

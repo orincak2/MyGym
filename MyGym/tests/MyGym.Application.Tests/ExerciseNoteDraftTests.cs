@@ -8,7 +8,7 @@ public sealed class ExerciseNoteDraftTests
     private static ExerciseNoteDraft Note(string? text = null) => new(text, MeasurementScheme.ExternalLoad);
 
     [Theory]
-    [InlineData(MeasurementScheme.ExternalLoad, "Sedadlo,Opierka,Rúčky,Úchop,Výška,Sklon")]
+    [InlineData(MeasurementScheme.ExternalLoad, "Sedadlo,Opierka,Rúčky,Úchop,Výška,Sklon,Doraz")]
     [InlineData(MeasurementScheme.Cardio, "Sklon,Rýchlosť,Odpor,Sedadlo,Riadidlá,Tempo")]
     public void EveryMachineSettingCanBeSteppedReopenedAndCleared(MeasurementScheme scheme, string expected)
     {

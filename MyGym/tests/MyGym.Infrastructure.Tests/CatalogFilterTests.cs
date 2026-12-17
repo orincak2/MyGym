@@ -122,6 +122,36 @@ public sealed class CatalogFilterTests
     }
 
     [Fact]
+    public async Task Version_two_refreshes_only_built_in_guides_and_preserves_personal_notes()
+    {
+        await using var f = new DemoFixture();
+        await f.Login();
+        var ct = TestContext.Current.CancellationToken;
+        var option = await f.Option("0739");
+        var custom = await f.Service.CreatePersonalExerciseAsync(Gym, "Vlastný", "Môj postup", "Nohy",
+            MeasurementScheme.Bodyweight, ct);
+        await f.Service.SaveExerciseNoteAsync(DemoSeed.Member, option.ExerciseId, option.OptionId, "Opierka 3.", ct);
+        await f.Database.ExecuteAsync((db, tx) =>
+        {
+            using var cmd = db.CreateCommand();
+            cmd.Transaction = tx;
+            cmd.CommandText = """
+                UPDATE metadata SET value='2' WHERE key='contentVersion';
+                UPDATE exercises SET body=json_set(body,'$.steps',json_array('Starý postup'),'$.description','Starý postup')
+                WHERE owner IS NULL;
+                """;
+            return cmd.ExecuteNonQuery();
+        }, ct);
+        f.Reopen();
+        var current = await f.Service.GetExerciseAsync(Gym, option.ExerciseId, ct);
+        Assert.Equal(5, current.Exercise.Steps.Length);
+        Assert.Equal(current.Exercise.Description, string.Join(" ", current.Exercise.Steps));
+        Assert.Equal(option.OptionId, Assert.Single(current.Options).Id);
+        Assert.Equal("Opierka 3.", await f.Service.GetExerciseNoteAsync(DemoSeed.Member, option.ExerciseId, option.OptionId, ct));
+        Assert.Equal("Môj postup", Assert.Single((await f.Service.GetExerciseAsync(Gym, custom.Id, ct)).Exercise.Steps));
+    }
+
+    [Fact]
     public async Task Version_one_upgrade_preserves_plans_favorites_and_gym_selection()
     {
         await using var f = new DemoFixture();

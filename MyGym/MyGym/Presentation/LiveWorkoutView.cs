@@ -180,7 +180,7 @@ public sealed partial class AppFlow
         {
             await BackAsync(); await BackAsync();
             await ChangeAsync(async () => { var next = await runtime.AddExerciseAsync(draft, option); selected = next.Items.Last().Id; return next; });
-        }, true));
+        }, true, draft.Items.Select(item => item.Option.ExerciseId).ToHashSet()));
 
         async Task EditNoteAsync()
         {

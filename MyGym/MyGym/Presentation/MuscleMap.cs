@@ -7,12 +7,18 @@ internal sealed partial class MuscleMap : GraphicsView, IDrawable
         public PathF Path { get; } = Microsoft.Maui.Graphics.PathBuilder.Build(Data);
     }
 
-    private readonly string? _group;
-    private readonly string? _focus;
-    private readonly bool _back;
+    private string? _group;
+    private string? _focus;
+    private bool _back;
     private readonly IReadOnlyDictionary<string, Color>? _activity;
-    private readonly float _top;
-    private readonly float _span;
+    private float _top;
+    private float _span = 244;
+    private float _inset;
+    private float _opacity = 1;
+    private readonly Dictionary<Color, LinearGradientPaint> _paints = [];
+    private BitmapExportContext? _drawing;
+    private Microsoft.Maui.Graphics.IImage? _image;
+    private (string? Group, string? Focus, bool Back, Color Accent) _rendered;
     private static readonly Color Ink = Color.FromArgb("#272729");
     private static readonly Color BaseTone = Color.FromArgb("#95959C");
     // Draw the three bands with their own paint. On Android the preceding shader
@@ -37,12 +43,42 @@ internal sealed partial class MuscleMap : GraphicsView, IDrawable
         Ui.Decoration(this);
     }
 
-    internal MuscleMap(string? group, string? focus, Action<string> select)
+    // The exercise guide always shows the complete figure. The filter keeps its own zoom.
+    internal void Highlight(string group, string? focus, bool back)
     {
-        _group = group;
-        _focus = focus;
-        _back = group == "Chrbát" || focus is "Triceps" or "Zadné" or "Zadok" or "Zadné stehná" or "Lýtka";
-        (_top, _span) = group switch
+        (_group, _focus, _back) = (group, focus, back);
+        Invalidate();
+    }
+
+    internal event Action<string>? PartTapped;
+    internal void StopZoom() => this.AbortAnimation("MuscleZoom");
+
+    internal MuscleMap()
+    {
+        Drawable = this;
+        Unloaded += (_, _) => ReleaseDrawing();
+        SetDynamicResource(AccentProperty, "Accent");
+        var tap = new TapGestureRecognizer();
+        tap.Tapped += (_, args) =>
+        {
+            if (args.GetPosition(this) is not Point point || Height <= _inset || point.Y > Height - _inset) return;
+            var scale = ScaleFor((float)Width, (float)Height - _inset);
+            var x = (float)Math.Abs(point.X - Width / 2) / scale;
+            var y = (float)point.Y / scale + _top;
+            var hit = (_back ? Back : Front).Concat(Limbs)
+                .Where(r => !r.Outline && r.Group.Length > 0 && r.Path.Bounds.Contains(x, y))
+                .MinBy(r => r.Path.Bounds.Width * r.Path.Bounds.Height);
+            if (hit is not null) PartTapped?.Invoke(Part(hit.Group));
+        };
+        GestureRecognizers.Add(tap);
+        AutomationProperties.SetExcludedWithChildren(this, true); // Accessible choices flank the figure.
+    }
+
+    // Animate the drawing window, never the layout. A second tap starts from the current frame.
+    internal void SelectPart(string? group, string? focus, float inset, Action<float> positionLabels)
+    {
+        StopZoom();
+        var (top, span) = group switch
         {
             "Nohy" => (84f, 155f),
             "Brucho" => (37f, 111f),
@@ -51,47 +87,98 @@ internal sealed partial class MuscleMap : GraphicsView, IDrawable
             null => (0f, 244f),
             _ => (3f, 121f)
         };
-        Drawable = this;
-        SetDynamicResource(AccentProperty, "Accent");
-        var tap = new TapGestureRecognizer();
-        tap.Tapped += (_, args) =>
+        bool back = group == "Chrbát" || focus is "Triceps" or "Zadné" or "Zadok" or "Zadné stehná" or "Lýtka";
+        bool flip = back != _back;
+        bool change = _group != group && _group != null && group != null;
+        var (fromTop, fromSpan, fromInset, fromOpacity) = (_top, _span, _inset, _opacity);
+        if (!IsLoaded || (!change && !flip && top == _top && span == _span && inset == _inset))
+            Frame(1);
+        else
+            new Animation(Frame).Commit(this, "MuscleZoom", 16, 310, Easing.CubicInOut);
+
+        void Frame(double value)
         {
-            if (args.GetPosition(this) is not Point point || Height <= 0) return;
-            var scale = ScaleFor((float)Width, (float)Height);
-            var x = (float)Math.Abs(point.X - Width / 2) / scale;
-            var y = (float)point.Y / scale + _top;
-            var hit = (_back ? Back : Front).Concat(Limbs)
-                .Where(r => !r.Outline && r.Group.Length > 0 && r.Path.Bounds.Contains(x, y))
-                .MinBy(r => r.Path.Bounds.Width * r.Path.Bounds.Height);
-            if (hit is not null) select(Part(hit.Group));
-        };
-        GestureRecognizers.Add(tap);
-        AutomationProperties.SetExcludedWithChildren(this, true); // Accessible choices flank the figure.
+            var t = (float)value;
+            float arc = 4 * t * (1 - t);
+            _top = fromTop + (top - fromTop) * t;
+            _span = fromSpan + (span - fromSpan) * t + (change || flip ? 28 * arc : 0);
+            _inset = fromInset + (inset - fromInset) * t;
+            _opacity = (fromOpacity + (1 - fromOpacity) * t) * (flip ? 1 - .75f * arc : 1);
+            if (!flip || t >= .5f)
+                (_group, _focus, _back) = (group, focus, back);
+            positionLabels(_inset);
+            Invalidate();
+        }
     }
 
+    internal static BindableProperty HighlightColor => AccentProperty;
     private static readonly BindableProperty AccentProperty = BindableProperty.Create(
         "HighlightColor", typeof(Color), typeof(MuscleMap), Color.FromArgb("#DC2439"),
         propertyChanged: (target, _, _) => ((MuscleMap)target).Invalidate());
-    private float ScaleFor(float width, float height) => Math.Min(width / 103f, height / _span);
+    // Include both hands (the widest paths reach +/-59.5) and the tip of each foot.
+    private const int BodyWidth = 122;
+    private const int BodyHeight = 246;
+    private float ScaleFor(float width, float height) =>
+        Math.Min(width / (_activity is null ? BodyWidth : 103f), height / _span);
     private static string Part(string raw) => raw switch { "Lýtka" => "Nohy", "Predlaktia" => "Ruky", _ => raw };
 
     public void Draw(ICanvas canvas, RectF area)
     {
-        var scale = ScaleFor(area.Width, area.Height);
+        var height = area.Height - _inset;
+        if (height <= 0) return;
+        var scale = ScaleFor(area.Width, height);
         var accent = (Color)GetValue(AccentProperty);
         canvas.SaveState();
         canvas.Antialias = true;
-        canvas.ClipRectangle(0, 0, area.Width, area.Height);
-        canvas.Translate(area.Width / 2, -_top * scale);
-        canvas.Scale(scale, scale);
+        canvas.Alpha = _opacity;
+        canvas.ClipRectangle(0, 0, area.Width, height);
+        if (_activity is not null)
+        {
+            canvas.Translate(area.Width / 2, 0);
+            canvas.Scale(scale, scale);
+            DrawBody(canvas, accent);
+        }
+        else
+        {
+            // Panning and zooming change the viewport only. Rasterise the vector
+            // paths just once per highlight, including a change of theme.
+            var state = (_group, _focus, _back, accent);
+            if (_image is null || state != _rendered)
+            {
+                ReleaseDrawing();
+                const int resolution = 4;
+                _drawing = new Microsoft.Maui.Graphics.Platform.PlatformBitmapExportService()
+                    .CreateContext(BodyWidth * resolution, BodyHeight * resolution, 1);
+                var layer = _drawing.Canvas;
+                layer.Antialias = true;
+                layer.Translate(BodyWidth * resolution / 2f, 0);
+                layer.Scale(resolution, resolution);
+                DrawBody(layer, accent);
+                _image = _drawing.Image;
+                _rendered = state;
+            }
+            canvas.DrawImage(_image, (area.Width - BodyWidth * scale) / 2, -_top * scale,
+                BodyWidth * scale, BodyHeight * scale);
+        }
+        canvas.RestoreState();
+    }
+
+    private void ReleaseDrawing()
+    {
+        _image?.Dispose();
+        _image = null;
+        _drawing?.Dispose();
+        _drawing = null;
+    }
+
+    private void DrawBody(ICanvas canvas, Color accent)
+    {
         for (var side = 0; side < 2; side++)
         {
             foreach (var region in _back ? Back : Front) DrawRegion(region);
             foreach (var region in Limbs) DrawRegion(region);
             canvas.Scale(-1, 1);
         }
-        canvas.RestoreState();
-
         void DrawRegion(Region region)
         {
             var path = region.Path;
@@ -99,12 +186,15 @@ internal sealed partial class MuscleMap : GraphicsView, IDrawable
             {
                 var lit = IsSelected(region);
                 var tone = _activity?.GetValueOrDefault(Part(region.Group)) ?? (lit ? accent : BaseTone);
-                var paint = new LinearGradientPaint
+                if (!_paints.TryGetValue(tone, out var paint))
                 {
-                    StartColor = tone.WithLuminosity(Math.Min(.88f, tone.GetLuminosity() + .10f)),
-                    EndColor = tone.WithLuminosity(Math.Max(.15f, tone.GetLuminosity() - .13f)),
-                    StartPoint = new Point(0, 0), EndPoint = new Point(1, .6)
-                };
+                    _paints[tone] = paint = new LinearGradientPaint
+                    {
+                        StartColor = tone.WithLuminosity(Math.Min(.88f, tone.GetLuminosity() + .10f)),
+                        EndColor = tone.WithLuminosity(Math.Max(.15f, tone.GetLuminosity() - .13f)),
+                        StartPoint = new Point(0, 0), EndPoint = new Point(1, .6)
+                    };
+                }
                 canvas.SetFillPaint(paint, path.Bounds);
                 canvas.FillPath(path);
                 if (region.Group == "Hrudník" && _group == "Hrudník" && _focus is not null &&

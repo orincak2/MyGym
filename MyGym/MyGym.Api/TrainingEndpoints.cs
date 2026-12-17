@@ -83,6 +83,21 @@ internal static class TrainingEndpoints
         });
         training.MapGet("/exercises/{exerciseId:guid}", (Guid exerciseId, Guid gymId, DemoService data, CancellationToken ct) =>
             data.GetExerciseAsync(gymId, exerciseId, ct));
+        training.MapGet("/gyms/{gymId:guid}/equipment", (Guid gymId, DemoService data, CancellationToken ct) =>
+            data.GetEquipmentAsync(gymId, ct));
+        training.MapPut("/me/favorites/exercise/{exerciseId:guid}", async (
+            Guid exerciseId, FavoriteExerciseBody body, DemoService data, CancellationToken ct) =>
+        {
+            Rules.Require(body.Favorite.HasValue, ErrorCode.Validation, "InvalidExercise");
+            await data.SetExerciseFavoriteAsync(body.GymId, exerciseId, body.Favorite.GetValueOrDefault(), ct);
+            return Results.NoContent();
+        });
+        training.MapPost("/me/exercises", (PersonalExerciseBody body, DemoService data, CancellationToken ct) =>
+        {
+            Rules.Require(body.Scheme.HasValue, ErrorCode.Validation, "InvalidExercise");
+            return data.CreatePersonalExerciseAsync(body.GymId, body.Name ?? "", body.Instructions ?? "",
+                body.Muscle ?? "", body.Scheme.GetValueOrDefault(), ct);
+        });
         training.MapGet("/gyms/{gymId:guid}/execution-options/alternatives", (
             Guid gymId, Guid exerciseId, Guid optionId, DemoService data, CancellationToken ct) =>
             data.GetAlternativesAsync(gymId, exerciseId, optionId, ct));
@@ -105,5 +120,8 @@ internal static class TrainingEndpoints
     }
 
     private sealed record ExerciseNoteBody(string? Note);
+    private sealed record FavoriteExerciseBody(Guid GymId, bool? Favorite);
+    private sealed record PersonalExerciseBody(Guid GymId, string? Name, string? Instructions, string? Muscle,
+        MeasurementScheme? Scheme);
     private sealed record AssignPlanBody(Guid VersionId, Guid ClientId);
 }

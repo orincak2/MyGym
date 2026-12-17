@@ -235,7 +235,7 @@ public sealed partial class AppFlow
                 expanded = next.Id;
                 await app.BackAsync();
                 await app.BackAsync();
-            }));
+            }, excluded: Items.Select(item => item.Option.ExerciseId).ToHashSet()));
         }
 
         private Task Toggle(Guid id)

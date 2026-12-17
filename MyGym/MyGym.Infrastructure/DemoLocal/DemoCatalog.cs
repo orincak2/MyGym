@@ -11,7 +11,8 @@ public sealed partial class DemoService
     private const string EquipmentQuery = "SELECT id,gym,name,kind,unit,settings,archived,version FROM equipment";
 
     private static Equipment EquipmentAt(SqliteDataReader r) =>
-        new(r.Id(0), r.Id(1), r.Text(2), r.Text(3), (LoadUnit)r.Int(4), r.Text(5), r.Bool(6), r.Int(7));
+        new(r.Id(0), r.Id(1), r.Text(2), r.Text(3), (LoadUnit)r.Int(4), r.Text(5), r.Bool(6), r.Int(7),
+            DemoSeed.EquipmentImage(r.Id(0)));
 
     private static Equipment EquipmentIn(SqliteConnection db, SqliteTransaction tx, Guid id) =>
         db.Rows(tx, EquipmentQuery + " WHERE id=$id", EquipmentAt, ("$id", id)).SingleOrDefault() ??
@@ -58,10 +59,9 @@ public sealed partial class DemoService
             ("$actor", actor), ("$gym", query.GymId), ("$muscle", query.Muscle),
             ("$curated", query.Scope == CatalogScope.Gym), ("$favorites", query.Scope == CatalogScope.Favorites),
             ("$own", query.OwnOnly));
-        var compare = CultureInfo.GetCultureInfo("sk-SK").CompareInfo;
         var search = query.Search.Trim();
         foreach (var (exercise, favorite) in records)
-            if (compare.IndexOf(exercise.Name, search, CompareOptions.IgnoreCase | CompareOptions.IgnoreNonSpace) >= 0)
+            if (CatalogBrowser.Matches(exercise.Name, search))
                 yield return (exercise, favorite, CatalogFilterRow.From(exercise, setups[exercise.Id].ToArray()));
     }
 

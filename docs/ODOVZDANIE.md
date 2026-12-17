@@ -1,6 +1,22 @@
 # Odovzdanie MyGym
 
-Stav k 14. 12. 2026. Hlavná pracovná verzia je MAUI klient so spoločným API. Ukážkový server a mobilný klient už zdieľajú kontrakt pre účty, členstvá, plány, rozpisy sérií a výber cvikov. [Spustenie a prehľad priečinkov](../README.md)
+Stav k 17. 12. 2026. Hlavná pracovná verzia je MAUI klient so spoločným API. Ukážkový server a mobilný klient už zdieľajú kontrakt pre účty, členstvá, plány, rozpisy sérií a výber cvikov. [Spustenie a prehľad priečinkov](../README.md)
+
+## Detail cviku · 17. december
+
+Používateľ vybral [variant 1 s prepínačom Postup / Svaly](../navrh/vizualy/detail-cviku-katalog-v3/README.md). Základ je v [ExerciseDetailViews](../MyGym/MyGym/Presentation/ExerciseDetailViews.cs). [Spoločný návod](../MyGym/MyGym/Presentation/ExerciseGuideViews.cs) používajú aj plán, výber vybavenia a živý tréning. V pokroku sa pri kilogramoch uprednostní Objem a potom posledná voľba používateľa. Rozcvičky sa do grafu nezapočítavajú. Výsledky sa rozlišujú podľa vykonaného cviku, vybavenia a strany.
+
+Balík v3 má 235 silových a 20 kardio cvikov. Zmeny rob v [zdrojoch katalógu](../MyGym/content/) a obnov balík [importom](../MyGym/content/Import-Content.ps1) vrátane kontrolných súčtov. Pri prechode z v2 server upraví opisy a kroky katalógových cvikov. Zachová existujúce ID, zostavy vybavenia, vlastné cviky, poznámky aj tréningové záznamy. V režime LocalApi je potrebné spustiť aj nové API. Vybraný stroj a posledná metrika sa pamätajú na zariadení. Poznámku ku konkrétnemu cviku a stroju ukladá príslušná dátová služba.
+
+## Cviky · 15. december
+
+Používateľ vybral [jednotku s ikonami v hlavičke](../navrh/vizualy/cviky-maui-v3/navrh-1.png). V hlavnej karte sa pod nadpisom prepína knižnica cvikov a [vybavenie](../navrh/vizualy/cviky-maui-v3/vybavenie-1.png). Každá časť si pamätá hľadaný text a polohu. Vlastný cvik sa pridáva na konci zoznamu. [Režim bez fitka](../navrh/vizualy/cviky-maui-v3/bez-fitka-1.png) ostáva návrhom. Prihlásenie a API zatiaľ vyžadujú schválený prístup do fitka.
+
+[CatalogBrowser](../MyGym/MyGym.Application/CatalogBrowser.cs) načíta katalóg po stranách zo služby. Vyhľadávanie, obľúbené, podrobný filter aj zoznam používajú rovnaké dáta. Pri pridávaní do plánu či rozpracovaného tréningu sa už pridané cviky vynechajú aj z počtov a histórie. Naposledy cvičené vychádza z uložených sérií v posledných 20 tréningoch v danom fitku. Zobrazí najviac desať rôznych cvikov. Bez záznamov sa sekcia skryje.
+
+Pri nečinnosti sa pre aktuálny zoznam pripraví panel filtrov. Rozpracovaný výber sa použije až pri potvrdení. Po zavretí krížikom alebo potiahnutím sa pri ďalšom otvorení obnovia potvrdené hodnoty. Nová testovacia databáza má u člena okrem leg pressu aj drep s veľkou činkou. Existujúca história sa nemení.
+
+Na OnePluse je overené [prepínanie, filtrovanie a pridávanie do plánu](../navrh/vizualy/cviky-maui-v3/README.md). Súčasne aktualizuj [lokálne API](../MyGym/docs/api/README.md#dynamické-filtre-cvikov). Staršia verzia obsluhuje filtre, ale chýbajú jej cesty pre vybavenie, obľúbené a vlastný cvik.
 
 ## Profil · 14. december
 
@@ -24,7 +40,8 @@ Na Androide 16 je overený [pracovný profil v piatich rozloženiach](../navrh/v
 ## Overenie a otvorené body
 
 - Na OnePlus bol overený Domov, Tréning, detail, editor aj výber cviku z editora. Posledné overenie zahŕňalo opakovaný štart, všetky polohy posúvateľného radu, krátky rad pri kardiu a dve možnosti pri kombinácii dolného hrudníka s veľkou činkou. [Snímky výberu](../navrh/vizualy/filtre-cvikov-v6/README.md)
-- Automatické overenie pokrýva 44 aplikačných, 60 infraštruktúrnych a 20 kontraktových testov. Pri iOS prešla kompilácia C# pred zmenou profilu. Overenie vzhľadu, gest a podpisovanej zostavy na iPhone ostáva otvorené.
+- Prešlo 47 aplikačných, 66 infraštruktúrnych a 20 kontraktových testov. Na samostatnej testovacej databáze prešlo načítanie 255 detailov cez HTTP, porovnanie krokov s katalógom a zápis aj načítanie poznámky. Zostavené boli Android ARM64 LocalApi a DemoLocal.
+- Detail cviku zatiaľ čaká na kontrolu na zariadení. Na OnePluse a iPhone skontroluj polohy obrázkov, čitateľnosť pri väčšom písme, prepínače, zmenu stroja, návrat z editora a priebeh pri posúvaní. Kompilácia iOS z predchádzajúcej verzie nepokrýva tieto zmeny. Obe fázy pohybu sú zatiaľ dostupné pre Leg press 45°. Pred vydaním patrí technika cvikov na odbornú kontrolu.
 - Pred nasadením treba dohodnúť produkčnú e-mailovú službu, vlastnú HTTPS adresu, podpisovanie aplikácií a overiť Google, Facebook a Apple s reálnou konfiguráciou. Lokálne prihlásenie a e-maily sú simulované. [Nastavenie poskytovateľov](../MyGym/docs/api/social-login.md)
 - NuGet audit pri obnovovaní balíkov upozornil na tranzitívny `Microsoft.Bcl.Cryptography` 10.0.2. Pred nasadením aktualizuj závislosť aj runtime na opravenú verziu z oznámenia a zopakuj testy s obnovenými balíkmi. [Oznámenie Microsoftu](https://github.com/advisories/GHSA-jhxf-6qff-p2jg)
 - Pri MultiSport a UpBalansea je pripravená evidencia vstupu na recepcii po potvrdení v oficiálnom systéme. Automatické overenie kartou a produkčné napojenie závisia od podmienok partnerov. Doriešiť treba aj produkčný hardvér pre vstup a odchod. [Permanentky a partnerské vstupy](../MyGym/docs/api/memberships.md)

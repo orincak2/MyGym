@@ -13,7 +13,7 @@ public sealed partial class FeatureViewModel : ObservableObject
 internal sealed record FeatureContent(View Body, View? Header = null, View? Status = null,
     View? Footer = null, View? Strip = null, View? HeaderAction = null, View? Overlay = null,
     string? Title = null, bool UseBodyHeading = false, bool ReuseScrollView = false, bool ScrollBehindHeader = false,
-    string? HeaderSubtitle = null, bool ScrollBehindFooter = false);
+    string? HeaderSubtitle = null, bool ScrollBehindFooter = false, Action<FeaturePage>? PrepareOnIdle = null);
 
 public partial class FeaturePage : ContentPage
 {
@@ -40,6 +40,7 @@ public partial class FeaturePage : ContentPage
     private CollectionView? _collection;
     private BoxView? _collectionClearance;
     private View? _overlay;
+    private Action<FeaturePage>? _prepareOnIdle;
     private bool _appeared;
     private bool _usesNativeTabs;
     private double _previousViewportHeight;
@@ -261,6 +262,14 @@ public partial class FeaturePage : ContentPage
     {
         if (!_appeared)
             return;
+        if (_prepareOnIdle is { } prepare)
+            Dispatcher.DispatchDelayed(TimeSpan.FromMilliseconds(350), async () =>
+            {
+                await WaitForTabIdleAsync(CancellationToken.None);
+                if (!_appeared || _prepareOnIdle != prepare) return;
+                _prepareOnIdle = null;
+                prepare(this);
+            });
         Dispatcher.Dispatch(() =>
         {
             if (_appeared && _tabLifetime is not { IsCancellationRequested: true })
@@ -330,6 +339,7 @@ public partial class FeaturePage : ContentPage
             }
         }
         SetOverlay(content.Overlay);
+        _prepareOnIdle = content.PrepareOnIdle;
         UpdateFloatingFooter();
     }
 
@@ -364,6 +374,13 @@ public partial class FeaturePage : ContentPage
 
     private void SetBody(View? body, bool scrollBehindHeader = false, bool scrollBehindFooter = false)
     {
+        _prepareOnIdle = null;
+        if (_filterSheet is not null)
+        {
+            if (_sheet == _filterSheet) DismissSheet(restoreFocus: false);
+            Root.Remove(_filterSheet);
+            _filterSheet = null;
+        }
         if (_scroll is not null) _scroll.Scrolled -= OnScroll;
         if (_collection is not null)
         {
@@ -431,8 +448,10 @@ public partial class FeaturePage : ContentPage
         if (overlay is null)
             return;
         overlay.ZIndex = 5;
-        Grid.SetRowSpan(overlay, 4);
+        // A list index is confined to the viewport below the header.
+        if (Grid.GetRow(overlay) == 0) Grid.SetRowSpan(overlay, 4);
         Screen.Add(overlay);
+        UpdateClearance();
     }
 
     private static void SetSlot(ContentView slot, View? value)
@@ -478,6 +497,8 @@ public partial class FeaturePage : ContentPage
         else if (_collection is not null)
         {
             var height = Math.Max(12, clearance);
+            if (_overlay is not null && Grid.GetRow(_overlay) == 2)
+                _overlay.Margin = new Thickness(0, 0, 0, height);
             if (_collectionClearance is null)
             {
                 _collectionClearance = new BoxView { Color = Colors.Transparent, InputTransparent = true, HeightRequest = height };
@@ -512,7 +533,9 @@ public partial class FeaturePage : ContentPage
             return;
         }
 #endif
-        UpdateScrollOffset(args.VerticalOffset);
+        // Jumping through an index can move the adapter without a matching offset delta.
+        UpdateScrollOffset(_overlay is not null && Grid.GetRow(_overlay) == 2 && args.FirstVisibleItemIndex > 1
+            ? Math.Max(TopAccentFadeDistance, args.VerticalOffset) : args.VerticalOffset);
     }
 
     private void KeepFocusedInputVisible(object? sender, EventArgs args)
@@ -565,10 +588,13 @@ public partial class FeaturePage : ContentPage
 
     internal IEnumerable<View> TabSwipeExclusions()
     {
+        if (_overlay is CatalogAlphabet { IsVisible: true } index)
+            yield return index.TouchRail;
         if (FloatingFooter.IsVisible && BottomLayer.IsVisible)
             yield return FloatingFooter;
         foreach (var view in Descendants(Screen).OfType<View>())
             if (view.IsVisible && view is InputView or SearchBar or Picker or Slider or Stepper or
+                CollectionView { ItemsLayout: LinearItemsLayout { Orientation: ItemsLayoutOrientation.Horizontal } } or
                 ScrollView { Orientation: ScrollOrientation.Horizontal or ScrollOrientation.Both })
                 yield return view;
     }

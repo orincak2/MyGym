@@ -54,21 +54,31 @@ public sealed partial class AppFlow
         private static Grid Photo(OptionSnapshot option, bool open) =>
             Photo(option, open ? PhotoStyle.Expanded : PhotoStyle.Compact);
 
-        internal enum PhotoStyle { Compact, Expanded, Detail }
+        internal enum PhotoStyle { Compact, Expanded, Detail, Catalog }
 
-        internal static Grid Photo(OptionSnapshot option, PhotoStyle style)
+        internal static Grid Photo(OptionSnapshot option, PhotoStyle style) =>
+            Photo(option.ExerciseId, style, out _);
+
+        internal static ImageSource? PhotoSource(Guid exerciseId)
         {
             // Imported catalogue IDs carry the four-digit source code (Import-Content.ps1).
-            var key = option.ExerciseId.ToString("D");
+            var key = exerciseId.ToString("D");
+            return key.StartsWith("6ae14fea-82ea-4ea3-9000-00000000", StringComparison.Ordinal)
+                ? ImageSource.FromStream(_ => FileSystem.OpenAppPackageFileAsync($"plan-photos/{key[^4..]}.jpg"))
+                : null;
+        }
+
+        internal static Grid Photo(Guid exerciseId, PhotoStyle style, out Image? reusable)
+        {
             var photo = new Grid { IsClippedToBounds = true, InputTransparent = true };
             var detail = style == PhotoStyle.Detail;
-            var fadeBottom = style != PhotoStyle.Compact;
+            var catalogCard = style == PhotoStyle.Catalog;
+            var fadeBottom = style is PhotoStyle.Expanded or PhotoStyle.Detail;
             if (fadeBottom) { photo.HeightRequest = detail ? 100 : 124; photo.VerticalOptions = LayoutOptions.Start; }
             var layers = new AbsoluteLayout();
-            View image = key.StartsWith("6ae14fea-82ea-4ea3-9000-00000000", StringComparison.Ordinal)
-                ? new Image { Source = ImageSource.FromStream(_ => FileSystem.OpenAppPackageFileAsync($"plan-photos/{key[^4..]}.jpg")), Aspect = Aspect.AspectFill }
-                : new ReferenceArtView("home");
-            image.Opacity = detail ? .8 : fadeBottom ? .75 : .68;
+            reusable = PhotoSource(exerciseId) is { } source ? new Image { Source = source, Aspect = Aspect.AspectFill } : null;
+            View image = (View?)reusable ?? new ReferenceArtView("home");
+            image.Opacity = catalogCard ? .97 : detail ? .8 : fadeBottom ? .75 : .68;
             var width = detail ? .58 : fadeBottom ? .67 : .56;
             AbsoluteLayout.SetLayoutFlags(image, Microsoft.Maui.Layouts.AbsoluteLayoutFlags.All);
             AbsoluteLayout.SetLayoutBounds(image, new Rect(1, 0, width, 1));
@@ -76,7 +86,7 @@ public sealed partial class AppFlow
             {
                 // The bundled 4:3 exercise photos need different vertical crops in the wide header.
                 // Keep the full source height and position the excess above/below the visible area.
-                var focus = key[^4..] switch
+                var focus = exerciseId.ToString("D")[^4..] switch
                 {
                     "0739" => .32, // Leg press
                     "0289" => .13, // Dumbbells above the bench
@@ -112,7 +122,11 @@ public sealed partial class AppFlow
             {
                 var surface = photo.BackgroundColor ?? Color.FromArgb("#1C1C1E");
                 // Start opaque over the edge of the photo and ease into the highlights.
-                GradientStopCollection stops = detail
+                GradientStopCollection stops = catalogCard
+                    ? [new(surface, (float)(1 - width)), new(surface.WithAlpha(.88f), .54f),
+                        new(surface.WithAlpha(.42f), .68f), new(surface.WithAlpha(.05f), .85f),
+                        new(surface.WithAlpha(.1f), 1)]
+                    : detail
                     ? [new(surface, (float)(1 - width)), new(surface.WithAlpha(.78f), .55f),
                         new(surface.WithAlpha(.28f), .72f), new(surface.WithAlpha(0), .87f)]
                     : fadeBottom

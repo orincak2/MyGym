@@ -13,7 +13,7 @@ public sealed record Exercise(Guid Id, string SourceId, string Name, string Desc
     Side DefaultSide, bool Curated, string? MediaKey, Guid? OwnerId = null,
     string? TargetGroup = null, string[]? Focus = null);
 public sealed record Equipment(Guid Id, Guid GymId, string Name, string Kind, LoadUnit Unit,
-    string Settings, bool Archived, int Version);
+    string Settings, bool Archived, int Version, string? ImageKey = null);
 public sealed record ExecutionOption(Guid Id, Guid GymId, Guid ExerciseId, string ExerciseName,
     Equipment[] Components, bool Verified, MeasurementScheme Scheme, Side DefaultSide)
 {

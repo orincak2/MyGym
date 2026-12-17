@@ -7,12 +7,30 @@ namespace MyGym.Application;
 public sealed class ExerciseNoteDraft
 {
     private static readonly IReadOnlyList<string> Strength = Array.AsReadOnly<string>(
-        ["Sedadlo", "Opierka", "Rúčky", "Úchop", "Výška", "Sklon"]);
+        ["Sedadlo", "Opierka", "Rúčky", "Úchop", "Výška", "Sklon", "Doraz"]);
     private static readonly IReadOnlyList<string> Cardio = Array.AsReadOnly<string>(
         ["Sklon", "Rýchlosť", "Odpor", "Sedadlo", "Riadidlá", "Tempo"]);
 
     private readonly List<(string Name, string Value)> settings = [];
-    private readonly string freeText;
+    private string freeText;
+    public string FreeText
+    {
+        get => freeText;
+        set
+        {
+            freeText = value.Trim();
+            Text = Compose(settings);
+        }
+    }
+
+    public string OtherSettings(IEnumerable<string> visible) =>
+        Sentence(settings.Where(entry => !visible.Contains(entry.Name)).ToList());
+
+    private string Compose(List<(string Name, string Value)> entries)
+    {
+        var line = Sentence(entries);
+        return freeText.Length == 0 ? line : line.Length == 0 ? freeText : line + "\n" + freeText;
+    }
     public IReadOnlyList<string> Shortcuts { get; }
     public string Text { get; private set; }
 
@@ -76,8 +94,7 @@ public sealed class ExerciseNoteDraft
         else if (i < 0) next.Add((name, input));
         else next[i] = (name, input);
 
-        var text = Sentence(next);
-        if (freeText.Length > 0) text = text.Length == 0 ? freeText : text + "\n" + freeText;
+        var text = Compose(next);
         if (text.Length > limit) return false;
         settings.Clear();
         settings.AddRange(next);

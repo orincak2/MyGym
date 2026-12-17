@@ -48,8 +48,18 @@ Server v režime `Development` má rovnaké ukážkové účty ako demo aplikác
 - Server obsluhuje katalóg permanentiek, ich vydanie a evidenciu potvrdených príchodov a odchodov. Poverená recepcia môže zaevidovať platný vstup prijatý v oficiálnom systéme MultiSport alebo UpBalansea. [Podmienky, nastavenie a trasy](memberships.md)
 - Pre vlastný HTTPS server sa zostaví s `-p:MyGymDataMode=Rest -p:MyGymApiEndpoint=https://api.vasa-domena.sk/v1/`. Rovnaký klient používa rovnaký kontrakt. Google, Facebook a natívne Apple prihlásenie sa aktivujú konfiguráciou poskytovateľov. Produkčná e-mailová služba a nasadenie API majú samostatnú konfiguráciu. [Nastavenie sociálneho prihlásenia](social-login.md) · [JSON príklady kontraktu](fixtures)
 
+## Detail cviku a obsah v3
+
+Klient používa `GET /v1/exercises/{exerciseId}?gymId={gymId}`. Katalógový cvik obsahuje slovenský opis a pole `steps` so štyrmi alebo piatimi položkami. Na detail sa prenáša aj voliteľné `imageKey` komponentov vybavenia. O zmene medzi postupom a svalmi rozhoduje klient z prijatých dát. Pri aktualizácii servera z obsahu v2 sa upravia len opisy a kroky dodaných cvikov. Vlastné cviky môžu mať naďalej vlastný rozsah inštrukcií.
+
+Poznámka využíva `GET` a `PUT /v1/users/{ownerId}/exercise-notes/{exerciseId}/{optionId}`. Odpojené vybavenie používa nulové GUID. Pri prvom otvorení Pokroku alebo Histórie klient načíta záznamy cez `GET /v1/users/{ownerId}/workouts?exerciseId={exerciseId}&offset=0&limit=100` a podľa potreby pokračuje ďalšou stránkou.
+
 ## Dynamické filtre cvikov
 
 Panel načíta `GET /v1/gyms/{gymId}/exercise-filters` s voliteľnými parametrami `search` a `favoritesOnly`. API vyžaduje reláciu a prístup do fitka. Odpoveď obsahuje `rows` s ID cviku, príznakom kardia, partiou, zameraniami a zostavami vybavenia s ich dostupnosťou. Pole `equipment` obsahuje ID, názov a voliteľný kľúč fotografie. Aplikácia z nich odvodí počty a ďalšie voľby.
 
-Po potvrdení panel použije `GET /v1/gyms/{gymId}/exercises` s filtrami `cardio`, `targetGroup`, `focus`, `equipmentId`, `availability` a zoradením `descending`. Ak je vybraná dostupnosť, vybrané náradie musí patriť do tej istej dostupnej zostavy. Nulové GUID v `equipmentId` vyberie cviky bez vybavenia. Výsledky sa filtrujú pred stránkovaním. [Priradenia a ukážky](../../../navrh/vizualy/filtre-cvikov-v6/README.md)
+MAUI načíta pri otvorení dáta pre panel aj katalóg cez `GET /v1/gyms/{gymId}/exercises` so `scope=2` po najviac 100 položkách. Zmena textu, partie alebo filtra sa vyhodnotí zo spoločného indexu. Detail vybavenia používa `GET /v1/gyms/{gymId}/equipment` a načíta stránky zoznamu cvikov s `equipmentId` a `availability=0`. Na serveri ostávajú dostupné aj filtre `cardio`, `targetGroup`, `focus` a zoradenie `descending`.
+
+Obľúbené cviky sa menia cez `PUT /v1/me/favorites/exercise/{exerciseId}` s poľami `gymId` a `favorite`. Vlastný cvik vznikne cez `POST /v1/me/exercises` s poľami `gymId`, `name`, `instructions`, `muscle` a `scheme`. Obe operácie určia vlastníka z prihlásenej relácie a overia prístup do fitka.
+
+Ak je vybraná dostupnosť, vybrané náradie musí patriť do tej istej dostupnej zostavy. Nulové GUID v `equipmentId` vyberie cviky bez vybavenia. Výsledky sa filtrujú pred stránkovaním. [Priradenia a ukážky](../../../navrh/vizualy/filtre-cvikov-v6/README.md)

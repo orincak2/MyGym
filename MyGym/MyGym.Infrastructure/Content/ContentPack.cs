@@ -36,7 +36,8 @@ internal sealed class ContentPack
         if (Exercises.Length != Manifest.Total || Exercises.Count(e => e.Curated) != Manifest.Curated ||
             Exercises.DistinctBy(e => e.SourceId).Count() != Exercises.Length ||
             !Options.Select(o => o.ExerciseId).Order().SequenceEqual(Exercises.Select(e => e.Id).Order()) ||
-            Exercises.Any(e => string.IsNullOrWhiteSpace(e.Description) || e.Steps.Length == 0 ||
+            Exercises.Any(e => string.IsNullOrWhiteSpace(e.Description) || e.Steps.Length is < 4 or > 5 ||
+                e.Steps.Any(string.IsNullOrWhiteSpace) ||
                 string.IsNullOrWhiteSpace(e.TargetGroup) || e.Focus is not { Length: > 0 } ||
                 e.Focus.Any(string.IsNullOrWhiteSpace) || e.Focus.Distinct().Count() != e.Focus.Length))
             throw new GymException(ErrorCode.StorageFailure, "InvalidContent");

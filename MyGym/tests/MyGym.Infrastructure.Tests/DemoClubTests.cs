@@ -169,7 +169,9 @@ public sealed class DemoClubTests
         {
             Assert.NotEmpty(item.Exercise.Name);
             Assert.NotEmpty(item.Exercise.Original);
-            Assert.NotEmpty(item.Exercise.Steps);
+            Assert.InRange(item.Exercise.Steps.Length, 4, 5);
+            Assert.Equal(item.Exercise.Description, string.Join(" ", item.Exercise.Steps));
+            Assert.All(item.Exercise.Steps, step => Assert.False(string.IsNullOrWhiteSpace(step)));
         });
         var exercise = all.Single(x => x.Exercise.SourceId == "0289").Exercise;
         var before = await f.Service.GetExerciseAsync(DemoSeed.Century, exercise.Id);

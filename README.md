@@ -2,7 +2,11 @@
 
 MyGym je slovenská .NET MAUI aplikácia pre viac fitiek. Člen si vyberie aktívne fitko, používa permanentku, plánuje a zapisuje tréningy. Tréner pracuje s klientmi podľa svojich oprávnení. Fitká majú vlastné vybavenie, tému, otváracie hodiny, oznamy a typy permanentiek. Century Arena a North Gym sú ukážkové prevádzky.
 
-**Stav k 14. 12. 2026** · Funkčný vývojový prototyp s MAUI klientom a lokálnym ASP.NET Core API nad SQLite. Hotové toky a medzery pred nasadením sú v [odovzdaní projektu](docs/ODOVZDANIE.md).
+**Stav k 17. 12. 2026** · Funkčný vývojový prototyp s MAUI klientom a lokálnym ASP.NET Core API nad SQLite. Hotové toky a medzery pred nasadením sú v [odovzdaní projektu](docs/ODOVZDANIE.md).
+
+V [katalógu Cviky](navrh/vizualy/cviky-maui-v3/README.md) sú rýchle filtre, posledné série a vybavenie. Pri aktualizácii klienta spusti aj aktuálnu verziu API.
+
+[Detail cviku](navrh/vizualy/detail-cviku-katalog-v3/README.md) má v karte návodu prepínač Postup / Svaly. Všetkých 255 katalógových cvikov používa štyri alebo päť krokov. V režime LocalApi spusti aktuálny server, aby prebehla aktualizácia obsahu na verziu 3.
 
 ## Spustenie na Androide
 
@@ -60,4 +64,4 @@ dotnet test MyGym/tests/MyGym.Infrastructure.Tests/MyGym.Infrastructure.Tests.cs
 dotnet test MyGym/tests/MyGym.Contract.Tests/MyGym.Contract.Tests.csproj
 ```
 
-Referenčná Android zostava prešla na OnePlus vrátane opakovaného štartu, výberu cviku a posunu vybavenia. Pri iOS bola overená kompilácia. [Stav overenia](docs/ODOVZDANIE.md#overenie-a-otvorené-body) · [Nástroje](MyGym/docs/toolchain.md)
+Na OnePluse bola pri predchádzajúcej verzii overená navigácia a výber cviku. Pre nový detail sa zostavili obe vývojové APK a prešlo 133 testov. Kontrola nového detailu na OnePluse aj iPhone zostáva otvorená. [Stav overenia](docs/ODOVZDANIE.md#overenie-a-otvorené-body) · [Nástroje](MyGym/docs/toolchain.md)

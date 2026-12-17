@@ -153,9 +153,15 @@ public sealed class ThemeManager(IGymContextService gyms)
         resources["Text"] = Color.FromArgb(palette.Text);
         resources["Muted"] = Color.FromArgb(palette.Muted);
         resources["Accent"] = accent;
+        resources["CatalogHeartEmpty"] = Colors.Transparent;
+        resources["CatalogRecentFade"] = new LinearGradientBrush(
+            [new(background.WithAlpha(0), 0), new(background.WithAlpha(.13f), .23f),
+             new(background.WithAlpha(.55f), .54f), new(background.WithAlpha(.93f), .84f), new(background, 1)],
+            new Point(0, 0), new Point(1, 0));
         // Small plan actions sit on a card, so give the gym colour a little more contrast.
         resources["PlanLink"] = dark ? new Color(.83f * accent.Red + .17f,
             .83f * accent.Green + .17f, .83f * accent.Blue + .17f) : accent;
+        resources["ExerciseTint"] = accent.WithAlpha(dark ? .22f : .12f);
         resources["PlanField"] = defaultDark ? Color.FromArgb("#303032") : background;
         resources["FilterTrack"] = defaultDark ? Color.FromArgb("#151517") : background;
         resources["EquipmentFadeLeft"] = new LinearGradientBrush(

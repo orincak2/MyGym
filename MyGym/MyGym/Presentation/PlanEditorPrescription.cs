@@ -18,6 +18,8 @@ public sealed partial class AppFlow
         {
             if (drag is not null || ordering) return Task.CompletedTask;
             Read();
+            // The exercise detail can change the private machine note.
+            pins.Remove((option.ExerciseId, option.OptionId));
             return OpenDetail(app.ExercisePage(option.ExerciseId, tabs: false, preferredOption: option.OptionId));
         }
 
